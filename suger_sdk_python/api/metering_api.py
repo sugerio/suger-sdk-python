@@ -3916,7 +3916,7 @@ class MeteringApi:
     ) -> MeteringUsageRecordGroup:
         """retry usageRecordGroup
 
-        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" can be retried.
+        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" that the next hourly report can still pick up (created in the last 13 days 22 hours, or 4 hours for Snowflake) can be retried. For an older one, report the usage again with a new usageRecordGroup ID.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3994,7 +3994,7 @@ class MeteringApi:
     ) -> ApiResponse[MeteringUsageRecordGroup]:
         """retry usageRecordGroup
 
-        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" can be retried.
+        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" that the next hourly report can still pick up (created in the last 13 days 22 hours, or 4 hours for Snowflake) can be retried. For an older one, report the usage again with a new usageRecordGroup ID.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -4072,7 +4072,7 @@ class MeteringApi:
     ) -> RESTResponseType:
         """retry usageRecordGroup
 
-        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" can be retried.
+        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" that the next hourly report can still pick up (created in the last 13 days 22 hours, or 4 hours for Snowflake) can be retried. For an older one, report the usage again with a new usageRecordGroup ID.
 
         :param org_id: Organization ID (required)
         :type org_id: str

@@ -57,6 +57,7 @@ class Partner(str, Enum):
     Partner_GOOGLE = 'GOOGLE'
     Partner_HUBSPOT = 'HUBSPOT'
     Partner_INTUIT = 'INTUIT'
+    Partner_KIMCHI = 'KIMCHI'
     Partner_KIMI = 'KIMI'
     Partner_LAGO = 'LAGO'
     Partner_MAILCHIMP = 'MAILCHIMP'

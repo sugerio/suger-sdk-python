@@ -63,6 +63,8 @@
 
 * `Partner_INTUIT` (value: `'INTUIT'`)
 
+* `Partner_KIMCHI` (value: `'KIMCHI'`)
+
 * `Partner_KIMI` (value: `'KIMI'`)
 
 * `Partner_LAGO` (value: `'LAGO'`)

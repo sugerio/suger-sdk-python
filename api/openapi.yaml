@@ -8309,7 +8309,10 @@ paths:
     post:
       description: "Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\"\
         \ to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup\
-        \ with status \"REPORT_FAILED\" can be retried."
+        \ with status \"REPORT_FAILED\" that the next hourly report can still pick\
+        \ up (created in the last 13 days 22 hours, or 4 hours for Snowflake) can\
+        \ be retried. For an older one, report the usage again with a new usageRecordGroup\
+        \ ID."
       operationId: RetryUsageRecordGroup
       parameters:
       - description: Organization ID
@@ -22569,6 +22572,7 @@ components:
             additionalResellerEulaUrls:
             - additionalResellerEulaUrls
             - additionalResellerEulaUrls
+            gcpOfferEndTimeExclusive: 2000-01-23T04:56:07.000+00:00
             gcpSowAgreementDocument: "{}"
             resellerEulaUrl: resellerEulaUrl
             trialConfig: "{}"
@@ -23645,6 +23649,7 @@ components:
             additionalResellerEulaUrls:
             - additionalResellerEulaUrls
             - additionalResellerEulaUrls
+            gcpOfferEndTimeExclusive: 2000-01-23T04:56:07.000+00:00
             gcpSowAgreementDocument: "{}"
             resellerEulaUrl: resellerEulaUrl
             trialConfig: "{}"
@@ -36664,6 +36669,7 @@ components:
         additionalResellerEulaUrls:
         - additionalResellerEulaUrls
         - additionalResellerEulaUrls
+        gcpOfferEndTimeExclusive: 2000-01-23T04:56:07.000+00:00
         gcpSowAgreementDocument: "{}"
         resellerEulaUrl: resellerEulaUrl
         trialConfig: "{}"
@@ -37803,6 +37809,14 @@ components:
           description: Optional when creating GCP Marketplace private offer and replacement
             offer.
           type: object
+        gcpOfferEndTimeExclusive:
+          description: |-
+            GcpOfferEndTimeExclusive is a server-owned presentation boundary for the matching
+            GCP resource: EndTime for a retained exclusive checkpoint, or one UTC calendar day
+            after a duration-derived inclusive EndTime from SDK readback. It never changes a
+            term or entitlement end. Create and draft requests cannot set it.
+          format: date-time
+          type: string
         gcpPaymentRecurrence:
           allOf:
           - $ref: "#/components/schemas/structs.GcpMarketplacePaymentRecurrence"
@@ -39867,6 +39881,7 @@ components:
       - GOOGLE
       - HUBSPOT
       - INTUIT
+      - KIMCHI
       - KIMI
       - LAGO
       - MAILCHIMP
@@ -39921,6 +39936,7 @@ components:
       - Partner_GOOGLE
       - Partner_HUBSPOT
       - Partner_INTUIT
+      - Partner_KIMCHI
       - Partner_KIMI
       - Partner_LAGO
       - Partner_MAILCHIMP
@@ -48661,6 +48677,18 @@ components:
           description: CreatedDateTime is when this referral was created.
           format: date-time
           type: string
+        customFields:
+          additionalProperties:
+            type: object
+          description: |-
+            CustomFields holds the values of the ISV's own deal registration form fields
+            (PE-12485), keyed by the field's key: a string for text, long text, date
+            (YYYY-MM-DD), select, email, phone and url; a number for number and currency
+            (an amount in the deal's currency); true or false for boolean (Yes/No); a
+            list of strings for multiselect. Written and validated by the AI service
+            against the ISV's form; a partner's copy holds only the fields the ISV lets
+            partners see. Display only: Suger never reads a value to decide anything.
+          type: object
         customerInfo:
           allOf:
           - $ref: "#/components/schemas/SugerCustomerInfo"
@@ -53338,6 +53366,7 @@ components:
           additionalResellerEulaUrls:
           - additionalResellerEulaUrls
           - additionalResellerEulaUrls
+          gcpOfferEndTimeExclusive: 2000-01-23T04:56:07.000+00:00
           gcpSowAgreementDocument: "{}"
           resellerEulaUrl: resellerEulaUrl
           trialConfig: "{}"

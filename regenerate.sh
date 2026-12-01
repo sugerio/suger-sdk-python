@@ -4,7 +4,7 @@
 # This script uses the same command that was used to generate the current codebase
 
 # Default version
-DEFAULT_VERSION="v3.128.223"
+DEFAULT_VERSION="v3.129.0"
 
 # Parse command line arguments
 while [[ $# -gt 0 ]]; do
