@@ -20,3 +20,10 @@ Or, to use a different version
 ```bash
 ./regenerate.sh --version xxx
 ```
+
+### Step3: Remove files the generator no longer produces
+The generator does not delete files for operations or models that left the spec.
+Delete every file listed in the previous `.openapi-generator/FILES` but not the new
+one, plus `test/test_*.py` files that import a module that no longer exists, then run
+`pytest`. Hand-written tests (`test/test_simple_test.py`, `test/test_api_enum_values.py`)
+are not generated; keep them.

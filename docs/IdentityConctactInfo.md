@@ -7,11 +7,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **company_location** | **str** |  | [optional] 
 **company_name** | **str** |  | [optional] 
+**cosell_partner_metrics** | [**CosellPartnerContactMetrics**](CosellPartnerContactMetrics.md) | CosellPartnerMetrics holds computed metrics for partner contacts (AWS PDMs, Azure PMs, GCP contacts). Only populated for contacts with tags containing \&quot;partner\&quot;. | [optional] 
 **enriched_contact_info** | [**CompanyContact**](CompanyContact.md) | Enriched contact information from enrichment service | [optional] 
 **last_modified_by** | **str** |  | [optional] 
 **partner** | [**Partner**](Partner.md) |  | [optional] 
 **phone_number** | **str** |  | [optional] 
 **role** | **str** |  | [optional] 
+**salesforce_account_ids** | **List[str]** | SalesforceAccountIDs and SalesforceOpportunityIDs are the Salesforce Accounts and Opportunities this contact was added to from that record&#39;s contact panel, which then lists them. Each CRM&#39;s records go under keys of their own. | [optional] 
+**salesforce_opportunity_ids** | **List[str]** |  | [optional] 
+**sources** | **List[str]** | Sources records how Suger learned of this contact (ContactSource* values). It is an append-only set: writers add a value only when absent through AddContactSource, a targeted jsonb_set on this key, and never replace or remove values. Unrelated to CosellPartnerMetrics.Source, which is a co-sell field. | [optional] 
 
 ## Example
 

@@ -57,8 +57,8 @@ class WorkloadProduct(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['UNKNOWN', 'SUBSCRIPTION', 'CONTRACT', 'FLAT_RATE', 'PER_USER', 'USAGE_BASED']):
-            raise ValueError("must be one of enum values ('UNKNOWN', 'SUBSCRIPTION', 'CONTRACT', 'FLAT_RATE', 'PER_USER', 'USAGE_BASED')")
+        if value not in set(['UNKNOWN', 'SUBSCRIPTION', 'CONTRACT', 'FLAT_RATE', 'PER_USER', 'USAGE_BASED', 'AMI', 'AMAZON_MACHINE_IMAGE', 'APPLICATION', 'CONTAINER', 'DATA', 'MACHINE_LEARNING', 'PROFESSIONAL_SERVICES', 'SAAS', 'KUBERNETES_APP', 'VM', 'NON_TRANSACTIONAL']):
+            raise ValueError("must be one of enum values ('UNKNOWN', 'SUBSCRIPTION', 'CONTRACT', 'FLAT_RATE', 'PER_USER', 'USAGE_BASED', 'AMI', 'AMAZON_MACHINE_IMAGE', 'APPLICATION', 'CONTAINER', 'DATA', 'MACHINE_LEARNING', 'PROFESSIONAL_SERVICES', 'SAAS', 'KUBERNETES_APP', 'VM', 'NON_TRANSACTIONAL')")
         return value
 
     model_config = ConfigDict(

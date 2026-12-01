@@ -7,11 +7,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **billing_frequency** | [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) | billingFrequency defines the frequency of the billing for recurring price. | [optional] 
 **billing_term** | [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) |  | [optional] 
-**contract_duration** | [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) | contractDuration defines the duration of the contract, should always be \&quot;year\&quot; with value 1 or 2 or 3 | [optional] 
+**contract_duration** | [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) | contractDuration defines the duration of the contract: month terms 1-120 (excluding multiples of 12 — use the year unit instead) or year terms 1-10. Custom (non-plan-derived) values require the early-access pricing schema 2026-07-01-preview1. | [optional] 
 **flexible_schedule** | [**AzureMarketplacePriceFlexibleSchedule**](AzureMarketplacePriceFlexibleSchedule.md) | flexibleSchedule defines the payment installments for flexible billing. | [optional] 
 **payment_option** | [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) |  | [optional] 
 **price_per_payment_in_usd** | **float** | Using omitempty | [optional] 
 **prices** | [**List[AzureMarketplacePrice]**](AzureMarketplacePrice.md) |  | [optional] 
+**renewal_behavior** | **str** | renewalBehavior controls what the subscription renews into when its term ends (pricing schema 2026-07-01, SaaS only). Values: \&quot;renewToPrivateOffer\&quot; (renew on the private offer terms while it is active, then fall back to the selected public offer term), \&quot;renewToPublicOffer\&quot; (renew directly to the selected public offer term). The 2026-07-01-preview1 names renewToBaseAtEndOfPrivateOffer / renewToBaseAtEndOfSubscription are accepted on input and normalized to the GA values on write. Pair it with renewalContractDuration (the term the subscription renews into, which must be a term published on the base public plan) and renewalBillingFrequency (a billing frequency published with that term: month or year — flexible is not allowed for a renewal). All three travel together; payloads carrying them are stamped with the 2026-07-01 pricing schema. | [optional] 
+**renewal_billing_frequency** | [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) |  | [optional] 
+**renewal_contract_duration** | [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) |  | [optional] 
 
 ## Example
 

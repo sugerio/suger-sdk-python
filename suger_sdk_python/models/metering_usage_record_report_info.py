@@ -29,9 +29,12 @@ from suger_sdk_python.models.github_com_alibabacloud_go_market20151101_v3_client
 from suger_sdk_python.models.github_com_alibabacloud_go_market20151101_v3_client_push_metering_data_response_body import GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody
 from suger_sdk_python.models.github_com_alibabacloud_go_marketplaceintl20221230_client_push_metering_data_request import GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest
 from suger_sdk_python.models.github_com_alibabacloud_go_marketplaceintl20221230_client_push_metering_data_response_body import GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody
-from suger_sdk_python.models.github_com_aws_aws_sdk_go_v2_service_marketplacemetering_batch_meter_usage_output import GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_third_party_azure_sdk_marketplacemeteringv1_batch_usage_event_ok_response import GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse
+from suger_sdk_python.models.marketplacemetering_batch_meter_usage_output import MarketplacemeteringBatchMeterUsageOutput
+from suger_sdk_python.models.marketplacemeteringv1_batch_usage_event_ok_response import Marketplacemeteringv1BatchUsageEventOkResponse
+from suger_sdk_python.models.oracle_metering_request import OracleMeteringRequest
+from suger_sdk_python.models.oracle_metering_response import OracleMeteringResponse
 from suger_sdk_python.models.servicecontrol_report_response import ServicecontrolReportResponse
+from suger_sdk_python.models.snowflake_metering_charge import SnowflakeMeteringCharge
 from suger_sdk_python.models.usage_allocation import UsageAllocation
 from suger_sdk_python.models.usage_record_report_status import UsageRecordReportStatus
 from typing import Optional, Set
@@ -48,9 +51,9 @@ class MeteringUsageRecordReportInfo(BaseModel):
     alibaba_metering_request: Optional[GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest] = Field(default=None, description="The raw request to call Alibaba metering service.", alias="alibabaMeteringRequest")
     alibaba_metering_response: Optional[GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody] = Field(default=None, description="The raw response from Alibaba metering service.", alias="alibabaMeteringResponse")
     aws_metering_request: Optional[AwsMarketplaceMeteringBatchMeterUsageInput] = Field(default=None, description="The raw request to call AWS metering service.", alias="awsMeteringRequest")
-    aws_metering_response: Optional[GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput] = Field(default=None, description="The raw response from AWS metering service.", alias="awsMeteringResponse")
+    aws_metering_response: Optional[MarketplacemeteringBatchMeterUsageOutput] = Field(default=None, description="The raw response from AWS metering service.", alias="awsMeteringResponse")
     azure_metering_request: Optional[AzureMarketplaceMeteringBatchUsageEvent] = Field(default=None, description="The raw request to call Azure metering service.", alias="azureMeteringRequest")
-    azure_metering_response: Optional[GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse] = Field(default=None, description="The raw response from Azure metering service.", alias="azureMeteringResponse")
+    azure_metering_response: Optional[Marketplacemeteringv1BatchUsageEventOkResponse] = Field(default=None, description="The raw response from Azure metering service.", alias="azureMeteringResponse")
     commit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount of the commit if applicable.", alias="commitAmount")
     credit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount of the credit if applicable.", alias="creditAmount")
     credit_records: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="The credit usage records in the map of <DimensionKey, Count> for usage metering API v1.", alias="creditRecords")
@@ -64,9 +67,15 @@ class MeteringUsageRecordReportInfo(BaseModel):
     included_records: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="The included usage records in the map of <DimensionKey, Count> for usage metering API v1.", alias="includedRecords")
     message: Optional[StrictStr] = None
     new_decimal_parts: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="The decimal parts of the usage dimension quantity in the map of <DimensionKey, DecimalPart>, after this usage record report.", alias="newDecimalParts")
+    oracle_metering_request: Optional[OracleMeteringRequest] = Field(default=None, description="Oracle: the raw submitUsageRecords request/response for this report (audit parity with the other partners). Oracle has a synchronous batch API, so one submit per report.", alias="oracleMeteringRequest")
+    oracle_metering_response: Optional[OracleMeteringResponse] = Field(default=None, alias="oracleMeteringResponse")
+    oracle_time_usage_ended: Optional[StrictStr] = Field(default=None, alias="oracleTimeUsageEnded")
+    oracle_time_usage_started: Optional[StrictStr] = Field(default=None, description="OracleTimeUsageStarted / OracleTimeUsageEnded are the span of the usage this report bills, taken from the contributing groups' usage timestamps, and are what OCI is sent as TimeUsageStarted / TimeUsageEnded. OCI SELF only requires started < ended, so the span needs no hour alignment — that is an AWS/GCP bucket-API requirement, not Oracle's.  Kept separate from StartTime/EndTime for the same reason as SnowflakeEventTimestamp above: those two are the CreationTime-based usage-record-group status window, and narrowing them to the usage span makes BatchUpdateUsageRecordGroupStatus (and the shared post-metering update) miss the very groups the report claims — a silent zero-row write that leaves them CREATED for the next run to bill again.", alias="oracleTimeUsageStarted")
     partner: Optional[StrictStr] = Field(default=None, description="The partner where this usage record report is sent to. Such as AWS, AZURE or GCP.")
     records_to_report_before_adjustment_at_list_price: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="The usage records to report before the adjustment by the commit with additional usage at list price, in the map of <DimensionKey, Count>.", alias="recordsToReportBeforeAdjustmentAtListPrice")
     reported_records: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="The reported usage records in the map of <DimensionKey, Count> for usage metering API v1.", alias="reportedRecords")
+    snowflake_event_timestamp: Optional[StrictStr] = Field(default=None, description="SnowflakeEventTimestamp is the report-generation time (now) captured when the report is aggregated; the reporter grounds it to the hour to derive a stable, recent event_timestamp for SYSTEM$CREATE_MARKETPLACE_CHARGE — never a customer-supplied usage time, which could exceed Snowflake's 6h backfill window. Kept separate from EndTime so the CreationTime-based usage-record-group status window stays correct.", alias="snowflakeEventTimestamp")
+    snowflake_metering_charges: Optional[List[SnowflakeMeteringCharge]] = Field(default=None, description="Per-event SYSTEM$CREATE_MARKETPLACE_CHARGE calls emitted for this report. Snowflake has no batch metering API, so one entry is recorded per dimension.", alias="snowflakeMeteringCharges")
     start_time: Optional[datetime] = Field(default=None, description="time in UTC when the UsageRecordReport starts", alias="startTime")
     status: Optional[UsageRecordReportStatus] = None
     usage_record_group_ids: Optional[List[StrictStr]] = Field(default=None, description="The IDs of UsageRecordGroups aggregated in this UsageRecordReport.", alias="usageRecordGroupIds")
@@ -74,7 +83,7 @@ class MeteringUsageRecordReportInfo(BaseModel):
     used_commit_amount_increment: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount of the used commit increment in this usage record report if applicable.", alias="usedCommitAmountIncrement")
     used_credit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount of the used credit before this usage record report if applicable.", alias="usedCreditAmount")
     used_credit_amount_increment: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount of the used credit increment in this usage record report if applicable.", alias="usedCreditAmountIncrement")
-    __properties: ClassVar[List[str]] = ["aggregatedBillableRecords", "aggregatedUsageAllocations", "alibabaInternationalMeteringRequest", "alibabaInternationalMeteringResponse", "alibabaMeteringRequest", "alibabaMeteringResponse", "awsMeteringRequest", "awsMeteringResponse", "azureMeteringRequest", "azureMeteringResponse", "commitAmount", "creditAmount", "creditRecords", "decimalParts", "dimensionCategories", "dimensionUnitListPrice", "dimensionUnitPrice", "endTime", "gcpMeteringRequest", "gcpMeteringResponse", "includedRecords", "message", "newDecimalParts", "partner", "recordsToReportBeforeAdjustmentAtListPrice", "reportedRecords", "startTime", "status", "usageRecordGroupIds", "usedCommitAmount", "usedCommitAmountIncrement", "usedCreditAmount", "usedCreditAmountIncrement"]
+    __properties: ClassVar[List[str]] = ["aggregatedBillableRecords", "aggregatedUsageAllocations", "alibabaInternationalMeteringRequest", "alibabaInternationalMeteringResponse", "alibabaMeteringRequest", "alibabaMeteringResponse", "awsMeteringRequest", "awsMeteringResponse", "azureMeteringRequest", "azureMeteringResponse", "commitAmount", "creditAmount", "creditRecords", "decimalParts", "dimensionCategories", "dimensionUnitListPrice", "dimensionUnitPrice", "endTime", "gcpMeteringRequest", "gcpMeteringResponse", "includedRecords", "message", "newDecimalParts", "oracleMeteringRequest", "oracleMeteringResponse", "oracleTimeUsageEnded", "oracleTimeUsageStarted", "partner", "recordsToReportBeforeAdjustmentAtListPrice", "reportedRecords", "snowflakeEventTimestamp", "snowflakeMeteringCharges", "startTime", "status", "usageRecordGroupIds", "usedCommitAmount", "usedCommitAmountIncrement", "usedCreditAmount", "usedCreditAmountIncrement"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -161,6 +170,19 @@ class MeteringUsageRecordReportInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of gcp_metering_response
         if self.gcp_metering_response:
             _dict['gcpMeteringResponse'] = self.gcp_metering_response.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of oracle_metering_request
+        if self.oracle_metering_request:
+            _dict['oracleMeteringRequest'] = self.oracle_metering_request.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of oracle_metering_response
+        if self.oracle_metering_response:
+            _dict['oracleMeteringResponse'] = self.oracle_metering_response.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in snowflake_metering_charges (list)
+        _items = []
+        if self.snowflake_metering_charges:
+            for _item_snowflake_metering_charges in self.snowflake_metering_charges:
+                if _item_snowflake_metering_charges:
+                    _items.append(_item_snowflake_metering_charges.to_dict())
+            _dict['snowflakeMeteringCharges'] = _items
         return _dict
 
     @classmethod
@@ -187,9 +209,9 @@ class MeteringUsageRecordReportInfo(BaseModel):
             "alibabaMeteringRequest": GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest.from_dict(obj["alibabaMeteringRequest"]) if obj.get("alibabaMeteringRequest") is not None else None,
             "alibabaMeteringResponse": GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody.from_dict(obj["alibabaMeteringResponse"]) if obj.get("alibabaMeteringResponse") is not None else None,
             "awsMeteringRequest": AwsMarketplaceMeteringBatchMeterUsageInput.from_dict(obj["awsMeteringRequest"]) if obj.get("awsMeteringRequest") is not None else None,
-            "awsMeteringResponse": GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput.from_dict(obj["awsMeteringResponse"]) if obj.get("awsMeteringResponse") is not None else None,
+            "awsMeteringResponse": MarketplacemeteringBatchMeterUsageOutput.from_dict(obj["awsMeteringResponse"]) if obj.get("awsMeteringResponse") is not None else None,
             "azureMeteringRequest": AzureMarketplaceMeteringBatchUsageEvent.from_dict(obj["azureMeteringRequest"]) if obj.get("azureMeteringRequest") is not None else None,
-            "azureMeteringResponse": GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse.from_dict(obj["azureMeteringResponse"]) if obj.get("azureMeteringResponse") is not None else None,
+            "azureMeteringResponse": Marketplacemeteringv1BatchUsageEventOkResponse.from_dict(obj["azureMeteringResponse"]) if obj.get("azureMeteringResponse") is not None else None,
             "commitAmount": obj.get("commitAmount"),
             "creditAmount": obj.get("creditAmount"),
             "creditRecords": obj.get("creditRecords"),
@@ -203,9 +225,15 @@ class MeteringUsageRecordReportInfo(BaseModel):
             "includedRecords": obj.get("includedRecords"),
             "message": obj.get("message"),
             "newDecimalParts": obj.get("newDecimalParts"),
+            "oracleMeteringRequest": OracleMeteringRequest.from_dict(obj["oracleMeteringRequest"]) if obj.get("oracleMeteringRequest") is not None else None,
+            "oracleMeteringResponse": OracleMeteringResponse.from_dict(obj["oracleMeteringResponse"]) if obj.get("oracleMeteringResponse") is not None else None,
+            "oracleTimeUsageEnded": obj.get("oracleTimeUsageEnded"),
+            "oracleTimeUsageStarted": obj.get("oracleTimeUsageStarted"),
             "partner": obj.get("partner"),
             "recordsToReportBeforeAdjustmentAtListPrice": obj.get("recordsToReportBeforeAdjustmentAtListPrice"),
             "reportedRecords": obj.get("reportedRecords"),
+            "snowflakeEventTimestamp": obj.get("snowflakeEventTimestamp"),
+            "snowflakeMeteringCharges": [SnowflakeMeteringCharge.from_dict(_item) for _item in obj["snowflakeMeteringCharges"]] if obj.get("snowflakeMeteringCharges") is not None else None,
             "startTime": obj.get("startTime"),
             "status": obj.get("status"),
             "usageRecordGroupIds": obj.get("usageRecordGroupIds"),

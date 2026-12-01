@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -28,9 +29,9 @@ class WorkExperience(BaseModel):
     WorkExperience
     """ # noqa: E501
     current: Optional[StrictBool] = Field(default=None, description="true if the work experience is current")
-    end_date: Optional[StrictStr] = Field(default=None, alias="endDate")
+    end_date: Optional[datetime] = Field(default=None, alias="endDate")
     organization_name: Optional[StrictStr] = Field(default=None, alias="organizationName")
-    start_date: Optional[StrictStr] = Field(default=None, alias="startDate")
+    start_date: Optional[datetime] = Field(default=None, alias="startDate")
     title: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["current", "endDate", "organizationName", "startDate", "title"]
 

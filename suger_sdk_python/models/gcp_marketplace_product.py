@@ -24,6 +24,8 @@ from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.gcp_marketplace_product_derived_discovery_state import GcpMarketplaceProductDerivedDiscoveryState
 from suger_sdk_python.models.gcp_marketplace_product_listing_spec import GcpMarketplaceProductListingSpec
 from suger_sdk_python.models.gcp_marketplace_product_service_config import GcpMarketplaceProductServiceConfig
+from suger_sdk_python.models.gcp_marketplace_product_validation_summary import GcpMarketplaceProductValidationSummary
+from suger_sdk_python.models.gcp_marketplace_standard_offer import GcpMarketplaceStandardOffer
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -42,8 +44,9 @@ class GcpMarketplaceProduct(BaseModel):
     revision_id: Optional[StrictStr] = Field(default=None, alias="revisionId")
     service: Optional[StrictStr] = Field(default=None, description="In format of \"services/{product-name}.endpoints.{provider-id}.cloud.goog\"")
     service_config: Optional[GcpMarketplaceProductServiceConfig] = Field(default=None, alias="serviceConfig")
-    validation_summary: Optional[Dict[str, Any]] = Field(default=None, description="TODO: add type", alias="validationSummary")
-    __properties: ClassVar[List[str]] = ["createTime", "derivedDiscoveryState", "id", "lastPublishTime", "listingSpec", "marketplace", "name", "revisionCreateTime", "revisionId", "service", "serviceConfig", "validationSummary"]
+    standard_offers: Optional[List[GcpMarketplaceStandardOffer]] = Field(default=None, description="StandardOffers holds the currently-effective standard offers for this service, refreshed by SyncServicesViaAPI. They are the base offer used when creating a private offer via the Commerce Producer SDK, so create can resolve the base offer without a live lookup.", alias="standardOffers")
+    validation_summary: Optional[GcpMarketplaceProductValidationSummary] = Field(default=None, description="ValidationSummary is Google's own publish-readiness summary for the listing, mirrored verbatim from the Commerce Producer API response. Suger never computes or edits it.", alias="validationSummary")
+    __properties: ClassVar[List[str]] = ["createTime", "derivedDiscoveryState", "id", "lastPublishTime", "listingSpec", "marketplace", "name", "revisionCreateTime", "revisionId", "service", "serviceConfig", "standardOffers", "validationSummary"]
 
     @field_validator('marketplace')
     def marketplace_validate_enum(cls, value):
@@ -103,6 +106,16 @@ class GcpMarketplaceProduct(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of service_config
         if self.service_config:
             _dict['serviceConfig'] = self.service_config.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in standard_offers (list)
+        _items = []
+        if self.standard_offers:
+            for _item_standard_offers in self.standard_offers:
+                if _item_standard_offers:
+                    _items.append(_item_standard_offers.to_dict())
+            _dict['standardOffers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of validation_summary
+        if self.validation_summary:
+            _dict['validationSummary'] = self.validation_summary.to_dict()
         return _dict
 
     @classmethod
@@ -126,7 +139,8 @@ class GcpMarketplaceProduct(BaseModel):
             "revisionId": obj.get("revisionId"),
             "service": obj.get("service"),
             "serviceConfig": GcpMarketplaceProductServiceConfig.from_dict(obj["serviceConfig"]) if obj.get("serviceConfig") is not None else None,
-            "validationSummary": obj.get("validationSummary")
+            "standardOffers": [GcpMarketplaceStandardOffer.from_dict(_item) for _item in obj["standardOffers"]] if obj.get("standardOffers") is not None else None,
+            "validationSummary": GcpMarketplaceProductValidationSummary.from_dict(obj["validationSummary"]) if obj.get("validationSummary") is not None else None
         })
         return _obj
 

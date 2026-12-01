@@ -1,6 +1,6 @@
 [project]
 name = "suger_sdk_python"
-version = "v3.128.222"
+version = "v3.128.223"
 description = "Suger API"
 authors = [
   {name = "Suger Support",email = "support@suger.io"},

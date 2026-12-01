@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**var_date** | **str** |  | [optional] 
+**var_date** | **datetime** |  | [optional] 
 **dimension_key** | **str** |  | [optional] 
 **quantity** | **float** |  | [optional] 
 

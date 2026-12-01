@@ -27,12 +27,17 @@ class SupportTicketStatus(str, Enum):
     """
     allowed enum values
     """
-    SupportTicketStatus_OPEN = 'OPEN'
+    SupportTicketStatus_TODO = 'TODO'
     SupportTicketStatus_IN_PROGRESS = 'IN PROGRESS'
+    SupportTicketStatus_DONE = 'DONE'
+    SupportTicketStatus_OPEN = 'OPEN'
     SupportTicketStatus_IN_REVIEW = 'IN REVIEW'
     SupportTicketStatus_BLOCKED = 'BLOCKED'
     SupportTicketStatus_CLOSED = 'CLOSED'
     SupportTicketStatus_ARCHIVED = 'ARCHIVED'
+    SupportTicketStatus_PENDING_DEPLOYMENT = 'PENDING DEPLOYMENT'
+    SupportTicketStatus_PENDING_VERIFICATION = 'PENDING VERIFICATION'
+    SupportTicketStatus_WAITING_ON_CUSTOMER = 'WAITING ON CUSTOMER'
     SupportTicketStatus_DELETED = 'DELETED'
 
     @classmethod

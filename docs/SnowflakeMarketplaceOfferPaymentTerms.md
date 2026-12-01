@@ -5,9 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**allowed_payment_methods** | **List[str]** | Allowed payment methods. Accepted values are CREDIT_CARD, INSTALLMENT. | [optional] 
+**allowed_payment_methods** | **List[str]** | Allowed payment methods. Accepted values are CREDIT_CARD, INVOICE. | [optional] 
 **installment_schedule** | [**SnowflakeMarketplacePlanInstallmentSchedule**](SnowflakeMarketplacePlanInstallmentSchedule.md) | The installment schedule for the offer. | [optional] 
-**payment_type** | **str** | The pricing plan payment types. Accepted values are INVOICE, CREDIT_CARD, INSTALLMENT. | [optional] 
+**net_payment_terms_days** | **int** | Net payment terms in days. Accepted values are 30, 60, 90. Omit for \&quot;Due on receipt\&quot;. | [optional] 
+**payment_type** | **str** | The payment type. Accepted values are FULL, UPFRONT, INSTALLMENT. | [optional] 
 
 ## Example
 

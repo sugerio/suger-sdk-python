@@ -28,7 +28,9 @@ class TimeUnit(str, Enum):
     allowed enum values
     """
     TimeUnit_DAY = 'DAY'
+    TimeUnit_WEEK = 'WEEK'
     TimeUnit_MONTH = 'MONTH'
+    TimeUnit_QUARTER = 'QUARTER'
     TimeUnit_YEAR = 'YEAR'
 
     @classmethod

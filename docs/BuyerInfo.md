@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **last_modified_by** | **str** | Last modifier user ID. | [optional] 
 **metronome_customer_id** | **str** | The metronome customer ID for the buyer if it is connected to a metronome customer. | [optional] 
 **offer_count** | **int** | The number of offers related to the buyer. | [optional] 
+**oracle_buyer** | [**OracleMarketplaceBuyer**](OracleMarketplaceBuyer.md) | Buyer tenancy on Oracle Cloud Marketplace | [optional] 
 **orb_customer_id** | **str** | The orb customer ID for the buyer if it is connected to a orb customer. | [optional] 
 **payment_config** | [**PaymentConfig**](PaymentConfig.md) | Payment Config for billing. | [optional] 
 **quickbooks_customer_id** | **str** | The quickbooks customer ID for the buyer if it is connected to a quickbooks customer. | [optional] 

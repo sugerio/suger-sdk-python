@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **revenue_share** | [**GcpMarketplaceRevenueShareValue**](GcpMarketplaceRevenueShareValue.md) |  | [optional] 
 **revenue_share_type** | [**GcpMarketplaceRevenueShareType**](GcpMarketplaceRevenueShareType.md) |  | [optional] 
-**start_time** | **str** |  | [optional] 
+**start_time** | **datetime** |  | [optional] 
 
 ## Example
 

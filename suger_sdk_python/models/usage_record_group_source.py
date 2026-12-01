@@ -29,6 +29,7 @@ class UsageRecordGroupSource(str, Enum):
     """
     UsageRecordGroupSourceUNKNOWN = ''
     UsageRecordGroupSourceAPI = 'API'
+    UsageRecordGroupSourceCHARGEBEE = 'CHARGEBEE'
     UsageRecordGroupSourceINTERNAL = 'INTERNAL'
     UsageRecordGroupSourceLAGO = 'LAGO'
     UsageRecordGroupSourceMETRONOME = 'METRONOME'

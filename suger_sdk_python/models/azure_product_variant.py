@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.azure_government_certification import AzureGovernmentCertification
 from suger_sdk_python.models.azure_product_feature_availability import AzureProductFeatureAvailability
+from suger_sdk_python.models.azure_product_variant_sub_type import AzureProductVariantSubType
 from suger_sdk_python.models.azure_type_value import AzureTypeValue
 from typing import Optional, Set
 from typing_extensions import Self
@@ -42,7 +43,8 @@ class AzureProductVariant(BaseModel):
     reference_variant_id: Optional[StrictStr] = Field(default=None, alias="referenceVariantID")
     resource_type: Optional[StrictStr] = Field(default=None, alias="resourceType")
     state: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["azureGovernmentCertifications", "cloudAvailabilities", "conversionPaths", "extendedProperties", "externalID", "featureAvailabilities", "friendlyName", "id", "leadGenID", "referenceVariantID", "resourceType", "state"]
+    sub_type: Optional[AzureProductVariantSubType] = Field(default=None, alias="subType")
+    __properties: ClassVar[List[str]] = ["azureGovernmentCertifications", "cloudAvailabilities", "conversionPaths", "extendedProperties", "externalID", "featureAvailabilities", "friendlyName", "id", "leadGenID", "referenceVariantID", "resourceType", "state", "subType"]
 
     @field_validator('resource_type')
     def resource_type_validate_enum(cls, value):
@@ -147,7 +149,8 @@ class AzureProductVariant(BaseModel):
             "leadGenID": obj.get("leadGenID"),
             "referenceVariantID": obj.get("referenceVariantID"),
             "resourceType": obj.get("resourceType"),
-            "state": obj.get("state")
+            "state": obj.get("state"),
+            "subType": obj.get("subType")
         })
         return _obj
 

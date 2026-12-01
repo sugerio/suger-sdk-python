@@ -19,8 +19,11 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from suger_sdk_python.models.gcp_offer_sku_discount import GcpOfferSkuDiscount
+from suger_sdk_python.models.gcp_previous_credit_balance_policy import GcpPreviousCreditBalancePolicy
+from suger_sdk_python.models.offer_discount_group_application import OfferDiscountGroupApplication
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -32,9 +35,13 @@ class PaymentInstallment(BaseModel):
     charge_on: Optional[datetime] = Field(default=None, description="When the buyer will be charged for this installment. If it is null, the buyer will be charged on the effective date of the entitlement.", alias="chargeOn")
     charge_on_str: Optional[StrictStr] = Field(default=None, description="The charge on date in string format. It is used for front-end display only.", alias="chargeOnStr")
     credit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Used in GCP Marketplace private offer as one-time credit. Default as zero if there is no credit.")
-    discount_percentage: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The discount percentage off the original price. For GCP Marketplace, it can be discount off the commitment amount or discount off the usage price. The value is between 0 to 100. For example, 20 means 20% off. Default as zero if there is no discount.", alias="discountPercentage")
+    discount_group_applications: Optional[List[OfferDiscountGroupApplication]] = Field(default=None, description="DiscountGroupApplications is the per-installment tag-based discount configuration (front-end-computed, backend store-only). It mirrors OfferInfo.DiscountGroupApplications but is scoped to this installment so GCP PREPAY offers can carry different metric discounts per installment under the dimension-tag (\"ON\") mode. It is an audit / re-render / re-resolve input — NOT the price source of truth (the submitted price is SkuDiscounts + DiscountPercentage).  Unlike the offer-level OfferInfo.DiscountGroupApplications (retained across marketplace sync), this per-installment field is BEST-EFFORT: preserved on Suger-side info writes (draft save / edit), but the GCP marketplace-sync path rebuilds PaymentInstallments from GCP-derived fields and may drop it. After such a sync the panel re-hydrates flat from SkuDiscounts, so the price is always correct and only the group-structure fidelity degrades. Do not assume durability through GCP sync.", alias="discountGroupApplications")
+    discount_percentage: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The discount percentage off the original price. For GCP Marketplace, it can be discount off the commitment amount or discount off the usage price. The value is between 0 to 100. For example, 20 means 20% off. Absent if it was never set; a saved 0 is returned as 0.", alias="discountPercentage")
+    invoice_on_acceptance: Optional[StrictBool] = Field(default=None, description="For AWS agreement-based offers, invoice on acceptance instead of on a fixed date. The charge date is resolved to UTC today when the draft is submitted.", alias="invoiceOnAcceptance")
     original_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The original amount before discount if there is a discount off the original price. nil if there is no discount.", alias="originalAmount")
-    __properties: ClassVar[List[str]] = ["amount", "chargeOn", "chargeOnStr", "credit", "discountPercentage", "originalAmount"]
+    previous_credit_balance_policy: Optional[GcpPreviousCreditBalancePolicy] = Field(default=None, description="PreviousCreditBalancePolicy decides whether the unused commitment balance and free credit carried from the PRIOR installment survive into this one. GCP exposes it as a property of the commitment, so it only applies to a committed-use (CUD) usage plan on Custom payment recurrence; it is meaningless on the first installment, which has no prior balance.  The empty zero value is equivalent to GcpPreviousCreditBalancePolicy_UNSPECIFIED — every offer predating this field carries it, and both mean the balance rolls over.", alias="previousCreditBalancePolicy")
+    sku_discounts: Optional[List[GcpOfferSkuDiscount]] = Field(default=None, description="SkuDiscounts contains per-metric discount percentages for GCP marketplace offers (PREPAY). Each entry specifies a discount for a specific usage metric identified by its metricId (from the plan's priceInfo.usageFees). When specified, these per-SKU discounts are applied instead of the general DiscountPercentage for the corresponding metrics. The general DiscountPercentage still applies to metrics not listed in SkuDiscounts.", alias="skuDiscounts")
+    __properties: ClassVar[List[str]] = ["amount", "chargeOn", "chargeOnStr", "credit", "discountGroupApplications", "discountPercentage", "invoiceOnAcceptance", "originalAmount", "previousCreditBalancePolicy", "skuDiscounts"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -75,6 +82,20 @@ class PaymentInstallment(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in discount_group_applications (list)
+        _items = []
+        if self.discount_group_applications:
+            for _item_discount_group_applications in self.discount_group_applications:
+                if _item_discount_group_applications:
+                    _items.append(_item_discount_group_applications.to_dict())
+            _dict['discountGroupApplications'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in sku_discounts (list)
+        _items = []
+        if self.sku_discounts:
+            for _item_sku_discounts in self.sku_discounts:
+                if _item_sku_discounts:
+                    _items.append(_item_sku_discounts.to_dict())
+            _dict['skuDiscounts'] = _items
         return _dict
 
     @classmethod
@@ -91,8 +112,12 @@ class PaymentInstallment(BaseModel):
             "chargeOn": obj.get("chargeOn"),
             "chargeOnStr": obj.get("chargeOnStr"),
             "credit": obj.get("credit"),
+            "discountGroupApplications": [OfferDiscountGroupApplication.from_dict(_item) for _item in obj["discountGroupApplications"]] if obj.get("discountGroupApplications") is not None else None,
             "discountPercentage": obj.get("discountPercentage"),
-            "originalAmount": obj.get("originalAmount")
+            "invoiceOnAcceptance": obj.get("invoiceOnAcceptance"),
+            "originalAmount": obj.get("originalAmount"),
+            "previousCreditBalancePolicy": obj.get("previousCreditBalancePolicy"),
+            "skuDiscounts": [GcpOfferSkuDiscount.from_dict(_item) for _item in obj["skuDiscounts"]] if obj.get("skuDiscounts") is not None else None
         })
         return _obj
 

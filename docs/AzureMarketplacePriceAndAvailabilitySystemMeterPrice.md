@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**price** | **float** | default 0 | [optional] 
+**price** | **float** | Monthly USD price per billing unit. Only one of Price or Prices should be set. | [optional] 
 **price_input_option** | **str** |  | [optional] 
-**prices** | [**List[AzureMarketplacePrice]**](AzureMarketplacePrice.md) |  | [optional] 
+**prices** | [**List[AzureMarketplacePrice]**](AzureMarketplacePrice.md) | Only set for perMarket pricing. minItems: 1 when present. | [optional] 
 
 ## Example
 

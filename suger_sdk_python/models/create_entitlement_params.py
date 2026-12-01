@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -28,10 +29,10 @@ class CreateEntitlementParams(BaseModel):
     CreateEntitlementParams
     """ # noqa: E501
     buyer_id: Optional[StrictStr] = Field(default=None, alias="buyerId")
-    end_date: Optional[StrictStr] = Field(default=None, description="The end date of the entitlement. If it is null, the entitlement will ends based on the offer. If it is in the past, the entitlement will be created as CANCELLED status.", alias="endDate")
+    end_date: Optional[datetime] = Field(default=None, description="The end date of the entitlement. If it is null, the entitlement will ends based on the offer. If it is in the past, the entitlement will be created as CANCELLED status.", alias="endDate")
     offer_id: Optional[StrictStr] = Field(default=None, alias="offerId")
     organization_id: Optional[StrictStr] = Field(default=None, alias="organizationId")
-    start_date: Optional[StrictStr] = Field(default=None, description="The start date of the entitlement. If it is null, the entitlement starts immediately. It can be in the future or in the past.", alias="startDate")
+    start_date: Optional[datetime] = Field(default=None, description="The start date of the entitlement. If it is null, the entitlement starts immediately. It can be in the future or in the past.", alias="startDate")
     __properties: ClassVar[List[str]] = ["buyerId", "endDate", "offerId", "organizationId", "startDate"]
 
     model_config = ConfigDict(

@@ -19,9 +19,10 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.auditing_event_priority import AuditingEventPriority
+from suger_sdk_python.models.created_by_source import CreatedBySource
 from suger_sdk_python.models.entity_type import EntityType
 from suger_sdk_python.models.last_modified_by import LastModifiedBy
 from suger_sdk_python.models.notification_channel import NotificationChannel
@@ -38,10 +39,11 @@ class NotificationEvent(BaseModel):
     """ # noqa: E501
     action: Optional[NotificationEventAction] = None
     cc_contact_ids: Optional[List[StrictStr]] = Field(default=None, description="Cc contactIds that will receive this notification", alias="ccContactIds")
-    channels: Optional[List[NotificationChannel]] = Field(default=None, description="The list of channels this event will be sent to, e.g., [\"SLACK\", \"EMAIL\"]")
+    channels: Optional[List[NotificationChannel]] = Field(default=None, description="Channels lists where this event is delivered, e.g., [\"SLACK\", \"EMAIL\"]. Empty + RequireAudit=true means audit-only: the event reaches the Activity timeline but no outbound channel. Delivery handlers MUST gate their Match on Channels for that contract to hold.")
     contact_emails: Optional[List[StrictStr]] = Field(default=None, description="Contact emails that will receive this notification", alias="contactEmails")
     contact_ids: Optional[List[StrictStr]] = Field(default=None, description="ContactIds that will receive this notification", alias="contactIds")
     created_by: Optional[LastModifiedBy] = Field(default=None, description="Who originally created or triggered this notification event. It can be user or API client.", alias="createdBy")
+    created_by_source: Optional[CreatedBySource] = Field(default=None, description="CreatedBySource is the channel the operation came through — one of the six event-side values (USER, SALESFORCE, HUBSPOT, API, SUGER_AI, SUGER_BACKEND), fixed at recording time. Empty only on rows persisted before source tracking existed or on payloads that crossed a deployment window; readers render empty as \"no source\", never coerce it (docs/design/api-user-tracking).", alias="createdBySource")
     custom_fields: Optional[Dict[str, Any]] = Field(default=None, description="Custom fields of the notification event.", alias="customFields")
     entity_id: Optional[StrictStr] = Field(default=None, alias="entityID")
     entity_name: Optional[StrictStr] = Field(default=None, description="The name of the entity.", alias="entityName")
@@ -60,7 +62,8 @@ class NotificationEvent(BaseModel):
     timestamp: Optional[datetime] = Field(default=None, description="timestamp of the event when it is scheduled or created.")
     title: Optional[StrictStr] = Field(default=None, description="The title of the notification event such as email subject, action item title.")
     track_events: Optional[List[TrackEvent]] = Field(default=None, description="The track events of the notification event.", alias="trackEvents")
-    __properties: ClassVar[List[str]] = ["action", "ccContactIds", "channels", "contactEmails", "contactIds", "createdBy", "customFields", "entityID", "entityName", "entityStatus", "entityType", "eventID", "eventStatus", "info", "isActionItem", "lastUpdateTime", "message", "organizationID", "partner", "priority", "requireAudit", "timestamp", "title", "trackEvents"]
+    version: Optional[StrictInt] = Field(default=None, description="Version identifies the schema version of this envelope. Consumers reject unknown versions (leave for redelivery to DLQ) so a future shape change doesn't silently poison old consumers. Missing/0 → v1 (default).")
+    __properties: ClassVar[List[str]] = ["action", "ccContactIds", "channels", "contactEmails", "contactIds", "createdBy", "createdBySource", "customFields", "entityID", "entityName", "entityStatus", "entityType", "eventID", "eventStatus", "info", "isActionItem", "lastUpdateTime", "message", "organizationID", "partner", "priority", "requireAudit", "timestamp", "title", "trackEvents", "version"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -129,6 +132,7 @@ class NotificationEvent(BaseModel):
             "contactEmails": obj.get("contactEmails"),
             "contactIds": obj.get("contactIds"),
             "createdBy": LastModifiedBy.from_dict(obj["createdBy"]) if obj.get("createdBy") is not None else None,
+            "createdBySource": obj.get("createdBySource"),
             "customFields": obj.get("customFields"),
             "entityID": obj.get("entityID"),
             "entityName": obj.get("entityName"),
@@ -146,7 +150,8 @@ class NotificationEvent(BaseModel):
             "requireAudit": obj.get("requireAudit"),
             "timestamp": obj.get("timestamp"),
             "title": obj.get("title"),
-            "trackEvents": [TrackEvent.from_dict(_item) for _item in obj["trackEvents"]] if obj.get("trackEvents") is not None else None
+            "trackEvents": [TrackEvent.from_dict(_item) for _item in obj["trackEvents"]] if obj.get("trackEvents") is not None else None,
+            "version": obj.get("version")
         })
         return _obj
 

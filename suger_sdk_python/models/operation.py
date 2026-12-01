@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.operation_type import OperationType
 from typing import Optional, Set
@@ -29,7 +29,11 @@ class Operation(BaseModel):
     """
     Operation
     """ # noqa: E501
-    child_workflow_operations: Optional[List[Operation]] = Field(default=None, description="Only populated if it has child workflows. Otherwise it is nil.", alias="childWorkflowOperations")
+    child_completed: Optional[StrictInt] = Field(default=None, alias="childCompleted")
+    child_failed: Optional[StrictInt] = Field(default=None, description="ChildFailed sums Failed + Terminated + TimedOut + Canceled.", alias="childFailed")
+    child_offset_token: Optional[StrictStr] = Field(default=None, description="Pagination token for the next page of ChildWorkflowOperations. Empty string means no more pages. Pass back as `childOffsetToken` query param.", alias="childOffsetToken")
+    child_total: Optional[StrictInt] = Field(default=None, description="Aggregate child counts from the visibility index. Populated alongside ChildWorkflowOperations when the parent is a batch workflow. Use these for total/success/failure stats rather than len(ChildWorkflowOperations). `omitempty` is intentionally omitted: callers distinguish \"BE populated these\" from \"fall back\" by field presence, so zero must round-trip.", alias="childTotal")
+    child_workflow_operations: Optional[List[Operation]] = Field(default=None, description="Only populated if it has child workflows. Otherwise it is nil. May be a truncated page; ChildTotal/ChildCompleted/ChildFailed reflect the full aggregate from Temporal's visibility index.", alias="childWorkflowOperations")
     end_time: Optional[datetime] = Field(default=None, alias="endTime")
     id: Optional[StrictStr] = Field(default=None, description="Operation ID.")
     memo: Optional[Dict[str, Dict[str, Any]]] = None
@@ -39,7 +43,7 @@ class Operation(BaseModel):
     start_time: Optional[datetime] = Field(default=None, alias="startTime")
     status: Optional[StrictStr] = None
     type: Optional[OperationType] = None
-    __properties: ClassVar[List[str]] = ["childWorkflowOperations", "endTime", "id", "memo", "message", "name", "runId", "startTime", "status", "type"]
+    __properties: ClassVar[List[str]] = ["childCompleted", "childFailed", "childOffsetToken", "childTotal", "childWorkflowOperations", "endTime", "id", "memo", "message", "name", "runId", "startTime", "status", "type"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +103,10 @@ class Operation(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "childCompleted": obj.get("childCompleted"),
+            "childFailed": obj.get("childFailed"),
+            "childOffsetToken": obj.get("childOffsetToken"),
+            "childTotal": obj.get("childTotal"),
             "childWorkflowOperations": [Operation.from_dict(_item) for _item in obj["childWorkflowOperations"]] if obj.get("childWorkflowOperations") is not None else None,
             "endTime": obj.get("endTime"),
             "id": obj.get("id"),

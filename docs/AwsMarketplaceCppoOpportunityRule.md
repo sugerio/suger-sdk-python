@@ -5,13 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**availability_end_date** | **str** |  | [optional] 
+**availability_end_date** | **datetime** |  | [optional] 
 **id** | **str** | Output only. | [optional] 
 **negative_targeting** | [**AwsMarketplaceCppoOpportunityNegativeTargeting**](AwsMarketplaceCppoOpportunityNegativeTargeting.md) | Negative targeting defines the criteria which any customer&#39;s profile should fulfill to be restricted to access the offer. | [optional] 
 **offers_max_quantity** | **int** |  | [optional] 
 **positive_targeting** | [**AwsMarketplaceCppoOpportunityPositiveTargeting**](AwsMarketplaceCppoOpportunityPositiveTargeting.md) | Positive targeting defines the criteria which any buyer&#39;s profile should fulfill in order to be allowed to access the offer. | [optional] 
 **reseller_account_id** | **str** |  | [optional] 
 **reseller_legal_name** | **str** |  | [optional] 
+**reseller_role** | [**AwsMarketplaceResellerRole**](AwsMarketplaceResellerRole.md) |  | [optional] 
 **type** | [**AwsMarketplaceCppoOpportunityRuleType**](AwsMarketplaceCppoOpportunityRuleType.md) |  | [optional] 
 **usage** | **str** |  | [optional] 
 

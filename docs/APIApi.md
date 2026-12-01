@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **get_api_client**
-> GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient get_api_client(org_id, api_client_id)
+> LibIdentityApiClient get_api_client(org_id, api_client_id)
 
 get api client
 
@@ -21,7 +21,7 @@ Get the API client by ID.
 
 ```python
 import suger_sdk_python
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_identity_api_client import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient
+from suger_sdk_python.models.lib_identity_api_client import LibIdentityApiClient
 from suger_sdk_python.rest import ApiException
 from pprint import pprint
 
@@ -70,7 +70,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient**](GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient.md)
+[**LibIdentityApiClient**](LibIdentityApiClient.md)
 
 ### Authorization
 
@@ -92,7 +92,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_api_clients**
-> List[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient] list_api_clients(org_id)
+> List[LibIdentityApiClient] list_api_clients(org_id)
 
 list api clients
 
@@ -104,7 +104,7 @@ List all API clients in the given organization.
 
 ```python
 import suger_sdk_python
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_identity_api_client import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient
+from suger_sdk_python.models.lib_identity_api_client import LibIdentityApiClient
 from suger_sdk_python.rest import ApiException
 from pprint import pprint
 
@@ -151,7 +151,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**List[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient]**](GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient.md)
+[**List[LibIdentityApiClient]**](LibIdentityApiClient.md)
 
 ### Authorization
 

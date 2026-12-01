@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.work_experience import WorkExperience
 from typing import Optional, Set
@@ -28,8 +28,12 @@ class CompanyContactInfo(BaseModel):
     """
     CompanyContactInfo
     """ # noqa: E501
+    apollo_id: Optional[StrictStr] = Field(default=None, description="ApolloID is the Apollo.io person ID for re-enrichment.", alias="apolloId")
+    is_primary: Optional[StrictBool] = Field(default=None, description="IsPrimary indicates this is the highest-seniority partnership contact.", alias="isPrimary")
+    seniority: Optional[StrictStr] = Field(default=None, description="Seniority is the contact's seniority level inferred from job title (e.g., \"vp\", \"director\", \"manager\", \"ic\").")
+    state: Optional[StrictStr] = Field(default=None, description="State is the person's state or province, as the provider spells it (e.g. \"Texas\"). It sits beside the City and Country columns so a city name shared by two states (Arlington TX / Arlington VA) can be told apart.")
     work_experiences: Optional[List[WorkExperience]] = Field(default=None, alias="workExperiences")
-    __properties: ClassVar[List[str]] = ["workExperiences"]
+    __properties: ClassVar[List[str]] = ["apolloId", "isPrimary", "seniority", "state", "workExperiences"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,6 +93,10 @@ class CompanyContactInfo(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "apolloId": obj.get("apolloId"),
+            "isPrimary": obj.get("isPrimary"),
+            "seniority": obj.get("seniority"),
+            "state": obj.get("state"),
             "workExperiences": [WorkExperience.from_dict(_item) for _item in obj["workExperiences"]] if obj.get("workExperiences") is not None else None
         })
         return _obj

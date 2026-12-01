@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Suger API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -22,9 +21,11 @@ from typing import List, Optional
 from typing_extensions import Annotated
 from suger_sdk_python.models.billing_wallet import BillingWallet
 from suger_sdk_python.models.create_buyer_params import CreateBuyerParams
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_identity_buyer import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer
+from suger_sdk_python.models.create_credit_wallet_param import CreateCreditWalletParam
+from suger_sdk_python.models.crud_list_base_response_orm_identity_buyer import CrudListBaseResponseOrmIdentityBuyer
 from suger_sdk_python.models.identity_buyer import IdentityBuyer
 from suger_sdk_python.models.update_buyer_params import UpdateBuyerParams
+from suger_sdk_python.models.update_credit_wallet_param import UpdateCreditWalletParam
 
 from suger_sdk_python.api_client import ApiClient, RequestSerialized
 from suger_sdk_python.api_response import ApiResponse
@@ -641,6 +642,7 @@ class BuyerApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         buyer_id: Annotated[StrictStr, Field(description="Buyer ID")],
+        request: Annotated[CreateCreditWalletParam, Field(description="Request body")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -662,6 +664,8 @@ class BuyerApi:
         :type org_id: str
         :param buyer_id: Buyer ID (required)
         :type buyer_id: str
+        :param request: Request body (required)
+        :type request: CreateCreditWalletParam
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -687,6 +691,7 @@ class BuyerApi:
         _param = self._create_credit_wallet_serialize(
             org_id=org_id,
             buyer_id=buyer_id,
+            request=request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -714,6 +719,7 @@ class BuyerApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         buyer_id: Annotated[StrictStr, Field(description="Buyer ID")],
+        request: Annotated[CreateCreditWalletParam, Field(description="Request body")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -735,6 +741,8 @@ class BuyerApi:
         :type org_id: str
         :param buyer_id: Buyer ID (required)
         :type buyer_id: str
+        :param request: Request body (required)
+        :type request: CreateCreditWalletParam
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -760,6 +768,7 @@ class BuyerApi:
         _param = self._create_credit_wallet_serialize(
             org_id=org_id,
             buyer_id=buyer_id,
+            request=request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -787,6 +796,7 @@ class BuyerApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         buyer_id: Annotated[StrictStr, Field(description="Buyer ID")],
+        request: Annotated[CreateCreditWalletParam, Field(description="Request body")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -808,6 +818,8 @@ class BuyerApi:
         :type org_id: str
         :param buyer_id: Buyer ID (required)
         :type buyer_id: str
+        :param request: Request body (required)
+        :type request: CreateCreditWalletParam
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -833,6 +845,7 @@ class BuyerApi:
         _param = self._create_credit_wallet_serialize(
             org_id=org_id,
             buyer_id=buyer_id,
+            request=request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -855,6 +868,7 @@ class BuyerApi:
         self,
         org_id,
         buyer_id,
+        request,
         _request_auth,
         _content_type,
         _headers,
@@ -884,6 +898,8 @@ class BuyerApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if request is not None:
+            _body_params = request
 
 
         # set the HTTP header `Accept`
@@ -894,6 +910,19 @@ class BuyerApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1806,7 +1835,7 @@ class BuyerApi:
     ) -> List[IdentityBuyer]:
         """list buyers
 
-        list buyers by the given organization with pagination and optional filters.
+        List buyers under the given organization with pagination and optional filters. NOTE: limit defaults to 1000 — always pass one. Use QueryBuyers when you need to select fields, sort, or read fewer than a page.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1894,7 +1923,7 @@ class BuyerApi:
     ) -> ApiResponse[List[IdentityBuyer]]:
         """list buyers
 
-        list buyers by the given organization with pagination and optional filters.
+        List buyers under the given organization with pagination and optional filters. NOTE: limit defaults to 1000 — always pass one. Use QueryBuyers when you need to select fields, sort, or read fewer than a page.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1982,7 +2011,7 @@ class BuyerApi:
     ) -> RESTResponseType:
         """list buyers
 
-        list buyers by the given organization with pagination and optional filters.
+        List buyers under the given organization with pagination and optional filters. NOTE: limit defaults to 1000 — always pass one. Use QueryBuyers when you need to select fields, sort, or read fewer than a page.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2151,10 +2180,10 @@ class BuyerApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer:
+    ) -> CrudListBaseResponseOrmIdentityBuyer:
         """query buyers
 
-        Query buyers with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query buyers with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2201,7 +2230,7 @@ class BuyerApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer",
+            '200': "CrudListBaseResponseOrmIdentityBuyer",
             '400': "str",
             '500': "str",
         }
@@ -2236,10 +2265,10 @@ class BuyerApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer]:
+    ) -> ApiResponse[CrudListBaseResponseOrmIdentityBuyer]:
         """query buyers
 
-        Query buyers with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query buyers with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2286,7 +2315,7 @@ class BuyerApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer",
+            '200': "CrudListBaseResponseOrmIdentityBuyer",
             '400': "str",
             '500': "str",
         }
@@ -2324,7 +2353,7 @@ class BuyerApi:
     ) -> RESTResponseType:
         """query buyers
 
-        Query buyers with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query buyers with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2371,7 +2400,7 @@ class BuyerApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer",
+            '200': "CrudListBaseResponseOrmIdentityBuyer",
             '400': "str",
             '500': "str",
         }
@@ -3076,6 +3105,7 @@ class BuyerApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         buyer_id: Annotated[StrictStr, Field(description="Buyer ID")],
         wallet_id: Annotated[StrictStr, Field(description="Wallet ID")],
+        request: Annotated[UpdateCreditWalletParam, Field(description="Request body")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3099,6 +3129,8 @@ class BuyerApi:
         :type buyer_id: str
         :param wallet_id: Wallet ID (required)
         :type wallet_id: str
+        :param request: Request body (required)
+        :type request: UpdateCreditWalletParam
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3125,6 +3157,7 @@ class BuyerApi:
             org_id=org_id,
             buyer_id=buyer_id,
             wallet_id=wallet_id,
+            request=request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3153,6 +3186,7 @@ class BuyerApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         buyer_id: Annotated[StrictStr, Field(description="Buyer ID")],
         wallet_id: Annotated[StrictStr, Field(description="Wallet ID")],
+        request: Annotated[UpdateCreditWalletParam, Field(description="Request body")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3176,6 +3210,8 @@ class BuyerApi:
         :type buyer_id: str
         :param wallet_id: Wallet ID (required)
         :type wallet_id: str
+        :param request: Request body (required)
+        :type request: UpdateCreditWalletParam
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3202,6 +3238,7 @@ class BuyerApi:
             org_id=org_id,
             buyer_id=buyer_id,
             wallet_id=wallet_id,
+            request=request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3230,6 +3267,7 @@ class BuyerApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         buyer_id: Annotated[StrictStr, Field(description="Buyer ID")],
         wallet_id: Annotated[StrictStr, Field(description="Wallet ID")],
+        request: Annotated[UpdateCreditWalletParam, Field(description="Request body")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3253,6 +3291,8 @@ class BuyerApi:
         :type buyer_id: str
         :param wallet_id: Wallet ID (required)
         :type wallet_id: str
+        :param request: Request body (required)
+        :type request: UpdateCreditWalletParam
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3279,6 +3319,7 @@ class BuyerApi:
             org_id=org_id,
             buyer_id=buyer_id,
             wallet_id=wallet_id,
+            request=request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3302,6 +3343,7 @@ class BuyerApi:
         org_id,
         buyer_id,
         wallet_id,
+        request,
         _request_auth,
         _content_type,
         _headers,
@@ -3333,6 +3375,8 @@ class BuyerApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if request is not None:
+            _body_params = request
 
 
         # set the HTTP header `Accept`
@@ -3343,6 +3387,19 @@ class BuyerApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [

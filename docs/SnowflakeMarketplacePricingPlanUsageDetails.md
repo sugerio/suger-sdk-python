@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **free_unit_kind** | **str** |  | [optional] 
 **free_units** | **float** |  | [optional] 
 **max_fee** | **float** |  | [optional] 
+**provider_usage_charges** | [**List[SnowflakeProviderUsageCharge]**](SnowflakeProviderUsageCharge.md) | ProviderUsageCharges is the catalog of billable event types for a Connected App listing, reported via SYSTEM$CREATE_MARKETPLACE_CHARGE. Authored by the provider on the listing pricing plan; Suger reads it (it is never written back). | [optional] 
 **usage_unit_kind** | **str** |  | [optional] 
 **usage_unit_price** | **float** |  | [optional] 
 

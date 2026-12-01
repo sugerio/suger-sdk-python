@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Suger API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -20,10 +19,10 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictInt, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_identity_contact import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact
+from suger_sdk_python.models.crud_list_base_response_orm_identity_contact import CrudListBaseResponseOrmIdentityContact
 from suger_sdk_python.models.identity_buyer import IdentityBuyer
 from suger_sdk_python.models.identity_contact import IdentityContact
-from suger_sdk_python.models.service_marketplace_service_api_update_contact_tags_request import ServiceMarketplaceServiceApiUpdateContactTagsRequest
+from suger_sdk_python.models.update_contact_tags_request import UpdateContactTagsRequest
 
 from suger_sdk_python.api_client import ApiClient, RequestSerialized
 from suger_sdk_python.api_response import ApiResponse
@@ -1516,7 +1515,7 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         contact_ids: Annotated[Optional[StrictStr], Field(description="Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs")] = None,
         email_domain: Annotated[Optional[StrictStr], Field(description="Email domain to filter contacts")] = None,
-        keyword: Annotated[Optional[StrictStr], Field(description="the keyword string to search contacts by name or email (uses ORM for better performance)")] = None,
+        keyword: Annotated[Optional[StrictStr], Field(description="keyword to search contacts by name or email")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0 (ignored when contactIds is provided)")] = None,
         _request_timeout: Union[
@@ -1534,7 +1533,7 @@ class ContactApi:
     ) -> List[IdentityContact]:
         """list contacts
 
-        List all contacts under the given organization. If contactIds parameter is provided, return only those specific contacts.
+        List all contacts under the given organization. If contactIds parameter is provided, return only those specific contacts. Results come back in no particular order and this operation takes no sort parameter, so it cannot answer \"top N by ...\" questions; QueryContacts covers ordering, numeric comparisons, and the co-sell metric fields such as open pipeline.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1542,7 +1541,7 @@ class ContactApi:
         :type contact_ids: str
         :param email_domain: Email domain to filter contacts
         :type email_domain: str
-        :param keyword: the keyword string to search contacts by name or email (uses ORM for better performance)
+        :param keyword: keyword to search contacts by name or email
         :type keyword: str
         :param limit: List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)
         :type limit: int
@@ -1605,7 +1604,7 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         contact_ids: Annotated[Optional[StrictStr], Field(description="Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs")] = None,
         email_domain: Annotated[Optional[StrictStr], Field(description="Email domain to filter contacts")] = None,
-        keyword: Annotated[Optional[StrictStr], Field(description="the keyword string to search contacts by name or email (uses ORM for better performance)")] = None,
+        keyword: Annotated[Optional[StrictStr], Field(description="keyword to search contacts by name or email")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0 (ignored when contactIds is provided)")] = None,
         _request_timeout: Union[
@@ -1623,7 +1622,7 @@ class ContactApi:
     ) -> ApiResponse[List[IdentityContact]]:
         """list contacts
 
-        List all contacts under the given organization. If contactIds parameter is provided, return only those specific contacts.
+        List all contacts under the given organization. If contactIds parameter is provided, return only those specific contacts. Results come back in no particular order and this operation takes no sort parameter, so it cannot answer \"top N by ...\" questions; QueryContacts covers ordering, numeric comparisons, and the co-sell metric fields such as open pipeline.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1631,7 +1630,7 @@ class ContactApi:
         :type contact_ids: str
         :param email_domain: Email domain to filter contacts
         :type email_domain: str
-        :param keyword: the keyword string to search contacts by name or email (uses ORM for better performance)
+        :param keyword: keyword to search contacts by name or email
         :type keyword: str
         :param limit: List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)
         :type limit: int
@@ -1694,7 +1693,7 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         contact_ids: Annotated[Optional[StrictStr], Field(description="Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs")] = None,
         email_domain: Annotated[Optional[StrictStr], Field(description="Email domain to filter contacts")] = None,
-        keyword: Annotated[Optional[StrictStr], Field(description="the keyword string to search contacts by name or email (uses ORM for better performance)")] = None,
+        keyword: Annotated[Optional[StrictStr], Field(description="keyword to search contacts by name or email")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0 (ignored when contactIds is provided)")] = None,
         _request_timeout: Union[
@@ -1712,7 +1711,7 @@ class ContactApi:
     ) -> RESTResponseType:
         """list contacts
 
-        List all contacts under the given organization. If contactIds parameter is provided, return only those specific contacts.
+        List all contacts under the given organization. If contactIds parameter is provided, return only those specific contacts. Results come back in no particular order and this operation takes no sort parameter, so it cannot answer \"top N by ...\" questions; QueryContacts covers ordering, numeric comparisons, and the co-sell metric fields such as open pipeline.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1720,7 +1719,7 @@ class ContactApi:
         :type contact_ids: str
         :param email_domain: Email domain to filter contacts
         :type email_domain: str
-        :param keyword: the keyword string to search contacts by name or email (uses ORM for better performance)
+        :param keyword: keyword to search contacts by name or email
         :type keyword: str
         :param limit: List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)
         :type limit: int
@@ -1868,8 +1867,10 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= name \\")] = None,
-        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.")] = None,
+        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1882,10 +1883,10 @@ class ContactApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact:
+    ) -> CrudListBaseResponseOrmIdentityContact:
         """query contacts
 
-        Query contacts with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query contacts with filtering, sorting, and pagination using the CRUD query language. Use it to rank or narrow contacts by a stored value, such as the top 10 AWS sales reps by open pipeline. Filtering and sorting are applied across the whole result set before pagination, so page 1 holds the global top N. Filters go in q, with qs=json selecting a tree of {\"operator\",\"field\",\"value\"} nodes combined by and/or; operators include =, !=, >, >=, <, <=, between, in, like, ilike, contains, exists and is_null. Sorts go in s, with ss=json selecting [{\"field\":\"...\",\"direction\":\"DESC\",\"type\":\"numeric\",\"nullsLast\":true}]. Set type=numeric when ordering by a number, so 1000000 orders above 72000, and nullsLast=true so contacts with no value for that field collect at the end in both directions. Set type=numeric only on a field that holds numbers: a numeric sort over text values is rejected with an invalid-input-syntax error, so order text fields with the default type=text. Cloud partner reps carry co-sell metrics under info.cosellPartnerMetrics: accountCount, inboundReferralCount, outboundReferralCount, closedWonCount, closedLostCount, successRate (win rate from 0 to 100), lastActiveTime, managedDomains, industries, plus pipeline and closedWonAmount. Those last two are objects keyed by currency, so address one currency per query, as in info.cosellPartnerMetrics.pipeline.USD; a contact whose pipeline is held in another currency will not match. A cloud partner rep is identified by the tags array, which carries \"partner\" together with one of \"aws\", \"azure\" or \"gcp\". The console's Cloud Contacts view narrows further to reps holding a cloud-provider email address, so include that clause to reproduce the same set of rows it shows. Worked example for the top 10 AWS reps by open pipeline: qs=json, q={\"operator\":\"and\",\"args\":[{\"operator\":\"contains\",\"field\":\"tags\",\"value\":\"partner\"},{\"operator\":\"contains\",\"field\":\"tags\",\"value\":\"aws\"},{\"operator\":\"ilike\",\"field\":\"email_address\",\"value\":\"@amazon.\"}]}, ss=json, s=[{\"field\":\"info.cosellPartnerMetrics.pipeline.USD\",\"direction\":\"DESC\",\"type\":\"numeric\",\"nullsLast\":true}], page_size=10. ListContacts looks contacts up by keyword, email domain, or explicit IDs and returns them without ordering; ordering and the metric fields described above are available on this operation.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1893,9 +1894,13 @@ class ContactApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param q: LISP-style filter expression (e.g., '(= name \\
+        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
+        :type qs: str
+        :param q: Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
         :type q: str
-        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
+        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
+        :type ss: str
+        :param s: Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.
         :type s: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1923,7 +1928,9 @@ class ContactApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
+            qs=qs,
             q=q,
+            ss=ss,
             s=s,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1932,7 +1939,7 @@ class ContactApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact",
+            '200': "CrudListBaseResponseOrmIdentityContact",
             '400': "str",
             '500': "str",
         }
@@ -1953,8 +1960,10 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= name \\")] = None,
-        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.")] = None,
+        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1967,10 +1976,10 @@ class ContactApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact]:
+    ) -> ApiResponse[CrudListBaseResponseOrmIdentityContact]:
         """query contacts
 
-        Query contacts with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query contacts with filtering, sorting, and pagination using the CRUD query language. Use it to rank or narrow contacts by a stored value, such as the top 10 AWS sales reps by open pipeline. Filtering and sorting are applied across the whole result set before pagination, so page 1 holds the global top N. Filters go in q, with qs=json selecting a tree of {\"operator\",\"field\",\"value\"} nodes combined by and/or; operators include =, !=, >, >=, <, <=, between, in, like, ilike, contains, exists and is_null. Sorts go in s, with ss=json selecting [{\"field\":\"...\",\"direction\":\"DESC\",\"type\":\"numeric\",\"nullsLast\":true}]. Set type=numeric when ordering by a number, so 1000000 orders above 72000, and nullsLast=true so contacts with no value for that field collect at the end in both directions. Set type=numeric only on a field that holds numbers: a numeric sort over text values is rejected with an invalid-input-syntax error, so order text fields with the default type=text. Cloud partner reps carry co-sell metrics under info.cosellPartnerMetrics: accountCount, inboundReferralCount, outboundReferralCount, closedWonCount, closedLostCount, successRate (win rate from 0 to 100), lastActiveTime, managedDomains, industries, plus pipeline and closedWonAmount. Those last two are objects keyed by currency, so address one currency per query, as in info.cosellPartnerMetrics.pipeline.USD; a contact whose pipeline is held in another currency will not match. A cloud partner rep is identified by the tags array, which carries \"partner\" together with one of \"aws\", \"azure\" or \"gcp\". The console's Cloud Contacts view narrows further to reps holding a cloud-provider email address, so include that clause to reproduce the same set of rows it shows. Worked example for the top 10 AWS reps by open pipeline: qs=json, q={\"operator\":\"and\",\"args\":[{\"operator\":\"contains\",\"field\":\"tags\",\"value\":\"partner\"},{\"operator\":\"contains\",\"field\":\"tags\",\"value\":\"aws\"},{\"operator\":\"ilike\",\"field\":\"email_address\",\"value\":\"@amazon.\"}]}, ss=json, s=[{\"field\":\"info.cosellPartnerMetrics.pipeline.USD\",\"direction\":\"DESC\",\"type\":\"numeric\",\"nullsLast\":true}], page_size=10. ListContacts looks contacts up by keyword, email domain, or explicit IDs and returns them without ordering; ordering and the metric fields described above are available on this operation.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1978,9 +1987,13 @@ class ContactApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param q: LISP-style filter expression (e.g., '(= name \\
+        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
+        :type qs: str
+        :param q: Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
         :type q: str
-        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
+        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
+        :type ss: str
+        :param s: Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.
         :type s: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2008,7 +2021,9 @@ class ContactApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
+            qs=qs,
             q=q,
+            ss=ss,
             s=s,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2017,7 +2032,7 @@ class ContactApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact",
+            '200': "CrudListBaseResponseOrmIdentityContact",
             '400': "str",
             '500': "str",
         }
@@ -2038,8 +2053,10 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= name \\")] = None,
-        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.")] = None,
+        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2055,7 +2072,7 @@ class ContactApi:
     ) -> RESTResponseType:
         """query contacts
 
-        Query contacts with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query contacts with filtering, sorting, and pagination using the CRUD query language. Use it to rank or narrow contacts by a stored value, such as the top 10 AWS sales reps by open pipeline. Filtering and sorting are applied across the whole result set before pagination, so page 1 holds the global top N. Filters go in q, with qs=json selecting a tree of {\"operator\",\"field\",\"value\"} nodes combined by and/or; operators include =, !=, >, >=, <, <=, between, in, like, ilike, contains, exists and is_null. Sorts go in s, with ss=json selecting [{\"field\":\"...\",\"direction\":\"DESC\",\"type\":\"numeric\",\"nullsLast\":true}]. Set type=numeric when ordering by a number, so 1000000 orders above 72000, and nullsLast=true so contacts with no value for that field collect at the end in both directions. Set type=numeric only on a field that holds numbers: a numeric sort over text values is rejected with an invalid-input-syntax error, so order text fields with the default type=text. Cloud partner reps carry co-sell metrics under info.cosellPartnerMetrics: accountCount, inboundReferralCount, outboundReferralCount, closedWonCount, closedLostCount, successRate (win rate from 0 to 100), lastActiveTime, managedDomains, industries, plus pipeline and closedWonAmount. Those last two are objects keyed by currency, so address one currency per query, as in info.cosellPartnerMetrics.pipeline.USD; a contact whose pipeline is held in another currency will not match. A cloud partner rep is identified by the tags array, which carries \"partner\" together with one of \"aws\", \"azure\" or \"gcp\". The console's Cloud Contacts view narrows further to reps holding a cloud-provider email address, so include that clause to reproduce the same set of rows it shows. Worked example for the top 10 AWS reps by open pipeline: qs=json, q={\"operator\":\"and\",\"args\":[{\"operator\":\"contains\",\"field\":\"tags\",\"value\":\"partner\"},{\"operator\":\"contains\",\"field\":\"tags\",\"value\":\"aws\"},{\"operator\":\"ilike\",\"field\":\"email_address\",\"value\":\"@amazon.\"}]}, ss=json, s=[{\"field\":\"info.cosellPartnerMetrics.pipeline.USD\",\"direction\":\"DESC\",\"type\":\"numeric\",\"nullsLast\":true}], page_size=10. ListContacts looks contacts up by keyword, email domain, or explicit IDs and returns them without ordering; ordering and the metric fields described above are available on this operation.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2063,9 +2080,13 @@ class ContactApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param q: LISP-style filter expression (e.g., '(= name \\
+        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
+        :type qs: str
+        :param q: Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
         :type q: str
-        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
+        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
+        :type ss: str
+        :param s: Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.
         :type s: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2093,7 +2114,9 @@ class ContactApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
+            qs=qs,
             q=q,
+            ss=ss,
             s=s,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2102,7 +2125,7 @@ class ContactApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact",
+            '200': "CrudListBaseResponseOrmIdentityContact",
             '400': "str",
             '500': "str",
         }
@@ -2118,7 +2141,9 @@ class ContactApi:
         org_id,
         page_size,
         page_number,
+        qs,
         q,
+        ss,
         s,
         _request_auth,
         _content_type,
@@ -2152,9 +2177,17 @@ class ContactApi:
             
             _query_params.append(('page_number', page_number))
             
+        if qs is not None:
+            
+            _query_params.append(('qs', qs))
+            
         if q is not None:
             
             _query_params.append(('q', q))
+            
+        if ss is not None:
+            
+            _query_params.append(('ss', ss))
             
         if s is not None:
             
@@ -3106,7 +3139,7 @@ class ContactApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         contact_id: Annotated[StrictStr, Field(description="Contact ID")],
-        data: Annotated[ServiceMarketplaceServiceApiUpdateContactTagsRequest, Field(description="Request Body")],
+        data: Annotated[UpdateContactTagsRequest, Field(description="Request Body")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3129,7 +3162,7 @@ class ContactApi:
         :param contact_id: Contact ID (required)
         :type contact_id: str
         :param data: Request Body (required)
-        :type data: ServiceMarketplaceServiceApiUpdateContactTagsRequest
+        :type data: UpdateContactTagsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3183,7 +3216,7 @@ class ContactApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         contact_id: Annotated[StrictStr, Field(description="Contact ID")],
-        data: Annotated[ServiceMarketplaceServiceApiUpdateContactTagsRequest, Field(description="Request Body")],
+        data: Annotated[UpdateContactTagsRequest, Field(description="Request Body")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3206,7 +3239,7 @@ class ContactApi:
         :param contact_id: Contact ID (required)
         :type contact_id: str
         :param data: Request Body (required)
-        :type data: ServiceMarketplaceServiceApiUpdateContactTagsRequest
+        :type data: UpdateContactTagsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3260,7 +3293,7 @@ class ContactApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         contact_id: Annotated[StrictStr, Field(description="Contact ID")],
-        data: Annotated[ServiceMarketplaceServiceApiUpdateContactTagsRequest, Field(description="Request Body")],
+        data: Annotated[UpdateContactTagsRequest, Field(description="Request Body")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3283,7 +3316,7 @@ class ContactApi:
         :param contact_id: Contact ID (required)
         :type contact_id: str
         :param data: Request Body (required)
-        :type data: ServiceMarketplaceServiceApiUpdateContactTagsRequest
+        :type data: UpdateContactTagsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of

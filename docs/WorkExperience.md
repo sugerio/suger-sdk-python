@@ -6,9 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **current** | **bool** | true if the work experience is current | [optional] 
-**end_date** | **str** |  | [optional] 
+**end_date** | **datetime** |  | [optional] 
 **organization_name** | **str** |  | [optional] 
-**start_date** | **str** |  | [optional] 
+**start_date** | **datetime** |  | [optional] 
 **title** | **str** |  | [optional] 
 
 ## Example

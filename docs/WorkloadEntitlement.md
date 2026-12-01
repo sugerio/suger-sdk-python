@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **external_buyer_id** | **str** |  | [optional] 
 **external_id** | **str** |  | [optional] 
 **external_product_id** | **str** |  | [optional] 
+**external_status** | **str** |  | [optional] 
 **id** | **str** |  | [optional] 
 **info** | [**EntitlementInfo**](EntitlementInfo.md) |  | [optional] 
 **last_update_time** | **datetime** |  | [optional] 

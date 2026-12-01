@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **plan_name** | **str** | The name of the plan for the metering dimension. Applicable to GCP Marketplace only. It may contains the ISO duration suffix, such as P1Y. | [optional] 
 **price_tiers** | [**List[GcpPriceTier]**](GcpPriceTier.md) | The price tiers of the metering dimension. Applicable to GCP Marketplace only. | [optional] 
 **rate** | **float** | The unit price of this usage metering dimension. | [optional] 
+**regional_rates** | [**List[RegionalRate]**](RegionalRate.md) | Per-region overrides of Rate. AWS Marketplace prices a dimension at Rate in every region unless a region is listed here, in which case that region is charged the override instead. Empty when the dimension has no regional overrides (one flat price everywhere). Applicable to AWS Marketplace. | [optional] 
 **sku_id** | **str** | The SKU ID of the metering dimension. Applicable to GCP Marketplace only. | [optional] 
 **types** | **List[str]** |  | [optional] 
 **usage_count** | [**UsageCount**](UsageCount.md) | The current Dimension Usage Count. Available when call GetEntitlement API. | [optional] 

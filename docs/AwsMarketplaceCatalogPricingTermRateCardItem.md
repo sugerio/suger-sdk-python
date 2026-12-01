@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **display_name** | **str** | These fields are used for aws discovery API result. | [optional] 
 **price** | **str** |  | [optional] 
 **quantity** | **str** |  | [optional] 
+**regional_prices** | [**List[AwsMarketplaceCatalogRegionalPrice]**](AwsMarketplaceCatalogRegionalPrice.md) | RegionalPrices overrides Price for specific regions. AWS charges Price in every region unless a region appears here, in which case that region is charged the override. Omitted by AWS when the dimension is priced the same in all regions. | [optional] 
 **unit** | **str** |  | [optional] 
 
 ## Example

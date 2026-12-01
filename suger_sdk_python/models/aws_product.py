@@ -26,6 +26,7 @@ from suger_sdk_python.models.aws_product_promotional_resources import AwsProduct
 from suger_sdk_python.models.aws_product_repository import AwsProductRepository
 from suger_sdk_python.models.aws_product_signature_verification_key import AwsProductSignatureVerificationKey
 from suger_sdk_python.models.aws_product_support_information import AwsProductSupportInformation
+from suger_sdk_python.models.aws_product_targeting import AwsProductTargeting
 from suger_sdk_python.models.aws_product_version import AwsProductVersion
 from typing import Optional, Set
 from typing_extensions import Self
@@ -40,11 +41,12 @@ class AwsProduct(BaseModel):
     repositories: Optional[List[AwsProductRepository]] = Field(default=None, alias="Repositories")
     signature_verification_keys: Optional[List[AwsProductSignatureVerificationKey]] = Field(default=None, alias="SignatureVerificationKeys")
     support_information: Optional[AwsProductSupportInformation] = Field(default=None, alias="SupportInformation")
+    targeting: Optional[AwsProductTargeting] = Field(default=None, description="Targeting is the allowlist of a Limited-visibility product: the buyer AWS accounts that can view and subscribe to it before it goes Public. Read from DescribeEntity; written with UpdateTargeting.", alias="Targeting")
     versions: Optional[List[AwsProductVersion]] = Field(default=None, alias="Versions")
     data_feed_product_id: Optional[StrictStr] = Field(default=None, description="The product Id in AWS Marketplace Data Feed Service.", alias="dataFeedProductId")
     listing_id: Optional[StrictStr] = Field(default=None, description="The listing ID in AWS Marketplace.", alias="listingId")
     product_id: Optional[StrictStr] = Field(default=None, description="AWS Product ID", alias="productId")
-    __properties: ClassVar[List[str]] = ["Description", "Dimensions", "PromotionalResources", "Repositories", "SignatureVerificationKeys", "SupportInformation", "Versions", "dataFeedProductId", "listingId", "productId"]
+    __properties: ClassVar[List[str]] = ["Description", "Dimensions", "PromotionalResources", "Repositories", "SignatureVerificationKeys", "SupportInformation", "Targeting", "Versions", "dataFeedProductId", "listingId", "productId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -115,6 +117,9 @@ class AwsProduct(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of support_information
         if self.support_information:
             _dict['SupportInformation'] = self.support_information.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of targeting
+        if self.targeting:
+            _dict['Targeting'] = self.targeting.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in versions (list)
         _items = []
         if self.versions:
@@ -140,6 +145,7 @@ class AwsProduct(BaseModel):
             "Repositories": [AwsProductRepository.from_dict(_item) for _item in obj["Repositories"]] if obj.get("Repositories") is not None else None,
             "SignatureVerificationKeys": [AwsProductSignatureVerificationKey.from_dict(_item) for _item in obj["SignatureVerificationKeys"]] if obj.get("SignatureVerificationKeys") is not None else None,
             "SupportInformation": AwsProductSupportInformation.from_dict(obj["SupportInformation"]) if obj.get("SupportInformation") is not None else None,
+            "Targeting": AwsProductTargeting.from_dict(obj["Targeting"]) if obj.get("Targeting") is not None else None,
             "Versions": [AwsProductVersion.from_dict(_item) for _item in obj["Versions"]] if obj.get("Versions") is not None else None,
             "dataFeedProductId": obj.get("dataFeedProductId"),
             "listingId": obj.get("listingId"),

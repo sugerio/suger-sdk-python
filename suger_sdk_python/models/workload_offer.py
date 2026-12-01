@@ -21,12 +21,15 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_structs_offer_sub_status import GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus
+from suger_sdk_python.models.channel_type import ChannelType
 from suger_sdk_python.models.offer_info import OfferInfo
 from suger_sdk_python.models.offer_status import OfferStatus
+from suger_sdk_python.models.offer_sub_status import OfferSubStatus
 from suger_sdk_python.models.offer_type import OfferType
 from suger_sdk_python.models.partner import Partner
 from suger_sdk_python.models.partner_service import PartnerService
+from suger_sdk_python.models.pricing_type import PricingType
+from suger_sdk_python.models.product_type import ProductType
 from suger_sdk_python.models.workload_meta_info import WorkloadMetaInfo
 from typing import Optional, Set
 from typing_extensions import Self
@@ -36,12 +39,14 @@ class WorkloadOffer(BaseModel):
     WorkloadOffer
     """ # noqa: E501
     buyer_id: Optional[StrictStr] = Field(default=None, alias="buyerID")
+    channel_type: Optional[ChannelType] = Field(default=None, alias="channelType")
     contact_ids: Optional[List[StrictStr]] = Field(default=None, alias="contactIds")
     created_by: Optional[StrictStr] = Field(default=None, alias="createdBy")
     creation_time: Optional[datetime] = Field(default=None, alias="creationTime")
     end_time: Optional[datetime] = Field(default=None, description="nullable", alias="endTime")
     expire_time: Optional[datetime] = Field(default=None, description="nullable", alias="expireTime")
     external_id: Optional[StrictStr] = Field(default=None, alias="externalID")
+    external_status: Optional[StrictStr] = Field(default=None, description="ExternalStatus is the raw status/state AWS reports on the offer entity (e.g. \"Draft\", \"Released\"), stored verbatim -- distinct from Status, which Suger derives for its own business logic. Mirrors WorkloadEntitlement.ExternalStatus.", alias="externalStatus")
     id: Optional[StrictStr] = None
     info: Optional[OfferInfo] = None
     last_update_time: Optional[datetime] = Field(default=None, alias="lastUpdateTime")
@@ -52,11 +57,13 @@ class WorkloadOffer(BaseModel):
     organization_id: Optional[StrictStr] = Field(default=None, alias="organizationID")
     partner: Optional[Partner] = None
     partner_id: Optional[StrictStr] = Field(default=None, alias="partnerID")
+    pricing_type: Optional[PricingType] = Field(default=None, alias="pricingType")
     product_id: Optional[StrictStr] = Field(default=None, alias="productID")
+    product_type: Optional[ProductType] = Field(default=None, alias="productType")
     service: Optional[PartnerService] = None
     status: Optional[OfferStatus] = None
-    sub_status: Optional[GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus] = Field(default=None, alias="subStatus")
-    __properties: ClassVar[List[str]] = ["buyerID", "contactIds", "createdBy", "creationTime", "endTime", "expireTime", "externalID", "id", "info", "lastUpdateTime", "lastUpdatedBy", "metaInfo", "name", "offerType", "organizationID", "partner", "partnerID", "productID", "service", "status", "subStatus"]
+    sub_status: Optional[OfferSubStatus] = Field(default=None, alias="subStatus")
+    __properties: ClassVar[List[str]] = ["buyerID", "channelType", "contactIds", "createdBy", "creationTime", "endTime", "expireTime", "externalID", "externalStatus", "id", "info", "lastUpdateTime", "lastUpdatedBy", "metaInfo", "name", "offerType", "organizationID", "partner", "partnerID", "pricingType", "productID", "productType", "service", "status", "subStatus"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -116,12 +123,14 @@ class WorkloadOffer(BaseModel):
 
         _obj = cls.model_validate({
             "buyerID": obj.get("buyerID"),
+            "channelType": obj.get("channelType"),
             "contactIds": obj.get("contactIds"),
             "createdBy": obj.get("createdBy"),
             "creationTime": obj.get("creationTime"),
             "endTime": obj.get("endTime"),
             "expireTime": obj.get("expireTime"),
             "externalID": obj.get("externalID"),
+            "externalStatus": obj.get("externalStatus"),
             "id": obj.get("id"),
             "info": OfferInfo.from_dict(obj["info"]) if obj.get("info") is not None else None,
             "lastUpdateTime": obj.get("lastUpdateTime"),
@@ -132,7 +141,9 @@ class WorkloadOffer(BaseModel):
             "organizationID": obj.get("organizationID"),
             "partner": obj.get("partner"),
             "partnerID": obj.get("partnerID"),
+            "pricingType": obj.get("pricingType"),
             "productID": obj.get("productID"),
+            "productType": obj.get("productType"),
             "service": obj.get("service"),
             "status": obj.get("status"),
             "subStatus": obj.get("subStatus")

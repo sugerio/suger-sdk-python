@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Suger API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -20,9 +19,13 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_product import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct
+from suger_sdk_python.models.crud_list_base_response_orm_product import CrudListBaseResponseOrmProduct
 from suger_sdk_python.models.metering_dimension import MeteringDimension
+from suger_sdk_python.models.operation_execution_details import OperationExecutionDetails
 from suger_sdk_python.models.update_product_params import UpdateProductParams
+from suger_sdk_python.models.update_product_price_request import UpdateProductPriceRequest
+from suger_sdk_python.models.update_product_price_response import UpdateProductPriceResponse
+from suger_sdk_python.models.update_product_targeting_request import UpdateProductTargetingRequest
 from suger_sdk_python.models.workload_meta_info import WorkloadMetaInfo
 from suger_sdk_python.models.workload_product import WorkloadProduct
 
@@ -64,7 +67,7 @@ class ProductApi:
     ) -> WorkloadProduct:
         """create or update draft product
 
-        Create a new draft product or update the existing draft product. When updating draft product, the product.ID is required.
+        Create a new draft product or update the existing draft product. When updating draft product, the product.ID is required. For Azure products, put all product data in info.azureProductResource. Do not send info.azureProduct (legacy format); a payload with only info.azureProduct is rejected with 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -137,7 +140,7 @@ class ProductApi:
     ) -> ApiResponse[WorkloadProduct]:
         """create or update draft product
 
-        Create a new draft product or update the existing draft product. When updating draft product, the product.ID is required.
+        Create a new draft product or update the existing draft product. When updating draft product, the product.ID is required. For Azure products, put all product data in info.azureProductResource. Do not send info.azureProduct (legacy format); a payload with only info.azureProduct is rejected with 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -210,7 +213,7 @@ class ProductApi:
     ) -> RESTResponseType:
         """create or update draft product
 
-        Create a new draft product or update the existing draft product. When updating draft product, the product.ID is required.
+        Create a new draft product or update the existing draft product. When updating draft product, the product.ID is required. For Azure products, put all product data in info.azureProductResource. Do not send info.azureProduct (legacy format); a payload with only info.azureProduct is rejected with 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -359,7 +362,7 @@ class ProductApi:
     ) -> WorkloadProduct:
         """create product
 
-        create a new product in the marketplace
+        create a new product in the marketplace. For Azure products, put all product data in info.azureProductResource. Do not send info.azureProduct (legacy format); a payload with only info.azureProduct is rejected with 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -432,7 +435,7 @@ class ProductApi:
     ) -> ApiResponse[WorkloadProduct]:
         """create product
 
-        create a new product in the marketplace
+        create a new product in the marketplace. For Azure products, put all product data in info.azureProductResource. Do not send info.azureProduct (legacy format); a payload with only info.azureProduct is rejected with 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -505,7 +508,7 @@ class ProductApi:
     ) -> RESTResponseType:
         """create product
 
-        create a new product in the marketplace
+        create a new product in the marketplace. For Azure products, put all product data in info.azureProductResource. Do not send info.azureProduct (legacy format); a payload with only info.azureProduct is rejected with 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -924,6 +927,7 @@ class ProductApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         product_id: Annotated[StrictStr, Field(description="Product ID")],
+        view: Annotated[Optional[StrictStr], Field(description="Response format: 'lite' or 'full' (default: full). 'lite' drops Info.Dimensions, which can be several MB for an aggregator-shaped product (e.g. a bundle with thousands of GCP metering dimensions). It also skips the optional AWS publish lookup. Full Limited AWS SaaS responses enrich info.pendingSubmission using a 1-minute cache and a 30-second lookup deadline; lookup failures omit this optional metadata.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -945,6 +949,8 @@ class ProductApi:
         :type org_id: str
         :param product_id: Product ID (required)
         :type product_id: str
+        :param view: Response format: 'lite' or 'full' (default: full). 'lite' drops Info.Dimensions, which can be several MB for an aggregator-shaped product (e.g. a bundle with thousands of GCP metering dimensions). It also skips the optional AWS publish lookup. Full Limited AWS SaaS responses enrich info.pendingSubmission using a 1-minute cache and a 30-second lookup deadline; lookup failures omit this optional metadata.
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -970,6 +976,7 @@ class ProductApi:
         _param = self._get_product_serialize(
             org_id=org_id,
             product_id=product_id,
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -998,6 +1005,7 @@ class ProductApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         product_id: Annotated[StrictStr, Field(description="Product ID")],
+        view: Annotated[Optional[StrictStr], Field(description="Response format: 'lite' or 'full' (default: full). 'lite' drops Info.Dimensions, which can be several MB for an aggregator-shaped product (e.g. a bundle with thousands of GCP metering dimensions). It also skips the optional AWS publish lookup. Full Limited AWS SaaS responses enrich info.pendingSubmission using a 1-minute cache and a 30-second lookup deadline; lookup failures omit this optional metadata.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1019,6 +1027,8 @@ class ProductApi:
         :type org_id: str
         :param product_id: Product ID (required)
         :type product_id: str
+        :param view: Response format: 'lite' or 'full' (default: full). 'lite' drops Info.Dimensions, which can be several MB for an aggregator-shaped product (e.g. a bundle with thousands of GCP metering dimensions). It also skips the optional AWS publish lookup. Full Limited AWS SaaS responses enrich info.pendingSubmission using a 1-minute cache and a 30-second lookup deadline; lookup failures omit this optional metadata.
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1044,6 +1054,7 @@ class ProductApi:
         _param = self._get_product_serialize(
             org_id=org_id,
             product_id=product_id,
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1072,6 +1083,7 @@ class ProductApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         product_id: Annotated[StrictStr, Field(description="Product ID")],
+        view: Annotated[Optional[StrictStr], Field(description="Response format: 'lite' or 'full' (default: full). 'lite' drops Info.Dimensions, which can be several MB for an aggregator-shaped product (e.g. a bundle with thousands of GCP metering dimensions). It also skips the optional AWS publish lookup. Full Limited AWS SaaS responses enrich info.pendingSubmission using a 1-minute cache and a 30-second lookup deadline; lookup failures omit this optional metadata.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1093,6 +1105,8 @@ class ProductApi:
         :type org_id: str
         :param product_id: Product ID (required)
         :type product_id: str
+        :param view: Response format: 'lite' or 'full' (default: full). 'lite' drops Info.Dimensions, which can be several MB for an aggregator-shaped product (e.g. a bundle with thousands of GCP metering dimensions). It also skips the optional AWS publish lookup. Full Limited AWS SaaS responses enrich info.pendingSubmission using a 1-minute cache and a 30-second lookup deadline; lookup failures omit this optional metadata.
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1118,6 +1132,7 @@ class ProductApi:
         _param = self._get_product_serialize(
             org_id=org_id,
             product_id=product_id,
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1141,6 +1156,7 @@ class ProductApi:
         self,
         org_id,
         product_id,
+        view,
         _request_auth,
         _content_type,
         _headers,
@@ -1167,6 +1183,10 @@ class ProductApi:
         if product_id is not None:
             _path_params['productId'] = product_id
         # process the query parameters
+        if view is not None:
+            
+            _query_params.append(('view', view))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -1501,6 +1521,8 @@ class ProductApi:
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="Salesforce Opportunity ID for product filtering (used with forCreateOffer=true)")] = None,
         salesforce_quote_id: Annotated[Optional[StrictStr], Field(description="Salesforce Quote ID for product filtering (used with forCreateOffer=true)")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="HubSpot Deal ID for product filtering (used with forCreateOffer=true)")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="Microsoft Dynamics 365 Opportunity GUID for product filtering (used with forCreateOffer=true)")] = None,
+        list_product_filter_script: Annotated[Optional[StrictStr], Field(description="Admin only, with forCreateOffer=true: preview this unsaved List Products Filter script; the saved one is not used for this request. Preview does not fall back: a script that matches nothing returns [] and a script that throws or sets a non-string-array productIds returns 400 with the JavaScript error. The URL-encoded script must fit the 16 KB request-line-plus-headers limit.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1516,7 +1538,7 @@ class ProductApi:
     ) -> List[WorkloadProduct]:
         """list products
 
-        list all products under the given organization
+        List products under the given organization. NOTE: limit defaults to 100 (max 1000) — always pass one, and a single call returns at most one page, never the whole catalogue. Use QueryProducts when you need to select fields, sort, or filter: this endpoint returns whole records in no particular order.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1536,6 +1558,10 @@ class ProductApi:
         :type salesforce_quote_id: str
         :param hubspot_deal_id: HubSpot Deal ID for product filtering (used with forCreateOffer=true)
         :type hubspot_deal_id: str
+        :param dynamics365_opportunity_id: Microsoft Dynamics 365 Opportunity GUID for product filtering (used with forCreateOffer=true)
+        :type dynamics365_opportunity_id: str
+        :param list_product_filter_script: Admin only, with forCreateOffer=true: preview this unsaved List Products Filter script; the saved one is not used for this request. Preview does not fall back: a script that matches nothing returns [] and a script that throws or sets a non-string-array productIds returns 400 with the JavaScript error. The URL-encoded script must fit the 16 KB request-line-plus-headers limit.
+        :type list_product_filter_script: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1568,6 +1594,8 @@ class ProductApi:
             salesforce_opportunity_id=salesforce_opportunity_id,
             salesforce_quote_id=salesforce_quote_id,
             hubspot_deal_id=hubspot_deal_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
+            list_product_filter_script=list_product_filter_script,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1577,7 +1605,10 @@ class ProductApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[WorkloadProduct]",
             '400': "str",
+            '401': "str",
+            '429': "str",
             '500': "str",
+            '503': "str",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1602,6 +1633,8 @@ class ProductApi:
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="Salesforce Opportunity ID for product filtering (used with forCreateOffer=true)")] = None,
         salesforce_quote_id: Annotated[Optional[StrictStr], Field(description="Salesforce Quote ID for product filtering (used with forCreateOffer=true)")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="HubSpot Deal ID for product filtering (used with forCreateOffer=true)")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="Microsoft Dynamics 365 Opportunity GUID for product filtering (used with forCreateOffer=true)")] = None,
+        list_product_filter_script: Annotated[Optional[StrictStr], Field(description="Admin only, with forCreateOffer=true: preview this unsaved List Products Filter script; the saved one is not used for this request. Preview does not fall back: a script that matches nothing returns [] and a script that throws or sets a non-string-array productIds returns 400 with the JavaScript error. The URL-encoded script must fit the 16 KB request-line-plus-headers limit.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1617,7 +1650,7 @@ class ProductApi:
     ) -> ApiResponse[List[WorkloadProduct]]:
         """list products
 
-        list all products under the given organization
+        List products under the given organization. NOTE: limit defaults to 100 (max 1000) — always pass one, and a single call returns at most one page, never the whole catalogue. Use QueryProducts when you need to select fields, sort, or filter: this endpoint returns whole records in no particular order.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1637,6 +1670,10 @@ class ProductApi:
         :type salesforce_quote_id: str
         :param hubspot_deal_id: HubSpot Deal ID for product filtering (used with forCreateOffer=true)
         :type hubspot_deal_id: str
+        :param dynamics365_opportunity_id: Microsoft Dynamics 365 Opportunity GUID for product filtering (used with forCreateOffer=true)
+        :type dynamics365_opportunity_id: str
+        :param list_product_filter_script: Admin only, with forCreateOffer=true: preview this unsaved List Products Filter script; the saved one is not used for this request. Preview does not fall back: a script that matches nothing returns [] and a script that throws or sets a non-string-array productIds returns 400 with the JavaScript error. The URL-encoded script must fit the 16 KB request-line-plus-headers limit.
+        :type list_product_filter_script: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1669,6 +1706,8 @@ class ProductApi:
             salesforce_opportunity_id=salesforce_opportunity_id,
             salesforce_quote_id=salesforce_quote_id,
             hubspot_deal_id=hubspot_deal_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
+            list_product_filter_script=list_product_filter_script,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1678,7 +1717,10 @@ class ProductApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[WorkloadProduct]",
             '400': "str",
+            '401': "str",
+            '429': "str",
             '500': "str",
+            '503': "str",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1703,6 +1745,8 @@ class ProductApi:
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="Salesforce Opportunity ID for product filtering (used with forCreateOffer=true)")] = None,
         salesforce_quote_id: Annotated[Optional[StrictStr], Field(description="Salesforce Quote ID for product filtering (used with forCreateOffer=true)")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="HubSpot Deal ID for product filtering (used with forCreateOffer=true)")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="Microsoft Dynamics 365 Opportunity GUID for product filtering (used with forCreateOffer=true)")] = None,
+        list_product_filter_script: Annotated[Optional[StrictStr], Field(description="Admin only, with forCreateOffer=true: preview this unsaved List Products Filter script; the saved one is not used for this request. Preview does not fall back: a script that matches nothing returns [] and a script that throws or sets a non-string-array productIds returns 400 with the JavaScript error. The URL-encoded script must fit the 16 KB request-line-plus-headers limit.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1718,7 +1762,7 @@ class ProductApi:
     ) -> RESTResponseType:
         """list products
 
-        list all products under the given organization
+        List products under the given organization. NOTE: limit defaults to 100 (max 1000) — always pass one, and a single call returns at most one page, never the whole catalogue. Use QueryProducts when you need to select fields, sort, or filter: this endpoint returns whole records in no particular order.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1738,6 +1782,10 @@ class ProductApi:
         :type salesforce_quote_id: str
         :param hubspot_deal_id: HubSpot Deal ID for product filtering (used with forCreateOffer=true)
         :type hubspot_deal_id: str
+        :param dynamics365_opportunity_id: Microsoft Dynamics 365 Opportunity GUID for product filtering (used with forCreateOffer=true)
+        :type dynamics365_opportunity_id: str
+        :param list_product_filter_script: Admin only, with forCreateOffer=true: preview this unsaved List Products Filter script; the saved one is not used for this request. Preview does not fall back: a script that matches nothing returns [] and a script that throws or sets a non-string-array productIds returns 400 with the JavaScript error. The URL-encoded script must fit the 16 KB request-line-plus-headers limit.
+        :type list_product_filter_script: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1770,6 +1818,8 @@ class ProductApi:
             salesforce_opportunity_id=salesforce_opportunity_id,
             salesforce_quote_id=salesforce_quote_id,
             hubspot_deal_id=hubspot_deal_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
+            list_product_filter_script=list_product_filter_script,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1779,7 +1829,10 @@ class ProductApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[WorkloadProduct]",
             '400': "str",
+            '401': "str",
+            '429': "str",
             '500': "str",
+            '503': "str",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1799,6 +1852,8 @@ class ProductApi:
         salesforce_opportunity_id,
         salesforce_quote_id,
         hubspot_deal_id,
+        dynamics365_opportunity_id,
+        list_product_filter_script,
         _request_auth,
         _content_type,
         _headers,
@@ -1854,6 +1909,14 @@ class ProductApi:
         if hubspot_deal_id is not None:
             
             _query_params.append(('hubspotDealId', hubspot_deal_id))
+            
+        if dynamics365_opportunity_id is not None:
+            
+            _query_params.append(('dynamics365OpportunityId', dynamics365_opportunity_id))
+            
+        if list_product_filter_script is not None:
+            
+            _query_params.append(('listProductFilterScript', list_product_filter_script))
             
         # process the header parameters
         # process the form parameters
@@ -1912,7 +1975,7 @@ class ProductApi:
     ) -> List[WorkloadProduct]:
         """list products by partner
 
-        list all products under the given organization and cloud partner
+        List all products under the given organization and cloud partner. Returns every matching product with every field and takes NO pagination. Use QueryProducts with q=(= partner \"AZURE\") and page_size — the partner filter is the only thing this endpoint adds, and q expresses it with a limit.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1985,7 +2048,7 @@ class ProductApi:
     ) -> ApiResponse[List[WorkloadProduct]]:
         """list products by partner
 
-        list all products under the given organization and cloud partner
+        List all products under the given organization and cloud partner. Returns every matching product with every field and takes NO pagination. Use QueryProducts with q=(= partner \"AZURE\") and page_size — the partner filter is the only thing this endpoint adds, and q expresses it with a limit.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2058,7 +2121,7 @@ class ProductApi:
     ) -> RESTResponseType:
         """list products by partner
 
-        list all products under the given organization and cloud partner
+        List all products under the given organization and cloud partner. Returns every matching product with every field and takes NO pagination. Use QueryProducts with q=(= partner \"AZURE\") and page_size — the partner filter is the only thing this endpoint adds, and q expresses it with a limit.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2493,9 +2556,14 @@ class ProductApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 100, max 200)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported.")] = None,
+        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported. Ignored when forCreateOffer=true.")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= partner \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format")] = None,
+        for_create_offer: Annotated[Optional[StrictBool], Field(description="When true, runs the per-org JS filter (FilterProductsForCreateOffer) on the page. fields= is ignored at the DB-SELECT level so the JS sandbox sees complete records.")] = None,
+        salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $salesforceOpportunityId. Only used when forCreateOffer=true.")] = None,
+        salesforce_quote_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $salesforceQuoteId. Only used when forCreateOffer=true.")] = None,
+        hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $hubspotDealId. Only used when forCreateOffer=true.")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $dynamics365OpportunityId (Dataverse opportunity GUID). Only used when forCreateOffer=true.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2508,10 +2576,10 @@ class ProductApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct:
+    ) -> CrudListBaseResponseOrmProduct:
         """query products
 
-        Query products with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query products with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2519,12 +2587,22 @@ class ProductApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported.
+        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported. Ignored when forCreateOffer=true.
         :type fields: str
         :param q: LISP-style filter expression (e.g., '(= partner \\
         :type q: str
         :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format
         :type s: str
+        :param for_create_offer: When true, runs the per-org JS filter (FilterProductsForCreateOffer) on the page. fields= is ignored at the DB-SELECT level so the JS sandbox sees complete records.
+        :type for_create_offer: bool
+        :param salesforce_opportunity_id: Forwarded to the JS sandbox as $salesforceOpportunityId. Only used when forCreateOffer=true.
+        :type salesforce_opportunity_id: str
+        :param salesforce_quote_id: Forwarded to the JS sandbox as $salesforceQuoteId. Only used when forCreateOffer=true.
+        :type salesforce_quote_id: str
+        :param hubspot_deal_id: Forwarded to the JS sandbox as $hubspotDealId. Only used when forCreateOffer=true.
+        :type hubspot_deal_id: str
+        :param dynamics365_opportunity_id: Forwarded to the JS sandbox as $dynamics365OpportunityId (Dataverse opportunity GUID). Only used when forCreateOffer=true.
+        :type dynamics365_opportunity_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2554,6 +2632,11 @@ class ProductApi:
             fields=fields,
             q=q,
             s=s,
+            for_create_offer=for_create_offer,
+            salesforce_opportunity_id=salesforce_opportunity_id,
+            salesforce_quote_id=salesforce_quote_id,
+            hubspot_deal_id=hubspot_deal_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2561,7 +2644,7 @@ class ProductApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct",
+            '200': "CrudListBaseResponseOrmProduct",
             '400': "str",
             '500': "str",
         }
@@ -2582,9 +2665,14 @@ class ProductApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 100, max 200)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported.")] = None,
+        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported. Ignored when forCreateOffer=true.")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= partner \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format")] = None,
+        for_create_offer: Annotated[Optional[StrictBool], Field(description="When true, runs the per-org JS filter (FilterProductsForCreateOffer) on the page. fields= is ignored at the DB-SELECT level so the JS sandbox sees complete records.")] = None,
+        salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $salesforceOpportunityId. Only used when forCreateOffer=true.")] = None,
+        salesforce_quote_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $salesforceQuoteId. Only used when forCreateOffer=true.")] = None,
+        hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $hubspotDealId. Only used when forCreateOffer=true.")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $dynamics365OpportunityId (Dataverse opportunity GUID). Only used when forCreateOffer=true.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2597,10 +2685,10 @@ class ProductApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct]:
+    ) -> ApiResponse[CrudListBaseResponseOrmProduct]:
         """query products
 
-        Query products with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query products with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2608,12 +2696,22 @@ class ProductApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported.
+        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported. Ignored when forCreateOffer=true.
         :type fields: str
         :param q: LISP-style filter expression (e.g., '(= partner \\
         :type q: str
         :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format
         :type s: str
+        :param for_create_offer: When true, runs the per-org JS filter (FilterProductsForCreateOffer) on the page. fields= is ignored at the DB-SELECT level so the JS sandbox sees complete records.
+        :type for_create_offer: bool
+        :param salesforce_opportunity_id: Forwarded to the JS sandbox as $salesforceOpportunityId. Only used when forCreateOffer=true.
+        :type salesforce_opportunity_id: str
+        :param salesforce_quote_id: Forwarded to the JS sandbox as $salesforceQuoteId. Only used when forCreateOffer=true.
+        :type salesforce_quote_id: str
+        :param hubspot_deal_id: Forwarded to the JS sandbox as $hubspotDealId. Only used when forCreateOffer=true.
+        :type hubspot_deal_id: str
+        :param dynamics365_opportunity_id: Forwarded to the JS sandbox as $dynamics365OpportunityId (Dataverse opportunity GUID). Only used when forCreateOffer=true.
+        :type dynamics365_opportunity_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2643,6 +2741,11 @@ class ProductApi:
             fields=fields,
             q=q,
             s=s,
+            for_create_offer=for_create_offer,
+            salesforce_opportunity_id=salesforce_opportunity_id,
+            salesforce_quote_id=salesforce_quote_id,
+            hubspot_deal_id=hubspot_deal_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2650,7 +2753,7 @@ class ProductApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct",
+            '200': "CrudListBaseResponseOrmProduct",
             '400': "str",
             '500': "str",
         }
@@ -2671,9 +2774,14 @@ class ProductApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 100, max 200)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported.")] = None,
+        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported. Ignored when forCreateOffer=true.")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= partner \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format")] = None,
+        for_create_offer: Annotated[Optional[StrictBool], Field(description="When true, runs the per-org JS filter (FilterProductsForCreateOffer) on the page. fields= is ignored at the DB-SELECT level so the JS sandbox sees complete records.")] = None,
+        salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $salesforceOpportunityId. Only used when forCreateOffer=true.")] = None,
+        salesforce_quote_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $salesforceQuoteId. Only used when forCreateOffer=true.")] = None,
+        hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $hubspotDealId. Only used when forCreateOffer=true.")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="Forwarded to the JS sandbox as $dynamics365OpportunityId (Dataverse opportunity GUID). Only used when forCreateOffer=true.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2689,7 +2797,7 @@ class ProductApi:
     ) -> RESTResponseType:
         """query products
 
-        Query products with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query products with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2697,12 +2805,22 @@ class ProductApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported.
+        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported. Ignored when forCreateOffer=true.
         :type fields: str
         :param q: LISP-style filter expression (e.g., '(= partner \\
         :type q: str
         :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format
         :type s: str
+        :param for_create_offer: When true, runs the per-org JS filter (FilterProductsForCreateOffer) on the page. fields= is ignored at the DB-SELECT level so the JS sandbox sees complete records.
+        :type for_create_offer: bool
+        :param salesforce_opportunity_id: Forwarded to the JS sandbox as $salesforceOpportunityId. Only used when forCreateOffer=true.
+        :type salesforce_opportunity_id: str
+        :param salesforce_quote_id: Forwarded to the JS sandbox as $salesforceQuoteId. Only used when forCreateOffer=true.
+        :type salesforce_quote_id: str
+        :param hubspot_deal_id: Forwarded to the JS sandbox as $hubspotDealId. Only used when forCreateOffer=true.
+        :type hubspot_deal_id: str
+        :param dynamics365_opportunity_id: Forwarded to the JS sandbox as $dynamics365OpportunityId (Dataverse opportunity GUID). Only used when forCreateOffer=true.
+        :type dynamics365_opportunity_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2732,6 +2850,11 @@ class ProductApi:
             fields=fields,
             q=q,
             s=s,
+            for_create_offer=for_create_offer,
+            salesforce_opportunity_id=salesforce_opportunity_id,
+            salesforce_quote_id=salesforce_quote_id,
+            hubspot_deal_id=hubspot_deal_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2739,7 +2862,7 @@ class ProductApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct",
+            '200': "CrudListBaseResponseOrmProduct",
             '400': "str",
             '500': "str",
         }
@@ -2758,6 +2881,11 @@ class ProductApi:
         fields,
         q,
         s,
+        for_create_offer,
+        salesforce_opportunity_id,
+        salesforce_quote_id,
+        hubspot_deal_id,
+        dynamics365_opportunity_id,
         _request_auth,
         _content_type,
         _headers,
@@ -2801,6 +2929,26 @@ class ProductApi:
         if s is not None:
             
             _query_params.append(('s', s))
+            
+        if for_create_offer is not None:
+            
+            _query_params.append(('forCreateOffer', for_create_offer))
+            
+        if salesforce_opportunity_id is not None:
+            
+            _query_params.append(('salesforceOpportunityId', salesforce_opportunity_id))
+            
+        if salesforce_quote_id is not None:
+            
+            _query_params.append(('salesforceQuoteId', salesforce_quote_id))
+            
+        if hubspot_deal_id is not None:
+            
+            _query_params.append(('hubspotDealId', hubspot_deal_id))
+            
+        if dynamics365_opportunity_id is not None:
+            
+            _query_params.append(('dynamics365OpportunityId', dynamics365_opportunity_id))
             
         # process the header parameters
         # process the form parameters
@@ -3751,6 +3899,942 @@ class ProductApi:
         return self.api_client.param_serialize(
             method='PATCH',
             resource_path='/org/{orgId}/product/{productId}/metaInfo',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def update_product_price(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        product_id: Annotated[StrictStr, Field(description="Product ID")],
+        data: Annotated[UpdateProductPriceRequest, Field(description="the unified pricing changes")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> UpdateProductPriceResponse:
+        """Update product pricing (unified format)
+
+        Update AWS or Azure product pricing with one partner-agnostic request (plans[] with commits + dimensions). Azure auto-goes-live. Set skipProductUpdate (without plans) to leave the list price unchanged and instead re-apply each AWS private offer's stored discount to the current list price of the product's usage dimensions; offers priced with committed or upfront terms are not re-priced.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param product_id: Product ID (required)
+        :type product_id: str
+        :param data: the unified pricing changes (required)
+        :type data: UpdateProductPriceRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_product_price_serialize(
+            org_id=org_id,
+            product_id=product_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UpdateProductPriceResponse",
+            '400': "str",
+            '409': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def update_product_price_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        product_id: Annotated[StrictStr, Field(description="Product ID")],
+        data: Annotated[UpdateProductPriceRequest, Field(description="the unified pricing changes")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[UpdateProductPriceResponse]:
+        """Update product pricing (unified format)
+
+        Update AWS or Azure product pricing with one partner-agnostic request (plans[] with commits + dimensions). Azure auto-goes-live. Set skipProductUpdate (without plans) to leave the list price unchanged and instead re-apply each AWS private offer's stored discount to the current list price of the product's usage dimensions; offers priced with committed or upfront terms are not re-priced.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param product_id: Product ID (required)
+        :type product_id: str
+        :param data: the unified pricing changes (required)
+        :type data: UpdateProductPriceRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_product_price_serialize(
+            org_id=org_id,
+            product_id=product_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UpdateProductPriceResponse",
+            '400': "str",
+            '409': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def update_product_price_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        product_id: Annotated[StrictStr, Field(description="Product ID")],
+        data: Annotated[UpdateProductPriceRequest, Field(description="the unified pricing changes")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Update product pricing (unified format)
+
+        Update AWS or Azure product pricing with one partner-agnostic request (plans[] with commits + dimensions). Azure auto-goes-live. Set skipProductUpdate (without plans) to leave the list price unchanged and instead re-apply each AWS private offer's stored discount to the current list price of the product's usage dimensions; offers priced with committed or upfront terms are not re-priced.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param product_id: Product ID (required)
+        :type product_id: str
+        :param data: the unified pricing changes (required)
+        :type data: UpdateProductPriceRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_product_price_serialize(
+            org_id=org_id,
+            product_id=product_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UpdateProductPriceResponse",
+            '400': "str",
+            '409': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _update_product_price_serialize(
+        self,
+        org_id,
+        product_id,
+        data,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if product_id is not None:
+            _path_params['productId'] = product_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if data is not None:
+            _body_params = data
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PATCH',
+            resource_path='/org/{orgId}/product/{productId}/price',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def update_product_pricing(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        product_id: Annotated[StrictStr, Field(description="Product ID")],
+        data: Annotated[WorkloadProduct, Field(description="the product with updated pricing")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> WorkloadProduct:
+        """update product pricing
+
+        update product pricing/terms info.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param product_id: Product ID (required)
+        :type product_id: str
+        :param data: the product with updated pricing (required)
+        :type data: WorkloadProduct
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_product_pricing_serialize(
+            org_id=org_id,
+            product_id=product_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadProduct",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def update_product_pricing_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        product_id: Annotated[StrictStr, Field(description="Product ID")],
+        data: Annotated[WorkloadProduct, Field(description="the product with updated pricing")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[WorkloadProduct]:
+        """update product pricing
+
+        update product pricing/terms info.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param product_id: Product ID (required)
+        :type product_id: str
+        :param data: the product with updated pricing (required)
+        :type data: WorkloadProduct
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_product_pricing_serialize(
+            org_id=org_id,
+            product_id=product_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadProduct",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def update_product_pricing_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        product_id: Annotated[StrictStr, Field(description="Product ID")],
+        data: Annotated[WorkloadProduct, Field(description="the product with updated pricing")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """update product pricing
+
+        update product pricing/terms info.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param product_id: Product ID (required)
+        :type product_id: str
+        :param data: the product with updated pricing (required)
+        :type data: WorkloadProduct
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_product_pricing_serialize(
+            org_id=org_id,
+            product_id=product_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadProduct",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _update_product_pricing_serialize(
+        self,
+        org_id,
+        product_id,
+        data,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if product_id is not None:
+            _path_params['productId'] = product_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if data is not None:
+            _body_params = data
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PATCH',
+            resource_path='/org/{orgId}/product/{productId}/pricing',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def update_product_targeting(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        product_id: Annotated[StrictStr, Field(description="Product ID")],
+        data: Annotated[UpdateProductTargetingRequest, Field(description="the complete buyer allowlist")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> OperationExecutionDetails:
+        """update product allowlist
+
+        Replace the buyer AWS accounts allowlisted to view and subscribe to a Limited-visibility AWS SaaS listing. buyerAwsAccountIds is required and is the complete allowlist: accounts not in it are removed, and an explicit empty array clears every account the seller added. Supported for AWS SaaS listings only, and only while the listing is still Limited. AWS keeps no allowlist for professional services listings, and AMI, container and machine-learning listings are not supported yet. The change is applied asynchronously; the product is marked PENDING_UPDATE and the workflow writes the terminal status.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param product_id: Product ID (required)
+        :type product_id: str
+        :param data: the complete buyer allowlist (required)
+        :type data: UpdateProductTargetingRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_product_targeting_serialize(
+            org_id=org_id,
+            product_id=product_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "OperationExecutionDetails",
+            '400': "str",
+            '409': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def update_product_targeting_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        product_id: Annotated[StrictStr, Field(description="Product ID")],
+        data: Annotated[UpdateProductTargetingRequest, Field(description="the complete buyer allowlist")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[OperationExecutionDetails]:
+        """update product allowlist
+
+        Replace the buyer AWS accounts allowlisted to view and subscribe to a Limited-visibility AWS SaaS listing. buyerAwsAccountIds is required and is the complete allowlist: accounts not in it are removed, and an explicit empty array clears every account the seller added. Supported for AWS SaaS listings only, and only while the listing is still Limited. AWS keeps no allowlist for professional services listings, and AMI, container and machine-learning listings are not supported yet. The change is applied asynchronously; the product is marked PENDING_UPDATE and the workflow writes the terminal status.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param product_id: Product ID (required)
+        :type product_id: str
+        :param data: the complete buyer allowlist (required)
+        :type data: UpdateProductTargetingRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_product_targeting_serialize(
+            org_id=org_id,
+            product_id=product_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "OperationExecutionDetails",
+            '400': "str",
+            '409': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def update_product_targeting_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        product_id: Annotated[StrictStr, Field(description="Product ID")],
+        data: Annotated[UpdateProductTargetingRequest, Field(description="the complete buyer allowlist")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """update product allowlist
+
+        Replace the buyer AWS accounts allowlisted to view and subscribe to a Limited-visibility AWS SaaS listing. buyerAwsAccountIds is required and is the complete allowlist: accounts not in it are removed, and an explicit empty array clears every account the seller added. Supported for AWS SaaS listings only, and only while the listing is still Limited. AWS keeps no allowlist for professional services listings, and AMI, container and machine-learning listings are not supported yet. The change is applied asynchronously; the product is marked PENDING_UPDATE and the workflow writes the terminal status.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param product_id: Product ID (required)
+        :type product_id: str
+        :param data: the complete buyer allowlist (required)
+        :type data: UpdateProductTargetingRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_product_targeting_serialize(
+            org_id=org_id,
+            product_id=product_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "OperationExecutionDetails",
+            '400': "str",
+            '409': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _update_product_targeting_serialize(
+        self,
+        org_id,
+        product_id,
+        data,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if product_id is not None:
+            _path_params['productId'] = product_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if data is not None:
+            _body_params = data
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PATCH',
+            resource_path='/org/{orgId}/product/{productId}/targeting',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

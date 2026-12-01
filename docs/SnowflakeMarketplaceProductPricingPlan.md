@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **pricing_model** | **str** | pricing model: USAGE_BASED, FLAT_FEE | [optional] 
 **sales_motion** | **str** | SELF_SERVE, PROACTIVE | [optional] 
 **state** | **str** | state of pricing plan | [optional] 
-**updated_on** | **str** |  | [optional] 
+**updated_on** | **datetime** |  | [optional] 
 **usage_details** | [**SnowflakeMarketplacePricingPlanUsageDetails**](SnowflakeMarketplacePricingPlanUsageDetails.md) |  | [optional] 
 **visibility** | **str** |  | [optional] 
 

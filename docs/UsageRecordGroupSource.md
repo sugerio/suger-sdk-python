@@ -7,6 +7,8 @@
 
 * `UsageRecordGroupSourceAPI` (value: `'API'`)
 
+* `UsageRecordGroupSourceCHARGEBEE` (value: `'CHARGEBEE'`)
+
 * `UsageRecordGroupSourceINTERNAL` (value: `'INTERNAL'`)
 
 * `UsageRecordGroupSourceLAGO` (value: `'LAGO'`)

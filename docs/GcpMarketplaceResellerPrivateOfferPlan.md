@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **payment_schedule** | [**PaymentScheduleType**](PaymentScheduleType.md) |  | [optional] 
 **price_model_template** | [**GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplate**](GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplate.md) | Nill if this reseller private offer plan has installmentTimelineTemplate (payment installments). | [optional] 
 **product_info** | [**GcpMarketplaceProductInfo**](GcpMarketplaceProductInfo.md) |  | [optional] 
-**replacement_metadata** | **object** |  | [optional] 
+**replacement_metadata** | [**GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata**](GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata.md) |  | [optional] 
 **resell_offer_template** | **str** | in format of \&quot;resellOfferTemplates/{resellOfferTemplateId}\&quot; | [optional] 
 **reseller_info** | [**GcpMarketplaceResellerInfo**](GcpMarketplaceResellerInfo.md) |  | [optional] 
 **reuse_policy** | [**GcpMarketplaceResellerPrivateOfferPlanReusePolicy**](GcpMarketplaceResellerPrivateOfferPlanReusePolicy.md) |  | [optional] 

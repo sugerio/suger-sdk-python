@@ -26,6 +26,7 @@ from suger_sdk_python.models.azure_ad_identifier import AzureADIdentifier
 from suger_sdk_python.models.company import Company
 from suger_sdk_python.models.company_info import CompanyInfo
 from suger_sdk_python.models.gcp_marketplace_user_account import GcpMarketplaceUserAccount
+from suger_sdk_python.models.oracle_marketplace_buyer import OracleMarketplaceBuyer
 from suger_sdk_python.models.payment_config import PaymentConfig
 from suger_sdk_python.models.snowflake_marketplace_buyer import SnowflakeMarketplaceBuyer
 from suger_sdk_python.models.stripe_customer import StripeCustomer
@@ -57,6 +58,7 @@ class BuyerInfo(BaseModel):
     last_modified_by: Optional[StrictStr] = Field(default=None, description="Last modifier user ID.", alias="lastModifiedBy")
     metronome_customer_id: Optional[StrictStr] = Field(default=None, description="The metronome customer ID for the buyer if it is connected to a metronome customer.", alias="metronomeCustomerId")
     offer_count: Optional[StrictInt] = Field(default=None, description="The number of offers related to the buyer.", alias="offerCount")
+    oracle_buyer: Optional[OracleMarketplaceBuyer] = Field(default=None, description="Buyer tenancy on Oracle Cloud Marketplace", alias="oracleBuyer")
     orb_customer_id: Optional[StrictStr] = Field(default=None, description="The orb customer ID for the buyer if it is connected to a orb customer.", alias="orbCustomerId")
     payment_config: Optional[PaymentConfig] = Field(default=None, description="Payment Config for billing.", alias="paymentConfig")
     quickbooks_customer_id: Optional[StrictStr] = Field(default=None, description="The quickbooks customer ID for the buyer if it is connected to a quickbooks customer.", alias="quickbooksCustomerId")
@@ -64,7 +66,7 @@ class BuyerInfo(BaseModel):
     spa_url: Optional[StrictStr] = Field(default=None, description="Buyer SPA url, public page visited with jwt.", alias="spaUrl")
     stripe_buyer: Optional[StripeCustomer] = Field(default=None, description="Buyer as Customer on Stripe", alias="stripeBuyer")
     stripe_customer_id: Optional[StrictStr] = Field(default=None, description="The stripe customer ID for the buyer if it is connected to a stripe customer.", alias="stripeCustomerId")
-    __properties: ClassVar[List[str]] = ["adyenBuyer", "awsBuyer", "azureBuyer", "chargebeeCustomerID", "collectableAmount", "companyInfo", "cppoInOfferCount", "cppoOutOfferCount", "customerId", "disbursedAmount", "emailAddress", "enrichedCompanyInfo", "entitlementCount", "fields", "gcpBuyer", "grossAmount", "invoicedAmount", "lagoCustomerId", "lastModifiedBy", "metronomeCustomerId", "offerCount", "orbCustomerId", "paymentConfig", "quickbooksCustomerId", "snowflakeBuyer", "spaUrl", "stripeBuyer", "stripeCustomerId"]
+    __properties: ClassVar[List[str]] = ["adyenBuyer", "awsBuyer", "azureBuyer", "chargebeeCustomerID", "collectableAmount", "companyInfo", "cppoInOfferCount", "cppoOutOfferCount", "customerId", "disbursedAmount", "emailAddress", "enrichedCompanyInfo", "entitlementCount", "fields", "gcpBuyer", "grossAmount", "invoicedAmount", "lagoCustomerId", "lastModifiedBy", "metronomeCustomerId", "offerCount", "oracleBuyer", "orbCustomerId", "paymentConfig", "quickbooksCustomerId", "snowflakeBuyer", "spaUrl", "stripeBuyer", "stripeCustomerId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -123,6 +125,9 @@ class BuyerInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of gcp_buyer
         if self.gcp_buyer:
             _dict['gcpBuyer'] = self.gcp_buyer.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of oracle_buyer
+        if self.oracle_buyer:
+            _dict['oracleBuyer'] = self.oracle_buyer.to_dict()
         # override the default output from pydantic by calling `to_dict()` of payment_config
         if self.payment_config:
             _dict['paymentConfig'] = self.payment_config.to_dict()
@@ -165,6 +170,7 @@ class BuyerInfo(BaseModel):
             "lastModifiedBy": obj.get("lastModifiedBy"),
             "metronomeCustomerId": obj.get("metronomeCustomerId"),
             "offerCount": obj.get("offerCount"),
+            "oracleBuyer": OracleMarketplaceBuyer.from_dict(obj["oracleBuyer"]) if obj.get("oracleBuyer") is not None else None,
             "orbCustomerId": obj.get("orbCustomerId"),
             "paymentConfig": PaymentConfig.from_dict(obj["paymentConfig"]) if obj.get("paymentConfig") is not None else None,
             "quickbooksCustomerId": obj.get("quickbooksCustomerId"),

@@ -39,6 +39,7 @@ class OfferStatus(str, Enum):
     OfferStatus_DELETED = 'DELETED'
     OfferStatus_DEPRECATED = 'DEPRECATED'
     OfferStatus_DRAFT = 'DRAFT'
+    OfferStatus_EXTERNAL_DRAFT = 'EXTERNAL_DRAFT'
     OfferStatus_EXPIRED = 'EXPIRED'
     OfferStatus_PENDING_ACCEPTANCE = 'PENDING_ACCEPTANCE'
     OfferStatus_ACCEPT_PENDING = 'ACCEPT_PENDING'

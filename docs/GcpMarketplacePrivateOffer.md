@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **price_model** | [**GcpMarketplacePrivateOfferPriceModel**](GcpMarketplacePrivateOfferPriceModel.md) | Nill if the offer has payment installments. | [optional] 
 **price_model_type** | [**GcpMarketplacePrivateOfferPriceModelType**](GcpMarketplacePrivateOfferPriceModelType.md) |  | [optional] 
 **private_offer_revenue_share** | [**GcpMarketplacePrivateOfferRevenueShare**](GcpMarketplacePrivateOfferRevenueShare.md) | Revenue share information for this private offer | [optional] 
+**proration** | [**GcpMarketplaceOfferProration**](GcpMarketplaceOfferProration.md) | Proration controls whether GCP prorates the first installment on monthly-billed offers. When absent from the outbound payload GCP falls back to a plan-specific default, which for some commitment-discount plans is PRORATED and can surprise sellers (see CS-86474).  Send it explicitly on monthly, non-USAGE_DISCOUNT_ONLY offers. It is deliberately left unset — and dropped from the wire by omitempty — for non-monthly cadences and for USAGE_DISCOUNT_ONLY, where GCP has no prorated variant to ask for, and on an amendment that carries no policy of its own. resolveOutboundProration decides. | [optional] 
 **provider_cancellation_internal_note** | **str** |  | [optional] 
 **provider_info** | [**GcpMarketplacePrivateOfferProviderInfo**](GcpMarketplacePrivateOfferProviderInfo.md) |  | [optional] 
 **provider_internal_note** | **str** |  | [optional] 
@@ -41,7 +42,7 @@ Name | Type | Description | Notes
 **service_level** | **str** | The Plan of the offer. | [optional] 
 **update_time** | **datetime** |  | [optional] 
 **use_legacy_partner_eula** | **bool** |  | [optional] 
-**user_labels** | **List[str]** |  | [optional] 
+**user_labels** | [**List[GcpMarketplaceUserLabel]**](GcpMarketplaceUserLabel.md) | UserLabels are the key/value labels GCP attaches to the offer. Archiving an offer in the Producer Portal adds \&quot;cloudmarketplace.googleapis.com/archive\&quot;: \&quot;true\&quot;. This must stay an array of objects: it was typed []string, which made every archived offer&#39;s payload fail to unmarshal and silently stop syncing (PE-12366). | [optional] 
 
 ## Example
 

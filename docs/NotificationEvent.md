@@ -7,10 +7,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **action** | [**NotificationEventAction**](NotificationEventAction.md) |  | [optional] 
 **cc_contact_ids** | **List[str]** | Cc contactIds that will receive this notification | [optional] 
-**channels** | [**List[NotificationChannel]**](NotificationChannel.md) | The list of channels this event will be sent to, e.g., [\&quot;SLACK\&quot;, \&quot;EMAIL\&quot;] | [optional] 
+**channels** | [**List[NotificationChannel]**](NotificationChannel.md) | Channels lists where this event is delivered, e.g., [\&quot;SLACK\&quot;, \&quot;EMAIL\&quot;]. Empty + RequireAudit&#x3D;true means audit-only: the event reaches the Activity timeline but no outbound channel. Delivery handlers MUST gate their Match on Channels for that contract to hold. | [optional] 
 **contact_emails** | **List[str]** | Contact emails that will receive this notification | [optional] 
 **contact_ids** | **List[str]** | ContactIds that will receive this notification | [optional] 
 **created_by** | [**LastModifiedBy**](LastModifiedBy.md) | Who originally created or triggered this notification event. It can be user or API client. | [optional] 
+**created_by_source** | [**CreatedBySource**](CreatedBySource.md) | CreatedBySource is the channel the operation came through — one of the six event-side values (USER, SALESFORCE, HUBSPOT, API, SUGER_AI, SUGER_BACKEND), fixed at recording time. Empty only on rows persisted before source tracking existed or on payloads that crossed a deployment window; readers render empty as \&quot;no source\&quot;, never coerce it (docs/design/api-user-tracking). | [optional] 
 **custom_fields** | **Dict[str, object]** | Custom fields of the notification event. | [optional] 
 **entity_id** | **str** |  | [optional] 
 **entity_name** | **str** | The name of the entity. | [optional] 
@@ -29,6 +30,7 @@ Name | Type | Description | Notes
 **timestamp** | **datetime** | timestamp of the event when it is scheduled or created. | [optional] 
 **title** | **str** | The title of the notification event such as email subject, action item title. | [optional] 
 **track_events** | [**List[TrackEvent]**](TrackEvent.md) | The track events of the notification event. | [optional] 
+**version** | **int** | Version identifies the schema version of this envelope. Consumers reject unknown versions (leave for redelivery to DLQ) so a future shape change doesn&#39;t silently poison old consumers. Missing/0 → v1 (default). | [optional] 
 
 ## Example
 

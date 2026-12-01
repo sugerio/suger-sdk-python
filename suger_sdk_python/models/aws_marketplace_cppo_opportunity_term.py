@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.aws_marketplace_catalog_legal_term_document import AwsMarketplaceCatalogLegalTermDocument
@@ -38,13 +39,14 @@ class AwsMarketplaceCppoOpportunityTerm(BaseModel):
     duration: Optional[StrictStr] = Field(default=None, description="ISO 8601 duration format. For example, \"P12M\" represents 12 months.", alias="Duration")
     grants: Optional[List[AwsMarketplaceCppoOpportunityUpfrontPriceGrant]] = Field(default=None, alias="Grants")
     id: Optional[StrictStr] = Field(default=None, alias="Id")
-    maximum_agreement_start_date: Optional[StrictStr] = Field(default=None, alias="MaximumAgreementStartDate")
+    maximum_agreement_start_date: Optional[datetime] = Field(default=None, alias="MaximumAgreementStartDate")
+    payment_due_period: Optional[StrictStr] = Field(default=None, description="For ResaleNetPaymentTerm", alias="PaymentDuePeriod")
     positive_targeting: Optional[AwsMarketplaceCppoOpportunityPositiveTargeting] = Field(default=None, alias="PositiveTargeting")
     price: Optional[StrictStr] = Field(default=None, description="For ResaleFixedUpfrontPricingTerm", alias="Price")
     rate_cards: Optional[List[AwsMarketplaceCatalogPricingTermRateCard]] = Field(default=None, alias="RateCards")
     schedule: Optional[List[AwsMarketplaceCppoOpportunityPaymentSchedule]] = Field(default=None, description="For ResalePaymentScheduleTerm", alias="Schedule")
     type: Optional[AwsMarketplaceCppoOpportunityTermType] = Field(default=None, alias="Type")
-    __properties: ClassVar[List[str]] = ["CurrencyCode", "Documents", "Duration", "Grants", "Id", "MaximumAgreementStartDate", "PositiveTargeting", "Price", "RateCards", "Schedule", "Type"]
+    __properties: ClassVar[List[str]] = ["CurrencyCode", "Documents", "Duration", "Grants", "Id", "MaximumAgreementStartDate", "PaymentDuePeriod", "PositiveTargeting", "Price", "RateCards", "Schedule", "Type"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -134,6 +136,7 @@ class AwsMarketplaceCppoOpportunityTerm(BaseModel):
             "Grants": [AwsMarketplaceCppoOpportunityUpfrontPriceGrant.from_dict(_item) for _item in obj["Grants"]] if obj.get("Grants") is not None else None,
             "Id": obj.get("Id"),
             "MaximumAgreementStartDate": obj.get("MaximumAgreementStartDate"),
+            "PaymentDuePeriod": obj.get("PaymentDuePeriod"),
             "PositiveTargeting": AwsMarketplaceCppoOpportunityPositiveTargeting.from_dict(obj["PositiveTargeting"]) if obj.get("PositiveTargeting") is not None else None,
             "Price": obj.get("Price"),
             "RateCards": [AwsMarketplaceCatalogPricingTermRateCard.from_dict(_item) for _item in obj["RateCards"]] if obj.get("RateCards") is not None else None,

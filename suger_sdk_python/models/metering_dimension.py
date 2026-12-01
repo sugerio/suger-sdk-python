@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from suger_sdk_python.models.azure_included_base_quantity import AzureIncludedBaseQuantity
 from suger_sdk_python.models.gcp_price_tier import GcpPriceTier
+from suger_sdk_python.models.regional_rate import RegionalRate
 from suger_sdk_python.models.usage_count import UsageCount
 from suger_sdk_python.models.value_type import ValueType
 from typing import Optional, Set
@@ -40,11 +41,12 @@ class MeteringDimension(BaseModel):
     plan_name: Optional[StrictStr] = Field(default=None, description="The name of the plan for the metering dimension. Applicable to GCP Marketplace only. It may contains the ISO duration suffix, such as P1Y.", alias="planName")
     price_tiers: Optional[List[GcpPriceTier]] = Field(default=None, description="The price tiers of the metering dimension. Applicable to GCP Marketplace only.", alias="priceTiers")
     rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The unit price of this usage metering dimension.")
+    regional_rates: Optional[List[RegionalRate]] = Field(default=None, description="Per-region overrides of Rate. AWS Marketplace prices a dimension at Rate in every region unless a region is listed here, in which case that region is charged the override instead. Empty when the dimension has no regional overrides (one flat price everywhere). Applicable to AWS Marketplace.", alias="regionalRates")
     sku_id: Optional[StrictStr] = Field(default=None, description="The SKU ID of the metering dimension. Applicable to GCP Marketplace only.", alias="skuId")
     types: Optional[List[StrictStr]] = None
     usage_count: Optional[UsageCount] = Field(default=None, description="The current Dimension Usage Count. Available when call GetEntitlement API.", alias="usageCount")
     value_type: Optional[ValueType] = Field(default=None, description="The value type of the metering dimension quantity. Applicable to GCP Marketplace only.", alias="valueType")
-    __properties: ClassVar[List[str]] = ["category", "description", "includedBaseQuantities", "key", "name", "planId", "planName", "priceTiers", "rate", "skuId", "types", "usageCount", "valueType"]
+    __properties: ClassVar[List[str]] = ["category", "description", "includedBaseQuantities", "key", "name", "planId", "planName", "priceTiers", "rate", "regionalRates", "skuId", "types", "usageCount", "valueType"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +101,13 @@ class MeteringDimension(BaseModel):
                 if _item_price_tiers:
                     _items.append(_item_price_tiers.to_dict())
             _dict['priceTiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in regional_rates (list)
+        _items = []
+        if self.regional_rates:
+            for _item_regional_rates in self.regional_rates:
+                if _item_regional_rates:
+                    _items.append(_item_regional_rates.to_dict())
+            _dict['regionalRates'] = _items
         # override the default output from pydantic by calling `to_dict()` of usage_count
         if self.usage_count:
             _dict['usageCount'] = self.usage_count.to_dict()
@@ -123,6 +132,7 @@ class MeteringDimension(BaseModel):
             "planName": obj.get("planName"),
             "priceTiers": [GcpPriceTier.from_dict(_item) for _item in obj["priceTiers"]] if obj.get("priceTiers") is not None else None,
             "rate": obj.get("rate"),
+            "regionalRates": [RegionalRate.from_dict(_item) for _item in obj["regionalRates"]] if obj.get("regionalRates") is not None else None,
             "skuId": obj.get("skuId"),
             "types": obj.get("types"),
             "usageCount": UsageCount.from_dict(obj["usageCount"]) if obj.get("usageCount") is not None else None,

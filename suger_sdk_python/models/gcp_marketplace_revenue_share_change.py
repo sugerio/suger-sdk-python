@@ -18,7 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.gcp_marketplace_revenue_share_type import GcpMarketplaceRevenueShareType
 from suger_sdk_python.models.gcp_marketplace_revenue_share_value import GcpMarketplaceRevenueShareValue
@@ -31,7 +32,7 @@ class GcpMarketplaceRevenueShareChange(BaseModel):
     """ # noqa: E501
     revenue_share: Optional[GcpMarketplaceRevenueShareValue] = Field(default=None, alias="revenueShare")
     revenue_share_type: Optional[GcpMarketplaceRevenueShareType] = Field(default=None, alias="revenueShareType")
-    start_time: Optional[StrictStr] = Field(default=None, alias="startTime")
+    start_time: Optional[datetime] = Field(default=None, alias="startTime")
     __properties: ClassVar[List[str]] = ["revenueShare", "revenueShareType", "startTime"]
 
     model_config = ConfigDict(

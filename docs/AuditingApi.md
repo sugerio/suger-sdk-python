@@ -8,11 +8,11 @@ Method | HTTP request | Description
 
 
 # **query_auditing_events**
-> GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent query_auditing_events(org_id, page_size=page_size, page_number=page_number, q=q, s=s)
+> CrudListBaseResponseAuditingEvent query_auditing_events(org_id, page_size=page_size, page_number=page_number, q=q, s=s)
 
 query auditing events
 
-Query auditing events with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+Query auditing events with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
 ### Example
 
@@ -20,7 +20,7 @@ Query auditing events with advanced filtering, sorting, and pagination using CRU
 
 ```python
 import suger_sdk_python
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_auditing_event import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent
+from suger_sdk_python.models.crud_list_base_response_auditing_event import CrudListBaseResponseAuditingEvent
 from suger_sdk_python.rest import ApiException
 from pprint import pprint
 
@@ -75,7 +75,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent**](GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent.md)
+[**CrudListBaseResponseAuditingEvent**](CrudListBaseResponseAuditingEvent.md)
 
 ### Authorization
 

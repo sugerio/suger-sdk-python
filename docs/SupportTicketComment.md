@@ -9,7 +9,9 @@ Name | Type | Description | Notes
 **comment_text** | **str** | When creating a new comment, only CommentText is required. | [optional] 
 **creator** | [**SupportTicketUser**](SupportTicketUser.md) | who created the comment | [optional] 
 **var_date** | **str** |  | [optional] 
+**edited** | **bool** | Edited is set when the comment was changed after it was posted (GitHub&#39;s updated_at is after its created_at). Response-only; comments are never stored on our side. | [optional] 
 **id** | **str** |  | [optional] 
+**replies** | [**List[SupportTicketComment]**](SupportTicketComment.md) | Replies holds the threaded replies to this comment, oldest first. | [optional] 
 
 ## Example
 

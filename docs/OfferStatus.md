@@ -27,6 +27,8 @@
 
 * `OfferStatus_DRAFT` (value: `'DRAFT'`)
 
+* `OfferStatus_EXTERNAL_DRAFT` (value: `'EXTERNAL_DRAFT'`)
+
 * `OfferStatus_EXPIRED` (value: `'EXPIRED'`)
 
 * `OfferStatus_PENDING_ACCEPTANCE` (value: `'PENDING_ACCEPTANCE'`)

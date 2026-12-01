@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.gcp_marketplace_private_offer_price_model_discount import GcpMarketplacePrivateOfferPriceModelDiscount
+from suger_sdk_python.models.gcp_private_offer_sku_discount import GcpPrivateOfferSkuDiscount
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,7 +30,7 @@ class GcpMarketplacePrivateOfferPriceModelPayg(BaseModel):
     GcpMarketplacePrivateOfferPriceModelPayg
     """ # noqa: E501
     discount: Optional[GcpMarketplacePrivateOfferPriceModelDiscount] = None
-    sku_discounts: Optional[List[Dict[str, Any]]] = Field(default=None, description="TODO: need to define the type", alias="skuDiscounts")
+    sku_discounts: Optional[List[GcpPrivateOfferSkuDiscount]] = Field(default=None, alias="skuDiscounts")
     __properties: ClassVar[List[str]] = ["discount", "skuDiscounts"]
 
     model_config = ConfigDict(
@@ -74,6 +75,13 @@ class GcpMarketplacePrivateOfferPriceModelPayg(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of discount
         if self.discount:
             _dict['discount'] = self.discount.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in sku_discounts (list)
+        _items = []
+        if self.sku_discounts:
+            for _item_sku_discounts in self.sku_discounts:
+                if _item_sku_discounts:
+                    _items.append(_item_sku_discounts.to_dict())
+            _dict['skuDiscounts'] = _items
         return _dict
 
     @classmethod
@@ -87,7 +95,7 @@ class GcpMarketplacePrivateOfferPriceModelPayg(BaseModel):
 
         _obj = cls.model_validate({
             "discount": GcpMarketplacePrivateOfferPriceModelDiscount.from_dict(obj["discount"]) if obj.get("discount") is not None else None,
-            "skuDiscounts": obj.get("skuDiscounts")
+            "skuDiscounts": [GcpPrivateOfferSkuDiscount.from_dict(_item) for _item in obj["skuDiscounts"]] if obj.get("skuDiscounts") is not None else None
         })
         return _obj
 

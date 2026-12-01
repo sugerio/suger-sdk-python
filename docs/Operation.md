@@ -5,7 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**child_workflow_operations** | [**List[Operation]**](Operation.md) | Only populated if it has child workflows. Otherwise it is nil. | [optional] 
+**child_completed** | **int** |  | [optional] 
+**child_failed** | **int** | ChildFailed sums Failed + Terminated + TimedOut + Canceled. | [optional] 
+**child_offset_token** | **str** | Pagination token for the next page of ChildWorkflowOperations. Empty string means no more pages. Pass back as &#x60;childOffsetToken&#x60; query param. | [optional] 
+**child_total** | **int** | Aggregate child counts from the visibility index. Populated alongside ChildWorkflowOperations when the parent is a batch workflow. Use these for total/success/failure stats rather than len(ChildWorkflowOperations). &#x60;omitempty&#x60; is intentionally omitted: callers distinguish \&quot;BE populated these\&quot; from \&quot;fall back\&quot; by field presence, so zero must round-trip. | [optional] 
+**child_workflow_operations** | [**List[Operation]**](Operation.md) | Only populated if it has child workflows. Otherwise it is nil. May be a truncated page; ChildTotal/ChildCompleted/ChildFailed reflect the full aggregate from Temporal&#39;s visibility index. | [optional] 
 **end_time** | **datetime** |  | [optional] 
 **id** | **str** | Operation ID. | [optional] 
 **memo** | **Dict[str, object]** |  | [optional] 

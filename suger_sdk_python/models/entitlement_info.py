@@ -20,8 +20,11 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from suger_sdk_python.models.aws_buyer_contact_result import AwsBuyerContactResult
 from suger_sdk_python.models.aws_channel_partner import AwsChannelPartner
 from suger_sdk_python.models.aws_marketplace_agreement_v2 import AwsMarketplaceAgreementV2
+from suger_sdk_python.models.aws_marketplace_net_payment_term import AwsMarketplaceNetPaymentTerm
+from suger_sdk_python.models.aws_renewal_term import AwsRenewalTerm
 from suger_sdk_python.models.azure_marketplace_subscription import AzureMarketplaceSubscription
 from suger_sdk_python.models.billable_dimension import BillableDimension
 from suger_sdk_python.models.billing_addon_record import BillingAddonRecord
@@ -32,12 +35,15 @@ from suger_sdk_python.models.commit_dimension import CommitDimension
 from suger_sdk_python.models.eula_type import EulaType
 from suger_sdk_python.models.gcp_marketplace_entitlement import GcpMarketplaceEntitlement
 from suger_sdk_python.models.gcp_marketplace_product_purchase_option_spec import GcpMarketplaceProductPurchaseOptionSpec
-from suger_sdk_python.models.github_com_aws_aws_sdk_go_v2_service_marketplaceentitlementservice_types_entitlement import GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement
 from suger_sdk_python.models.metering_dimension import MeteringDimension
+from suger_sdk_python.models.offer_delivery_method import OfferDeliveryMethod
+from suger_sdk_python.models.offer_visibility import OfferVisibility
+from suger_sdk_python.models.oracle_marketplace_offer import OracleMarketplaceOffer
 from suger_sdk_python.models.payment_installment import PaymentInstallment
 from suger_sdk_python.models.payment_schedule_type import PaymentScheduleType
 from suger_sdk_python.models.snowflake_marketplace_offer import SnowflakeMarketplaceOffer
 from suger_sdk_python.models.trial_config import TrialConfig
+from suger_sdk_python.models.types_entitlement import TypesEntitlement
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -49,12 +55,18 @@ class EntitlementInfo(BaseModel):
     alert_days_before_end: Optional[StrictInt] = Field(default=None, description="Alert days before the end of the entitlement", alias="alertDaysBeforeEnd")
     alibaba_entitlements: Optional[List[ClientDescribeInstanceResponseBody]] = Field(default=None, description="Nullable. Alibaba Entitlements from Alibaba Marketplace.", alias="alibabaEntitlements")
     alibaba_orders: Optional[List[ClientDescribeOrderResponseBody]] = Field(default=None, description="Nullable. Alibaba Orders from Alibaba Marketplace.", alias="alibabaOrders")
+    annualized_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="AnnualizedAmount is the recurring contract value normalized to one year in Currency. Analytics converts this snapshot to USD before aggregation. A nil value means that the entitlement is usage-based, one-time, or cannot be annualized from authoritative contract terms. It is copied into entitlement-term snapshots so historical SaaS metrics do not depend on invoice frequency or payment timing.", alias="annualizedAmount")
     auto_renew: Optional[StrictBool] = Field(default=None, description="Is this Entitlement Auto Renew enabled.", alias="autoRenew")
     aws_agreement: Optional[AwsMarketplaceAgreementV2] = Field(default=None, description="Nullable. AWS agreement from AWS Marketplace.", alias="awsAgreement")
+    aws_agreement_pdf_url: Optional[StrictStr] = Field(default=None, description="AwsAgreementPdfURL is the S3 URL of the AWS Marketplace Agreement PDF.", alias="awsAgreementPdfURL")
+    aws_buyer_contact: Optional[AwsBuyerContactResult] = Field(default=None, description="AwsBuyerContact is saved through the targeted entitlement writer. Normal full-info updates retain the stored result; its presence means checked, even without a contact.", alias="awsBuyerContact")
     aws_channel_partner: Optional[AwsChannelPartner] = Field(default=None, description="The AWS channel partner (reseller), only applicable if this entitlement is based on AWS CPPO offer.", alias="awsChannelPartner")
-    aws_entitlements: Optional[List[GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement]] = Field(default=None, description="Nullable. AWS Entitlements from AWS Marketplace.", alias="awsEntitlements")
+    aws_entitlements: Optional[List[TypesEntitlement]] = Field(default=None, description="Nullable. AWS Entitlements from AWS Marketplace.", alias="awsEntitlements")
     aws_license_arn: Optional[StrictStr] = Field(default=None, description="AwsLicenseArn for AWS concurrent agreement support", alias="awsLicenseArn")
+    aws_net_payment_term: Optional[AwsMarketplaceNetPaymentTerm] = Field(default=None, description="AwsNetPaymentTerm is the buyer term for purchase records and the maximum for resale authorizations. Downstream offers store only their buyer term; revenue stores only the accepted buyer term, while the linked authorization retains its maximum.", alias="awsNetPaymentTerm")
     aws_offer_set_id: Optional[StrictStr] = Field(default=None, description="AwsOfferSetID is the AWS Marketplace OfferSet Id, available for agreements originated from an offer associated with an offerSet.", alias="awsOfferSetId")
+    aws_renewal_term: Optional[AwsRenewalTerm] = Field(default=None, description="Accepted pre-authorized auto-renewal (PAR) terms, projected from GetAgreementTerms (data-model Entity 2b). The runtime truth — carries the buyer's live opt-in and may diverge from the originating offer for amended agreements. Reuses Entity 1's type.", alias="awsRenewalTerm")
+    azure_asset_id: Optional[StrictStr] = Field(default=None, description="AzureAssetID is the Azure CMA AssetId (order identifier) for this entitlement. For VM offers, this differs from Entitlement.ExternalID (which stores ReferenceId for Metered Usage matching). Revenue matching uses this field as a fallback when ExternalID lookup fails.", alias="azureAssetID")
     azure_subscriptions: Optional[List[AzureMarketplaceSubscription]] = Field(default=None, description="Nullable. Azure Subscriptions from Azure Marketplace.", alias="azureSubscriptions")
     billable_dimensions: Optional[List[BillableDimension]] = Field(default=None, description="The dimensions for billable metric usage-based metering. It's for Suger(Stripe, Ayden) metering.", alias="billableDimensions")
     billing_cycle: Optional[BillingCycle] = Field(default=None, description="Billing Cycle", alias="billingCycle")
@@ -64,6 +76,7 @@ class EntitlementInfo(BaseModel):
     commit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount that the buyer has committed to pay. It can be the sum of payment installments if applicable.", alias="commitAmount")
     commits: Optional[List[CommitDimension]] = Field(default=None, description="The dimensions for flatrate commitment (recurring or one-time).")
     currency: Optional[StrictStr] = Field(default=None, description="The default Currency is USD.")
+    delivery_method: Optional[OfferDeliveryMethod] = Field(default=None, description="The public/private delivery method of the entitlement, derived from the linked offer's OfferType at creation time (see DeriveOfferDeliveryMethod). This is the user-facing rename of OfferVisibility; both carry the same value and OfferVisibility is retained for backwards compatibility.", alias="deliveryMethod")
     dimensions: Optional[List[MeteringDimension]] = Field(default=None, description="The dimensions for usage-based metering. It's for usage metering in cloud marketplaces. The max size of dimensions is 50. The oversized dimensions won't be saved in the EntitlementInfo. But the dimensions can be accessed from the connected offer info or product info.")
     dimensions_oversized: Optional[StrictBool] = Field(default=None, description="Whether the upper metering dimensions are oversized (exceed the max size 50).", alias="dimensionsOversized")
     disbursed_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount that has been disbursed to the seller account.", alias="disbursedAmount")
@@ -77,6 +90,8 @@ class EntitlementInfo(BaseModel):
     invoiced_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount that the buyer has got invoiced.", alias="invoicedAmount")
     is_metering_overage_commit: Optional[StrictBool] = Field(default=None, description="Whether the usage metering will be charged for the amount that exceeds the committed amount from the offer.", alias="isMeteringOverageCommit")
     net_terms_in_days: Optional[StrictInt] = Field(default=None, description="The net terms for the offer. It is same as the TrialConfig in DirectOfferInfo. But can be overridden at the entitlement level.", alias="netTermsInDays")
+    offer_visibility: Optional[OfferVisibility] = Field(default=None, description="The public/private origin of the entitlement, derived from the linked offer's OfferType at creation time (see DeriveOfferVisibility): PUBLIC if the entitlement came through a public marketplace listing offer, PRIVATE if through a negotiated private offer.", alias="offerVisibility")
+    oracle_accepted_offer: Optional[OracleMarketplaceOffer] = Field(default=None, description="Oracle accepted private-offer info, copied from the offer when it became ACTIVE. Oracle has no separate entitlement object; this is the derived copy.", alias="oracleAcceptedOffer")
     payment_installments: Optional[List[PaymentInstallment]] = Field(default=None, description="For flexible payment schedules", alias="paymentInstallments")
     payment_schedule: Optional[PaymentScheduleType] = Field(default=None, description="The payment schedule for the entitlement. PREPAY means the buyer pays before the service is provided. POSTPAY means the buyer pays after the service is provided.", alias="paymentSchedule")
     refund_cancellation_policy: Optional[StrictStr] = Field(default=None, alias="refundCancellationPolicy")
@@ -84,7 +99,8 @@ class EntitlementInfo(BaseModel):
     snowflake_offer: Optional[SnowflakeMarketplaceOffer] = Field(default=None, description="Snowfalke offer info", alias="snowflakeOffer")
     spa_url: Optional[StrictStr] = Field(default=None, description="The URL with JWT as auth method for the entitlement SPA. It can be shared with the buyer to access the SPA without login.", alias="spaUrl")
     trial_config: Optional[TrialConfig] = Field(default=None, description="The trial configuration for the offer. It is same as the TrialConfig in DirectOfferInfo. But can be overridden at the entitlement level.", alias="trialConfig")
-    __properties: ClassVar[List[str]] = ["addons", "alertDaysBeforeEnd", "alibabaEntitlements", "alibabaOrders", "autoRenew", "awsAgreement", "awsChannelPartner", "awsEntitlements", "awsLicenseArn", "awsOfferSetId", "azureSubscriptions", "billableDimensions", "billingCycle", "billingIntervalInMonths", "buyerManagementURL", "collectableAmount", "commitAmount", "commits", "currency", "dimensions", "dimensionsOversized", "disbursedAmount", "eulaType", "eulaUrl", "fallbackFromOffer", "gcpEntitlements", "gcpPlans", "gracePeriodInDays", "grossAmount", "invoicedAmount", "isMeteringOverageCommit", "netTermsInDays", "paymentInstallments", "paymentSchedule", "refundCancellationPolicy", "sellerNotes", "snowflakeOffer", "spaUrl", "trialConfig"]
+    vendor_name: Optional[StrictStr] = Field(default=None, description="VendorName is the name of the vendor/manufacturer of the product. It is populated from the product metadata (e.g., aws_marketplace_manufacturer_name attribute or AwsProduct.Description.Manufacturer).", alias="vendorName")
+    __properties: ClassVar[List[str]] = ["addons", "alertDaysBeforeEnd", "alibabaEntitlements", "alibabaOrders", "annualizedAmount", "autoRenew", "awsAgreement", "awsAgreementPdfURL", "awsBuyerContact", "awsChannelPartner", "awsEntitlements", "awsLicenseArn", "awsNetPaymentTerm", "awsOfferSetId", "awsRenewalTerm", "azureAssetID", "azureSubscriptions", "billableDimensions", "billingCycle", "billingIntervalInMonths", "buyerManagementURL", "collectableAmount", "commitAmount", "commits", "currency", "deliveryMethod", "dimensions", "dimensionsOversized", "disbursedAmount", "eulaType", "eulaUrl", "fallbackFromOffer", "gcpEntitlements", "gcpPlans", "gracePeriodInDays", "grossAmount", "invoicedAmount", "isMeteringOverageCommit", "netTermsInDays", "offerVisibility", "oracleAcceptedOffer", "paymentInstallments", "paymentSchedule", "refundCancellationPolicy", "sellerNotes", "snowflakeOffer", "spaUrl", "trialConfig", "vendorName"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -149,6 +165,9 @@ class EntitlementInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of aws_agreement
         if self.aws_agreement:
             _dict['awsAgreement'] = self.aws_agreement.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of aws_buyer_contact
+        if self.aws_buyer_contact:
+            _dict['awsBuyerContact'] = self.aws_buyer_contact.to_dict()
         # override the default output from pydantic by calling `to_dict()` of aws_channel_partner
         if self.aws_channel_partner:
             _dict['awsChannelPartner'] = self.aws_channel_partner.to_dict()
@@ -159,6 +178,9 @@ class EntitlementInfo(BaseModel):
                 if _item_aws_entitlements:
                     _items.append(_item_aws_entitlements.to_dict())
             _dict['awsEntitlements'] = _items
+        # override the default output from pydantic by calling `to_dict()` of aws_renewal_term
+        if self.aws_renewal_term:
+            _dict['awsRenewalTerm'] = self.aws_renewal_term.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in azure_subscriptions (list)
         _items = []
         if self.azure_subscriptions:
@@ -201,6 +223,9 @@ class EntitlementInfo(BaseModel):
                 if _item_gcp_plans:
                     _items.append(_item_gcp_plans.to_dict())
             _dict['gcpPlans'] = _items
+        # override the default output from pydantic by calling `to_dict()` of oracle_accepted_offer
+        if self.oracle_accepted_offer:
+            _dict['oracleAcceptedOffer'] = self.oracle_accepted_offer.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in payment_installments (list)
         _items = []
         if self.payment_installments:
@@ -214,6 +239,11 @@ class EntitlementInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of trial_config
         if self.trial_config:
             _dict['trialConfig'] = self.trial_config.to_dict()
+        # set to None if aws_net_payment_term (nullable) is None
+        # and model_fields_set contains the field
+        if self.aws_net_payment_term is None and "aws_net_payment_term" in self.model_fields_set:
+            _dict['awsNetPaymentTerm'] = None
+
         return _dict
 
     @classmethod
@@ -230,12 +260,18 @@ class EntitlementInfo(BaseModel):
             "alertDaysBeforeEnd": obj.get("alertDaysBeforeEnd"),
             "alibabaEntitlements": [ClientDescribeInstanceResponseBody.from_dict(_item) for _item in obj["alibabaEntitlements"]] if obj.get("alibabaEntitlements") is not None else None,
             "alibabaOrders": [ClientDescribeOrderResponseBody.from_dict(_item) for _item in obj["alibabaOrders"]] if obj.get("alibabaOrders") is not None else None,
+            "annualizedAmount": obj.get("annualizedAmount"),
             "autoRenew": obj.get("autoRenew"),
             "awsAgreement": AwsMarketplaceAgreementV2.from_dict(obj["awsAgreement"]) if obj.get("awsAgreement") is not None else None,
+            "awsAgreementPdfURL": obj.get("awsAgreementPdfURL"),
+            "awsBuyerContact": AwsBuyerContactResult.from_dict(obj["awsBuyerContact"]) if obj.get("awsBuyerContact") is not None else None,
             "awsChannelPartner": AwsChannelPartner.from_dict(obj["awsChannelPartner"]) if obj.get("awsChannelPartner") is not None else None,
-            "awsEntitlements": [GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement.from_dict(_item) for _item in obj["awsEntitlements"]] if obj.get("awsEntitlements") is not None else None,
+            "awsEntitlements": [TypesEntitlement.from_dict(_item) for _item in obj["awsEntitlements"]] if obj.get("awsEntitlements") is not None else None,
             "awsLicenseArn": obj.get("awsLicenseArn"),
+            "awsNetPaymentTerm": obj.get("awsNetPaymentTerm"),
             "awsOfferSetId": obj.get("awsOfferSetId"),
+            "awsRenewalTerm": AwsRenewalTerm.from_dict(obj["awsRenewalTerm"]) if obj.get("awsRenewalTerm") is not None else None,
+            "azureAssetID": obj.get("azureAssetID"),
             "azureSubscriptions": [AzureMarketplaceSubscription.from_dict(_item) for _item in obj["azureSubscriptions"]] if obj.get("azureSubscriptions") is not None else None,
             "billableDimensions": [BillableDimension.from_dict(_item) for _item in obj["billableDimensions"]] if obj.get("billableDimensions") is not None else None,
             "billingCycle": obj.get("billingCycle"),
@@ -245,6 +281,7 @@ class EntitlementInfo(BaseModel):
             "commitAmount": obj.get("commitAmount"),
             "commits": [CommitDimension.from_dict(_item) for _item in obj["commits"]] if obj.get("commits") is not None else None,
             "currency": obj.get("currency"),
+            "deliveryMethod": obj.get("deliveryMethod"),
             "dimensions": [MeteringDimension.from_dict(_item) for _item in obj["dimensions"]] if obj.get("dimensions") is not None else None,
             "dimensionsOversized": obj.get("dimensionsOversized"),
             "disbursedAmount": obj.get("disbursedAmount"),
@@ -258,13 +295,16 @@ class EntitlementInfo(BaseModel):
             "invoicedAmount": obj.get("invoicedAmount"),
             "isMeteringOverageCommit": obj.get("isMeteringOverageCommit"),
             "netTermsInDays": obj.get("netTermsInDays"),
+            "offerVisibility": obj.get("offerVisibility"),
+            "oracleAcceptedOffer": OracleMarketplaceOffer.from_dict(obj["oracleAcceptedOffer"]) if obj.get("oracleAcceptedOffer") is not None else None,
             "paymentInstallments": [PaymentInstallment.from_dict(_item) for _item in obj["paymentInstallments"]] if obj.get("paymentInstallments") is not None else None,
             "paymentSchedule": obj.get("paymentSchedule"),
             "refundCancellationPolicy": obj.get("refundCancellationPolicy"),
             "sellerNotes": obj.get("sellerNotes"),
             "snowflakeOffer": SnowflakeMarketplaceOffer.from_dict(obj["snowflakeOffer"]) if obj.get("snowflakeOffer") is not None else None,
             "spaUrl": obj.get("spaUrl"),
-            "trialConfig": TrialConfig.from_dict(obj["trialConfig"]) if obj.get("trialConfig") is not None else None
+            "trialConfig": TrialConfig.from_dict(obj["trialConfig"]) if obj.get("trialConfig") is not None else None,
+            "vendorName": obj.get("vendorName")
         })
         return _obj
 

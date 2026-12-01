@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.snowflake_marketplace_product_default_pricing_plan import SnowflakeMarketplaceProductDefaultPricingPlan
@@ -38,20 +39,20 @@ class SnowflakeMarketplaceProduct(BaseModel):
     attached_share: Optional[StrictStr] = Field(default=None, alias="attachedShare")
     autofulfillment: Optional[StrictBool] = None
     comment: Optional[StrictStr] = None
-    created_on: Optional[StrictStr] = Field(default=None, alias="createdOn")
+    created_on: Optional[datetime] = Field(default=None, alias="createdOn")
     customized_contact_info: Optional[StrictStr] = Field(default=None, alias="customizedContactInfo")
     default_pricing_plan: Optional[SnowflakeMarketplaceProductDefaultPricingPlan] = Field(default=None, alias="defaultPricingPlan")
     detailed_target_accounts: Optional[List[SnowflakeMarketplaceProductDetailedTargetAccount]] = Field(default=None, alias="detailedTargetAccounts")
     distribution: Optional[StrictStr] = None
     evaluation_plan: Optional[StrictStr] = Field(default=None, alias="evaluationPlan")
-    first_published_on: Optional[StrictStr] = Field(default=None, alias="firstPublishedOn")
+    first_published_on: Optional[datetime] = Field(default=None, alias="firstPublishedOn")
     flags: Optional[StrictStr] = None
     fulfillment_type: Optional[StrictStr] = Field(default=None, alias="fulfillmentType")
     global_name: Optional[StrictStr] = Field(default=None, alias="globalName")
     is_mountless_queryable: Optional[StrictBool] = Field(default=None, alias="isMountlessQueryable")
-    last_approved_on: Optional[StrictStr] = Field(default=None, alias="lastApprovedOn")
-    last_published_on: Optional[StrictStr] = Field(default=None, alias="lastPublishedOn")
-    last_submitted_on: Optional[StrictStr] = Field(default=None, alias="lastSubmittedOn")
+    last_approved_on: Optional[datetime] = Field(default=None, alias="lastApprovedOn")
+    last_published_on: Optional[datetime] = Field(default=None, alias="lastPublishedOn")
+    last_submitted_on: Optional[datetime] = Field(default=None, alias="lastSubmittedOn")
     listing_type: Optional[StrictStr] = Field(default=None, alias="listingType")
     metadata: Optional[SnowflakeMarketplaceProductMetadata] = None
     monetization_version: Optional[StrictStr] = Field(default=None, alias="monetizationVersion")
@@ -62,17 +63,17 @@ class SnowflakeMarketplaceProduct(BaseModel):
     profile_name: Optional[StrictStr] = Field(default=None, alias="profileName")
     publish_on_approval: Optional[StrictBool] = Field(default=None, alias="publishOnApproval")
     regions: Optional[StrictStr] = None
-    rejected_on: Optional[StrictStr] = Field(default=None, alias="rejectedOn")
+    rejected_on: Optional[datetime] = Field(default=None, alias="rejectedOn")
     rejected_reason: Optional[StrictStr] = Field(default=None, alias="rejectedReason")
     replication_schedule: Optional[StrictStr] = Field(default=None, alias="replicationSchedule")
-    retired_on: Optional[StrictStr] = Field(default=None, alias="retiredOn")
-    scheduled_drop_time: Optional[StrictStr] = Field(default=None, alias="scheduledDropTime")
+    retired_on: Optional[datetime] = Field(default=None, alias="retiredOn")
+    scheduled_drop_time: Optional[datetime] = Field(default=None, alias="scheduledDropTime")
     share_type: Optional[StrictStr] = Field(default=None, alias="shareType")
     state: Optional[StrictStr] = None
     target_accounts: Optional[StrictStr] = Field(default=None, alias="targetAccounts")
     trial_details: Optional[SnowflakeMarketplaceTrialDetails] = Field(default=None, alias="trialDetails")
     unpublished_by_admin_reason: Optional[StrictStr] = Field(default=None, alias="unpublishedByAdminReason")
-    updated_on: Optional[StrictStr] = Field(default=None, alias="updatedOn")
+    updated_on: Optional[datetime] = Field(default=None, alias="updatedOn")
     __properties: ClassVar[List[str]] = ["additionalRegions", "applicationPackageName", "attachedShare", "autofulfillment", "comment", "createdOn", "customizedContactInfo", "defaultPricingPlan", "detailedTargetAccounts", "distribution", "evaluationPlan", "firstPublishedOn", "flags", "fulfillmentType", "globalName", "isMountlessQueryable", "lastApprovedOn", "lastPublishedOn", "lastSubmittedOn", "listingType", "metadata", "monetizationVersion", "name", "pricingPlans", "private", "productTypes", "profileName", "publishOnApproval", "regions", "rejectedOn", "rejectedReason", "replicationSchedule", "retiredOn", "scheduledDropTime", "shareType", "state", "targetAccounts", "trialDetails", "unpublishedByAdminReason", "updatedOn"]
 
     model_config = ConfigDict(

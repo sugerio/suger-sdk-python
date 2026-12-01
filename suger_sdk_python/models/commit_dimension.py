@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
@@ -30,6 +31,7 @@ class CommitDimension(BaseModel):
     """
     The commit dimension. There may be one or more commit dimensions defined in single product, offer or entitlement.
     """ # noqa: E501
+    buyer_quantity_configurable: Optional[StrictBool] = Field(default=None, description="Whether the buyer must choose the quantity when accepting the offer.", alias="buyerQuantityConfigurable")
     category: Optional[StrictStr] = None
     description: Optional[StrictStr] = None
     is_user_created: Optional[StrictBool] = Field(default=None, description="Whether this commit dimension is newly created by user, when creating AWS Marketplace Contract private offer.", alias="isUserCreated")
@@ -41,11 +43,11 @@ class CommitDimension(BaseModel):
     quantity: Optional[StrictInt] = Field(default=None, description="The quantity of this commit.")
     rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The commit amount. For GCP, it is monthly commitment.")
     term: Optional[StrictStr] = Field(default=None, description="The term of the commit amount. It is used for front-end display only.")
-    term_end_time: Optional[StrictStr] = Field(default=None, description="The end time of the commit term.", alias="termEndTime")
+    term_end_time: Optional[datetime] = Field(default=None, description="The end time of the commit term.", alias="termEndTime")
     time_unit: Optional[TimeUnit] = Field(default=None, description="The term unit for the commit amount.", alias="timeUnit")
     type: Optional[CommitDimensionType] = Field(default=None, description="The type of the commit dimension. Applicable only to Azure Marketplace.")
     types: Optional[List[StrictStr]] = Field(default=None, description="These indicate whether the dimension covers metering, entitlement, or support for external metering")
-    __properties: ClassVar[List[str]] = ["category", "description", "isUserCreated", "key", "length", "maximumUsers", "minimumUsers", "name", "quantity", "rate", "term", "termEndTime", "timeUnit", "type", "types"]
+    __properties: ClassVar[List[str]] = ["buyerQuantityConfigurable", "category", "description", "isUserCreated", "key", "length", "maximumUsers", "minimumUsers", "name", "quantity", "rate", "term", "termEndTime", "timeUnit", "type", "types"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -98,6 +100,7 @@ class CommitDimension(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "buyerQuantityConfigurable": obj.get("buyerQuantityConfigurable"),
             "category": obj.get("category"),
             "description": obj.get("description"),
             "isUserCreated": obj.get("isUserCreated"),

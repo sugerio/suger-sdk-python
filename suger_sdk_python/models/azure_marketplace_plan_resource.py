@@ -20,9 +20,11 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from suger_sdk_python.models.azure_marketplace_container_plan_technical_configuration import AzureMarketplaceContainerPlanTechnicalConfiguration
 from suger_sdk_python.models.azure_marketplace_plan import AzureMarketplacePlan
 from suger_sdk_python.models.azure_marketplace_plan_listing import AzureMarketplacePlanListing
 from suger_sdk_python.models.azure_marketplace_price_and_availability_plan import AzureMarketplacePriceAndAvailabilityPlan
+from suger_sdk_python.models.azure_marketplace_vm_plan_technical_configuration import AzureMarketplaceVMPlanTechnicalConfiguration
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,10 +32,12 @@ class AzureMarketplacePlanResource(BaseModel):
     """
     AzureMarketplacePlanResource
     """ # noqa: E501
+    container_technical_configuration: Optional[AzureMarketplaceContainerPlanTechnicalConfiguration] = Field(default=None, alias="containerTechnicalConfiguration")
     plan: Optional[AzureMarketplacePlan] = None
     plan_listing: Optional[AzureMarketplacePlanListing] = Field(default=None, alias="planListing")
     price_and_availability_plan: Optional[AzureMarketplacePriceAndAvailabilityPlan] = Field(default=None, alias="priceAndAvailabilityPlan")
-    __properties: ClassVar[List[str]] = ["plan", "planListing", "priceAndAvailabilityPlan"]
+    vm_technical_configuration: Optional[AzureMarketplaceVMPlanTechnicalConfiguration] = Field(default=None, alias="vmTechnicalConfiguration")
+    __properties: ClassVar[List[str]] = ["containerTechnicalConfiguration", "plan", "planListing", "priceAndAvailabilityPlan", "vmTechnicalConfiguration"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,6 +78,9 @@ class AzureMarketplacePlanResource(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of container_technical_configuration
+        if self.container_technical_configuration:
+            _dict['containerTechnicalConfiguration'] = self.container_technical_configuration.to_dict()
         # override the default output from pydantic by calling `to_dict()` of plan
         if self.plan:
             _dict['plan'] = self.plan.to_dict()
@@ -83,6 +90,9 @@ class AzureMarketplacePlanResource(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of price_and_availability_plan
         if self.price_and_availability_plan:
             _dict['priceAndAvailabilityPlan'] = self.price_and_availability_plan.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of vm_technical_configuration
+        if self.vm_technical_configuration:
+            _dict['vmTechnicalConfiguration'] = self.vm_technical_configuration.to_dict()
         return _dict
 
     @classmethod
@@ -95,9 +105,11 @@ class AzureMarketplacePlanResource(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "containerTechnicalConfiguration": AzureMarketplaceContainerPlanTechnicalConfiguration.from_dict(obj["containerTechnicalConfiguration"]) if obj.get("containerTechnicalConfiguration") is not None else None,
             "plan": AzureMarketplacePlan.from_dict(obj["plan"]) if obj.get("plan") is not None else None,
             "planListing": AzureMarketplacePlanListing.from_dict(obj["planListing"]) if obj.get("planListing") is not None else None,
-            "priceAndAvailabilityPlan": AzureMarketplacePriceAndAvailabilityPlan.from_dict(obj["priceAndAvailabilityPlan"]) if obj.get("priceAndAvailabilityPlan") is not None else None
+            "priceAndAvailabilityPlan": AzureMarketplacePriceAndAvailabilityPlan.from_dict(obj["priceAndAvailabilityPlan"]) if obj.get("priceAndAvailabilityPlan") is not None else None,
+            "vmTechnicalConfiguration": AzureMarketplaceVMPlanTechnicalConfiguration.from_dict(obj["vmTechnicalConfiguration"]) if obj.get("vmTechnicalConfiguration") is not None else None
         })
         return _obj
 

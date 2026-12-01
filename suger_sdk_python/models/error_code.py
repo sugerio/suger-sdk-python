@@ -32,6 +32,7 @@ class ErrorCode(str, Enum):
     ErrorCode_BadRequest = 'BadRequest'
     ErrorCode_NotFound = 'NotFound'
     ErrorCode_Unauthorized = 'Unauthorized'
+    ErrorCode_Conflict = 'Conflict'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

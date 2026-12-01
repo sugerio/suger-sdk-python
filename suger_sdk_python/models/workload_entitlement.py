@@ -40,6 +40,7 @@ class WorkloadEntitlement(BaseModel):
     external_buyer_id: Optional[StrictStr] = Field(default=None, alias="externalBuyerID")
     external_id: Optional[StrictStr] = Field(default=None, alias="externalID")
     external_product_id: Optional[StrictStr] = Field(default=None, alias="externalProductID")
+    external_status: Optional[StrictStr] = Field(default=None, alias="externalStatus")
     id: Optional[StrictStr] = None
     info: Optional[EntitlementInfo] = None
     last_update_time: Optional[datetime] = Field(default=None, alias="lastUpdateTime")
@@ -54,7 +55,7 @@ class WorkloadEntitlement(BaseModel):
     start_time: Optional[datetime] = Field(default=None, alias="startTime")
     status: Optional[EntitlementStatus] = None
     type: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["buyerID", "creationTime", "endTime", "entitlementTermID", "externalBuyerID", "externalID", "externalProductID", "id", "info", "lastUpdateTime", "metaInfo", "name", "offerID", "organizationID", "partner", "partnerID", "productID", "service", "startTime", "status", "type"]
+    __properties: ClassVar[List[str]] = ["buyerID", "creationTime", "endTime", "entitlementTermID", "externalBuyerID", "externalID", "externalProductID", "externalStatus", "id", "info", "lastUpdateTime", "metaInfo", "name", "offerID", "organizationID", "partner", "partnerID", "productID", "service", "startTime", "status", "type"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -120,6 +121,7 @@ class WorkloadEntitlement(BaseModel):
             "externalBuyerID": obj.get("externalBuyerID"),
             "externalID": obj.get("externalID"),
             "externalProductID": obj.get("externalProductID"),
+            "externalStatus": obj.get("externalStatus"),
             "id": obj.get("id"),
             "info": EntitlementInfo.from_dict(obj["info"]) if obj.get("info") is not None else None,
             "lastUpdateTime": obj.get("lastUpdateTime"),

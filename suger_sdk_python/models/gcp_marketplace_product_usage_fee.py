@@ -31,7 +31,8 @@ class GcpMarketplaceProductUsageFee(BaseModel):
     display_quantity: Optional[StrictInt] = Field(default=None, description="such as 1", alias="displayQuantity")
     metric_id: Optional[StrictStr] = Field(default=None, description="such as \"Starter_storage\"", alias="metricId")
     price_tiers: Optional[List[GcpPriceTier]] = Field(default=None, alias="priceTiers")
-    __properties: ClassVar[List[str]] = ["displayQuantity", "metricId", "priceTiers"]
+    sku_id: Optional[StrictStr] = Field(default=None, description="SkuID is the short id of the usage SKU this fee was priced from (\"6433-8887-7596\"). Written only by the Commerce Producer API sync; absent on gcp-chrome-scraped plans.", alias="skuId")
+    __properties: ClassVar[List[str]] = ["displayQuantity", "metricId", "priceTiers", "skuId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,7 +94,8 @@ class GcpMarketplaceProductUsageFee(BaseModel):
         _obj = cls.model_validate({
             "displayQuantity": obj.get("displayQuantity"),
             "metricId": obj.get("metricId"),
-            "priceTiers": [GcpPriceTier.from_dict(_item) for _item in obj["priceTiers"]] if obj.get("priceTiers") is not None else None
+            "priceTiers": [GcpPriceTier.from_dict(_item) for _item in obj["priceTiers"]] if obj.get("priceTiers") is not None else None,
+            "skuId": obj.get("skuId")
         })
         return _obj
 

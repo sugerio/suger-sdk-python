@@ -6,10 +6,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **buyer_id** | **str** |  | [optional] 
-**end_date** | **str** | The end date of the entitlement. If it is null, the entitlement will ends based on the offer. If it is in the past, the entitlement will be created as CANCELLED status. | [optional] 
+**end_date** | **datetime** | The end date of the entitlement. If it is null, the entitlement will ends based on the offer. If it is in the past, the entitlement will be created as CANCELLED status. | [optional] 
 **offer_id** | **str** |  | [optional] 
 **organization_id** | **str** |  | [optional] 
-**start_date** | **str** | The start date of the entitlement. If it is null, the entitlement starts immediately. It can be in the future or in the past. | [optional] 
+**start_date** | **datetime** | The start date of the entitlement. If it is null, the entitlement starts immediately. It can be in the future or in the past. | [optional] 
 
 ## Example
 

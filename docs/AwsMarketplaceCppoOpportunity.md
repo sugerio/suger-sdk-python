@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**created_date** | **str** |  | [optional] 
+**created_date** | **datetime** |  | [optional] 
 **description** | **str** |  | [optional] 
 **dimensions** | [**List[AwsProductDimension]**](AwsProductDimension.md) |  | [optional] 
 **manufacturer_account_id** | **str** |  | [optional] 
@@ -19,10 +19,11 @@ Name | Type | Description | Notes
 **status** | **str** |  | [optional] 
 **terms** | [**List[AwsMarketplaceCppoOpportunityTerm]**](AwsMarketplaceCppoOpportunityTerm.md) |  | [optional] 
 **discount_type** | [**AwsMarketplaceCppoDiscountType**](AwsMarketplaceCppoDiscountType.md) | The following fields are not from aws catalog API, only used for cppo_out offer create. They shouldn&#39;t be read in other places because they will absent when fetch opportunity from aws catalog API. | [optional] 
-**maximum_agreement_start_date** | **str** | Use this field to modify and control the product agreement duration. | [optional] 
+**maximum_agreement_start_date** | **datetime** | Use this field to modify and control the product agreement duration. | [optional] 
 **opportunity_duration_type** | [**AwsMarketplaceCppoDurationType**](AwsMarketplaceCppoDurationType.md) |  | [optional] 
 **opportunity_id** | **str** |  | [optional] 
 **partner_id** | **str** |  | [optional] 
+**reseller_role** | **str** | The role of the reseller that receives the authorization: ChannelPartner or Distributor. Defaults to ChannelPartner when omitted. ChannelPartner: the channel partner uses the authorization to create CPPOs for buyers. Distributor: for AWS Brazil 2P only. partnerId must be AWS Brazil (664418980131), which creates the offer for the buyer. AWS Brazil accepts no other role. A Distributor authorization requires a SaaS product, opportunityDurationType ONE_TIME, one buyerAwsAccountIds entry, currency USD, eulaType CUSTOM, and the BR entry of metaInfo.awsCppoAcknowledgments with both acknowledgments true. Unsupported fields, such as info.awsNetPaymentTerm, are removed on create. | [optional] 
 
 ## Example
 

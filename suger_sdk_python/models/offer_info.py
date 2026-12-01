@@ -24,10 +24,13 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from suger_sdk_python.models.aws_channel_partner import AwsChannelPartner
 from suger_sdk_python.models.aws_marketplace_cppo_opportunity import AwsMarketplaceCppoOpportunity
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_detail import AwsMarketplaceEventBridgeEventDetail
+from suger_sdk_python.models.aws_marketplace_net_payment_term import AwsMarketplaceNetPaymentTerm
+from suger_sdk_python.models.aws_renewal_term import AwsRenewalTerm
 from suger_sdk_python.models.azure_audience import AzureAudience
 from suger_sdk_python.models.azure_marketplace_price_and_availability_private_offer_plan import AzureMarketplacePriceAndAvailabilityPrivateOfferPlan
 from suger_sdk_python.models.azure_marketplace_price_and_availability_software_reservation import AzureMarketplacePriceAndAvailabilitySoftwareReservation
 from suger_sdk_python.models.azure_marketplace_private_offer import AzureMarketplacePrivateOffer
+from suger_sdk_python.models.azure_marketplace_resale_enabled_offer_authorization import AzureMarketplaceResaleEnabledOfferAuthorization
 from suger_sdk_python.models.azure_product_variant import AzureProductVariant
 from suger_sdk_python.models.billable_dimension import BillableDimension
 from suger_sdk_python.models.billing_cycle import BillingCycle
@@ -43,10 +46,17 @@ from suger_sdk_python.models.gcp_marketplace_product_metering_metric import GcpM
 from suger_sdk_python.models.gcp_marketplace_product_purchase_option_spec import GcpMarketplaceProductPurchaseOptionSpec
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan import GcpMarketplaceResellerPrivateOfferPlan
 from suger_sdk_python.models.gcp_marketplace_usage_plan_price_model import GcpMarketplaceUsagePlanPriceModel
+from suger_sdk_python.models.gcp_offer_sku_discount import GcpOfferSkuDiscount
 from suger_sdk_python.models.metering_dimension import MeteringDimension
+from suger_sdk_python.models.offer_delivery_method import OfferDeliveryMethod
+from suger_sdk_python.models.offer_discount_group_application import OfferDiscountGroupApplication
+from suger_sdk_python.models.oracle_marketplace_offer import OracleMarketplaceOffer
 from suger_sdk_python.models.payment_installment import PaymentInstallment
 from suger_sdk_python.models.payment_schedule_type import PaymentScheduleType
 from suger_sdk_python.models.snowflake_marketplace_offer import SnowflakeMarketplaceOffer
+from suger_sdk_python.models.structs_gcp_marketplace_coterm_alignment import StructsGcpMarketplaceCotermAlignment
+from suger_sdk_python.models.structs_gcp_marketplace_payment_recurrence import StructsGcpMarketplacePaymentRecurrence
+from suger_sdk_python.models.structs_gcp_offer_data_source import StructsGcpOfferDataSource
 from suger_sdk_python.models.trial_config import TrialConfig
 from typing import Optional, Set
 from typing_extensions import Self
@@ -58,51 +68,64 @@ class OfferInfo(BaseModel):
     additional_eula_urls: Optional[List[StrictStr]] = Field(default=None, description="The URL of the additional EULA files. Only applicable when EulaType = CUSTOM. The additional EULA files will be attached to the EULA file in the EulaUrl, and form a single EULA file.", alias="additionalEulaUrls")
     additional_reseller_eula_urls: Optional[List[StrictStr]] = Field(default=None, description="The URL of the additional reseller EULA files. Only applicable when ResellerEulaType = CUSTOM.", alias="additionalResellerEulaUrls")
     attach_eula_type: Optional[EulaType] = Field(default=None, description="Attach the standard EULA file to the CUSTOM EULA file. Only applicable when EulaType = CUSTOM", alias="attachEulaType")
-    auto_renew: Optional[StrictBool] = Field(default=None, description="Is this offer Auto Renew enabled.", alias="autoRenew")
+    auto_renew: Optional[StrictBool] = Field(default=None, description="Is this offer Auto Renew enabled. Coarse/back-compat flag, derivable from AwsRenewalTerm != nil.", alias="autoRenew")
     aws_agreement_duration: Optional[StrictStr] = Field(default=None, description="Aws private subscription offer Usage duration. ISO8601 format. P300D means the contract Usage start date At acceptance, and with duration 300 days.", alias="awsAgreementDuration")
     aws_channel_partner: Optional[AwsChannelPartner] = Field(default=None, description="The AWS channel partner (reseller), only applicable for AWS Marketplace CPPO_OUT or CPPO offers.", alias="awsChannelPartner")
     aws_cppo_event_detail: Optional[AwsMarketplaceEventBridgeEventDetail] = Field(default=None, description="AWS EventBridge Event, only applicable for AWS Marketplace CPPO offers.", alias="awsCppoEventDetail")
     aws_cppo_opportunity: Optional[AwsMarketplaceCppoOpportunity] = Field(default=None, description="AWS CPPO Opportunity, only applicable for AWS Marketplace CPPO_OUT or CPPO_IN offers.", alias="awsCppoOpportunity")
     aws_machine_learning_contract_duration: Optional[StrictInt] = Field(default=None, description="For AWS machine learning contract private offer only. The contract duration of the offer in months.", alias="awsMachineLearningContractDuration")
     aws_markup_percentage: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="AWS private reseller offer using markup percentage. 10.0 represent 10% partner margin.", alias="awsMarkupPercentage")
+    aws_net_payment_term: Optional[AwsMarketplaceNetPaymentTerm] = Field(default=None, description="AwsNetPaymentTerm is the buyer term for purchase records and the maximum for resale authorizations. Downstream offers store only their buyer term; revenue stores only the accepted buyer term, while the linked authorization retains its maximum.", alias="awsNetPaymentTerm")
     aws_offer_set_id: Optional[StrictStr] = Field(default=None, description="For AWS Offer Set feature. If this offer is linked to an offer set, save the OfferSet ID in this field. An offer set is a collection of offers that can be shared with a customer.", alias="awsOfferSetId")
+    aws_renewal_term: Optional[AwsRenewalTerm] = Field(default=None, description="Pre-authorized auto-renewal (PAR) config for AWS Contract offers — the seller's proposed renewal template, fixed at offer creation (data-model Entity 1). nil = no renewal term.", alias="awsRenewalTerm")
     aws_resale_authorization_id: Optional[StrictStr] = Field(default=None, description="AWS ResaleAuthorizationId(CPPO_IN offer id) for CPPO offers of the reseller.", alias="awsResaleAuthorizationId")
     azure_original_plan: Optional[AzureMarketplacePriceAndAvailabilityPrivateOfferPlan] = Field(default=None, description="The origin pricing of Azure plan. Only applicable for Azure Marketplace plans.", alias="azureOriginalPlan")
     azure_plan_software_reservations: Optional[List[AzureMarketplacePriceAndAvailabilitySoftwareReservation]] = Field(default=None, description="All software reservation billing term options from the Azure plan (e.g., monthly, 1-year, 3-year with different discounts). Only applicable for Azure Marketplace VM offers with software reservations.", alias="azurePlanSoftwareReservations")
     azure_private_offer: Optional[AzureMarketplacePrivateOffer] = Field(default=None, description="The private offer for Azure Marketplace. Only applicable for Azure Marketplace private offers.", alias="azurePrivateOffer")
     azure_product_variant: Optional[AzureProductVariant] = Field(default=None, description="For Azure marketplace only.", alias="azureProductVariant")
+    azure_resale_enabled_offer_authorization: Optional[AzureMarketplaceResaleEnabledOfferAuthorization] = Field(default=None, description="The resale-enabled offer authorization for Azure Marketplace: set when this Partner_AZURE + OfferType_CPPO_OUT offer is a publisher's standing grant to a resale partner rather than a private offer. Mutually exclusive with AzurePrivateOffer — the Azure offer routes, validation, workflows and sync all branch on this being non-nil. See partner/azure/marketplace_resale_authorization.go for the design note.", alias="azureResaleEnabledOfferAuthorization")
+    azure_vm_image_sku_ids: Optional[List[StrictStr]] = Field(default=None, description="VM image SKU ids associated with this VM plan (gen1/gen2/arm64 variants). Azure billing reports each customer's deployment as one of these skuId values in the CMA PlanId, so revenue matching uses this list to resolve a suffixed PlanId back to the base plan's offer. Only applicable for Azure Marketplace VM default offers.", alias="azureVmImageSkuIds")
     billable_dimensions: Optional[List[BillableDimension]] = Field(default=None, description="Usage based metering dimensions based on Billable Metrics, managed by Suger only.", alias="billableDimensions")
     billing_cycle: Optional[BillingCycle] = Field(default=None, description="Billing Cycle for the offer.", alias="billingCycle")
     billing_interval_in_months: Optional[StrictInt] = Field(default=None, description="Billing interval in months for the offer.", alias="billingIntervalInMonths")
     buyer_aws_account_ids: Optional[List[StrictStr]] = Field(default=None, description="The buyers' AWS Account IDs of this offer.", alias="buyerAwsAccountIds")
     buyer_azure_tenants: Optional[List[AzureAudience]] = Field(default=None, description="The buyers' Azure tenants of this offer.", alias="buyerAzureTenants")
-    commit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount that the buyer has committed to pay, before discount if applicable. It can be monthly commitment or total commitment. For frontend display or analysis purposes, not used for billing.", alias="commitAmount")
+    buyer_country_codes: Optional[List[StrictStr]] = Field(default=None, description="The buyer region availability of this AWS private offer, as ISO 3166-1 alpha-2 country codes. When set, the buyer can only accept the offer from one of these countries. Empty means no region restriction. Not applicable to CPPO_OUT (resale authorization) offers.", alias="buyerCountryCodes")
+    commit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount that the buyer has committed to pay, before discount if applicable. It can be monthly commitment or total commitment. When you create a GCP private offer or reseller private offer plan without paymentInstallments, set this to the flat fee (or commitment) for one billing period of gcpPaymentRecurrence, in USD: it is the only field sent to GCP, and a fee left only on commits[].rate is rejected. On an offer read back from GCP Marketplace this same field is the total over the offer term, not the per-period fee. Elsewhere it is for display or analysis and not used for billing.", alias="commitAmount")
     commit_billing_interval_in_months: Optional[StrictInt] = Field(default=None, description="Deprecated: Use BillingIntervalInMonths instead.", alias="commitBillingIntervalInMonths")
     commits: Optional[List[CommitDimension]] = Field(default=None, description="Recurring flat fee for the offer, managed by cloud marketplaces or Suger.")
-    currency: Optional[StrictStr] = Field(default=None, description="The currency code of the offer. ISO 4217 format.")
+    currency: Optional[StrictStr] = Field(default=None, description="The currency code of the offer. ISO 4217 format. GCP Marketplace private offers are USD only; any other value is rejected.")
+    delivery_method: Optional[OfferDeliveryMethod] = Field(default=None, description="The public/private delivery method of the offer, derived from OfferType at persistence time (see DeriveOfferDeliveryMethod). This is the user-facing rename of Visibility; both carry the same value and Visibility is retained for backwards compatibility.", alias="deliveryMethod")
     dimensions: Optional[List[MeteringDimension]] = Field(default=None, description="Usage based metering dimensions defined on cloud marketplaces, managed by Cloud marketplaces only.")
-    discount_percentage: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The discount percentage off the original price. For example, 20 means 20% off. 0 means no discount. It can be discount off the commitment amount or discount off the usage price.", alias="discountPercentage")
+    discount_group_applications: Optional[List[OfferDiscountGroupApplication]] = Field(default=None, description="Discount groups applied to this offer's metering dimensions (Dimension Tagging & Discount Groups). Suger-managed: retained across marketplace sync. The slice order is the precedence (first match wins). This is an audit/re-render/re-resolve record — the submitted prices live in Dimensions[].Rate (AWS/Azure) / GcpSkuDiscounts (GCP).", alias="discountGroupApplications")
+    discount_percentage: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The discount percentage off the original price. For example, 20 means 20% off. 0 means no discount. Absent if it was never set; a saved 0 is returned as 0. It can be discount off the commitment amount or discount off the usage price.", alias="discountPercentage")
     docusign_envelope_ids: Optional[Dict[str, StrictStr]] = Field(default=None, description="The Docusign envelope IDs generated for the offer. The key is the contact ID, the value is the Docusign envelope ID.", alias="docusignEnvelopeIds")
     eula_merge_order: Optional[List[StrictInt]] = Field(default=None, description="The merge order of the EULA files. Only applicable when EulaType = CUSTOM. Elements are the original index of the EULA files in the index they should be transferred to, where original indexes are: AttachEulaType is index 0, EulaUrl is index 1, additionalEulaUrls is index 2 onwards.", alias="eulaMergeOrder")
     eula_type: Optional[EulaType] = Field(default=None, alias="eulaType")
     eula_url: Optional[StrictStr] = Field(default=None, alias="eulaUrl")
+    gcp_coterm_alignment: Optional[StructsGcpMarketplaceCotermAlignment] = Field(default=None, description="GcpCotermAlignment controls the end-time relationship between a GCP Marketplace replacement offer and the offer it replaces. ALIGN_END_TIME inherits the replaced offer's end time (coterming); COTERM_ALIGNMENT_UNSPECIFIED (the default) lets the provider set an explicit end time. Only applicable to GCP Marketplace replacement offers.", alias="gcpCotermAlignment")
     gcp_customer_info: Optional[GcpMarketplacePrivateOfferCustomerInfo] = Field(default=None, description="Only required when creating GCP Marketplace private offer.", alias="gcpCustomerInfo")
     gcp_duration: Optional[StrictInt] = Field(default=None, description="The duration of the offer in months. Only required when creating GCP Marketplace private offer.", alias="gcpDuration")
     gcp_features: Optional[List[GcpMarketplaceProductFeatureValue]] = Field(default=None, description="Optional when creating GCP Marketplace private offer. Custom feature values to set for the private offer. Each feature name must exist in the product's feature list. The feature list is available at product.Info.GcpProduct.ListingSpec.PurchaseSpec.Features.", alias="gcpFeatures")
+    gcp_max_renewal_times: Optional[StrictInt] = Field(default=None, description="Optional when creating a GCP Marketplace private offer with AutoRenew enabled. The number of times the customer can renew the offer after its first term. The first term plus every renewal cannot exceed 84 months (7 years), so a 12-month term renews at most 6 times. 0 (unset) means 1 renewal. Ignored when AutoRenew is false, and for CUSTOM_PERIOD (installment) offers, which cannot renew.", alias="gcpMaxRenewalTimes")
     gcp_metrics: Optional[List[GcpMarketplaceProductMeteringMetric]] = Field(default=None, description="Only applicable for GCP Marketplace Offers (the default or private offer)", alias="gcpMetrics")
+    gcp_offer_data_source: Optional[StructsGcpOfferDataSource] = Field(default=None, description="GcpOfferDataSource records which channel CREATED this offer — the Commerce Producer SDK (API) or gcp-chrome (CHROME) — and is what cancel/extend route on. Only the SDK create path sets it; sync never claims ownership of an offer it merely discovered, and an offer predating the SDK path carries no value (treated as CHROME).", alias="gcpOfferDataSource")
     gcp_offer_deal_type: Optional[GcpMarketplaceOfferDealType] = Field(default=None, description="Optional when creating GCP Marketplace private offer and replacement offer.", alias="gcpOfferDealType")
-    gcp_payment_schedule: Optional[PaymentScheduleType] = Field(default=None, description="Only required when creating GCP Marketplace private offer, to specify the payment schedule for the private offer. TODO: It will be deprecated in the future and replaced by PaymentSchedule.", alias="gcpPaymentSchedule")
+    gcp_payment_recurrence: Optional[StructsGcpMarketplacePaymentRecurrence] = Field(default=None, description="GcpPaymentRecurrence is the billing cadence selected by the provider when creating a GCP Marketplace private offer or amendment/replacement offer. One of MONTHLY_PERIOD, QUARTERLY_PERIOD, YEARLY_PERIOD, or CUSTOM_PERIOD. CUSTOM_PERIOD is the only value that pairs with PaymentInstallments; the other three denote GCP-managed billing on that cadence within the offer term.  This field is authoritative on submission: GcpPaymentSchedule is derived from it server-side, and ValidateGcpPaymentRecurrenceAndInstallments enforces the installments↔recurrence invariant before any payload reaches GCP.", alias="gcpPaymentRecurrence")
+    gcp_payment_schedule: Optional[PaymentScheduleType] = Field(default=None, description="GcpPaymentSchedule was previously set by the GCP private offer creation/amendment forms (PREPAY / POSTPAY). The forms now expose GcpPaymentRecurrence instead, and the marketplace service derives this field server-side from (GcpPaymentRecurrence, GcpPlans, GcpUsagePlanPriceModel) before sending the offer to GCP. The field is retained because downstream readers (pkg/etl, pkg/structs/gcp_util, pkg/structs/rds_db_util, and the legacy PREPAY/POSTPAY branching in partner/gcp/marketplace_private_offer.go) still consume it. TODO: It will be deprecated in the future and replaced by PaymentSchedule.", alias="gcpPaymentSchedule")
     gcp_plans: Optional[List[GcpMarketplaceProductPurchaseOptionSpec]] = Field(default=None, description="Only applicable for GCP Marketplace", alias="gcpPlans")
     gcp_private_offer: Optional[GcpMarketplacePrivateOffer] = Field(default=None, description="The private offer for GCP Marketplace. Only applicable for GCP Marketplace private offers.", alias="gcpPrivateOffer")
     gcp_provider_info: Optional[GcpMarketplacePrivateOfferProviderInfo] = Field(default=None, description="Only required when creating GCP Marketplace private offer.", alias="gcpProviderInfo")
     gcp_provider_internal_note: Optional[StrictStr] = Field(default=None, description="Optional when creating GCP Marketplace private offer. The internal note for the seller/ISV. It is only visible to the seller/ISV.", alias="gcpProviderInternalNote")
     gcp_provider_public_note: Optional[StrictStr] = Field(default=None, description="Optional when creating GCP Marketplace private offer. By default, it is the same as offer name. The public note for the buyer. It is visible to the buyer.", alias="gcpProviderPublicNote")
     gcp_reseller_private_offer_plan: Optional[GcpMarketplaceResellerPrivateOfferPlan] = Field(default=None, alias="gcpResellerPrivateOfferPlan")
+    gcp_sku_discounts: Optional[List[GcpOfferSkuDiscount]] = Field(default=None, description="GcpSkuDiscounts contains per-metric discount percentages for GCP POSTPAY offers. Each entry specifies a discount for a specific usage metric identified by its metricId (from the plan's priceInfo.usageFees). For PREPAY offers, use PaymentInstallment.SkuDiscounts instead.", alias="gcpSkuDiscounts")
     gcp_sow_agreement_document: Optional[GcpAgreementDocument] = Field(default=None, description="Optional when creating GCP Marketplace private offer for professional services.", alias="gcpSowAgreementDocument")
     gcp_usage_plan_price_model: Optional[GcpMarketplaceUsagePlanPriceModel] = Field(default=None, description="Only applicable for GCP Marketplace with Usage plan. Not appliable for Subscription plan.", alias="gcpUsagePlanPriceModel")
     grace_period_in_days: Optional[StrictInt] = Field(default=None, description="The grace period in days for the offer. This is the number of days during which invoices remain in draft status, for reviewing. This filed can be overridden at the entitlement level.", alias="gracePeriodInDays")
     is_metering_overage_commit: Optional[StrictBool] = Field(default=None, description="Whether the usage metering will only be charged for the amount that exceeds the committed amount. e.g. the buyer has committed $100, and the usage is $120, - if true, the buyer will be charged for the usage at $20, and the commit at $100. - if false, the buyer will be charged for the usage at $120, and the commit at $100.", alias="isMeteringOverageCommit")
     net_terms_in_days: Optional[StrictInt] = Field(default=None, description="The net terms in days for the offer. This is the number of days the buyer has to pay the invoice. This filed can be overridden at the entitlement level.", alias="netTermsInDays")
+    oracle_offer: Optional[OracleMarketplaceOffer] = Field(default=None, description="The private offer for Oracle Cloud Marketplace. Only applicable for Oracle Marketplace private offers.", alias="oracleOffer")
     payment_installments: Optional[List[PaymentInstallment]] = Field(default=None, description="For flexible payment schedule, managed by cloud marketplaces or Suger.", alias="paymentInstallments")
     payment_schedule: Optional[PaymentScheduleType] = Field(default=None, description="The payment schedule for the offer. PREPAY means the buyer pays before the service is provided. POSTPAY means the buyer pays after the service is provided.", alias="paymentSchedule")
     pdf_url: Optional[StrictStr] = Field(default=None, description="Not needed when creating stripe offer This URL points to the PDF version of the offer.", alias="pdfURL")
@@ -118,8 +141,8 @@ class OfferInfo(BaseModel):
     tax_ids: Optional[List[StrictStr]] = Field(default=None, description="Tax ids for the offer, used to calculate the tax amount for the offer. This field can be overridden at the entitlement level.", alias="taxIds")
     trial_config: Optional[TrialConfig] = Field(default=None, description="The offer for Direct. Only applicable for Direct offers. It is used in Stripe, Adyen, and other direct payment providers. The trial configuration for the offer.", alias="trialConfig")
     usage_billing_interval_in_months: Optional[StrictInt] = Field(default=None, description="Deprecated: Use BillingIntervalInMonths instead.", alias="usageBillingIntervalInMonths")
-    visibility: Optional[StrictStr] = Field(default=None, description="The default visibility of offer is PRIVATE.")
-    __properties: ClassVar[List[str]] = ["additionalEulaUrls", "additionalResellerEulaUrls", "attachEulaType", "autoRenew", "awsAgreementDuration", "awsChannelPartner", "awsCppoEventDetail", "awsCppoOpportunity", "awsMachineLearningContractDuration", "awsMarkupPercentage", "awsOfferSetId", "awsResaleAuthorizationId", "azureOriginalPlan", "azurePlanSoftwareReservations", "azurePrivateOffer", "azureProductVariant", "billableDimensions", "billingCycle", "billingIntervalInMonths", "buyerAwsAccountIds", "buyerAzureTenants", "commitAmount", "commitBillingIntervalInMonths", "commits", "currency", "dimensions", "discountPercentage", "docusignEnvelopeIds", "eulaMergeOrder", "eulaType", "eulaUrl", "gcpCustomerInfo", "gcpDuration", "gcpFeatures", "gcpMetrics", "gcpOfferDealType", "gcpPaymentSchedule", "gcpPlans", "gcpPrivateOffer", "gcpProviderInfo", "gcpProviderInternalNote", "gcpProviderPublicNote", "gcpResellerPrivateOfferPlan", "gcpSowAgreementDocument", "gcpUsagePlanPriceModel", "gracePeriodInDays", "isMeteringOverageCommit", "netTermsInDays", "paymentInstallments", "paymentSchedule", "pdfURL", "privateOfferUrl", "proratedBilling", "refundCancellationPolicy", "resellerAttachEulaType", "resellerEulaType", "resellerEulaUrl", "sellerNotes", "snowflakeOffer", "startTime", "taxIds", "trialConfig", "usageBillingIntervalInMonths", "visibility"]
+    visibility: Optional[StrictStr] = Field(default=None, description="The public/private origin of the offer, derived from OfferType at persistence time (see DeriveOfferVisibility): PUBLIC for the marketplace default/free-trial listing offer, PRIVATE for negotiated private offers.")
+    __properties: ClassVar[List[str]] = ["additionalEulaUrls", "additionalResellerEulaUrls", "attachEulaType", "autoRenew", "awsAgreementDuration", "awsChannelPartner", "awsCppoEventDetail", "awsCppoOpportunity", "awsMachineLearningContractDuration", "awsMarkupPercentage", "awsNetPaymentTerm", "awsOfferSetId", "awsRenewalTerm", "awsResaleAuthorizationId", "azureOriginalPlan", "azurePlanSoftwareReservations", "azurePrivateOffer", "azureProductVariant", "azureResaleEnabledOfferAuthorization", "azureVmImageSkuIds", "billableDimensions", "billingCycle", "billingIntervalInMonths", "buyerAwsAccountIds", "buyerAzureTenants", "buyerCountryCodes", "commitAmount", "commitBillingIntervalInMonths", "commits", "currency", "deliveryMethod", "dimensions", "discountGroupApplications", "discountPercentage", "docusignEnvelopeIds", "eulaMergeOrder", "eulaType", "eulaUrl", "gcpCotermAlignment", "gcpCustomerInfo", "gcpDuration", "gcpFeatures", "gcpMaxRenewalTimes", "gcpMetrics", "gcpOfferDataSource", "gcpOfferDealType", "gcpPaymentRecurrence", "gcpPaymentSchedule", "gcpPlans", "gcpPrivateOffer", "gcpProviderInfo", "gcpProviderInternalNote", "gcpProviderPublicNote", "gcpResellerPrivateOfferPlan", "gcpSkuDiscounts", "gcpSowAgreementDocument", "gcpUsagePlanPriceModel", "gracePeriodInDays", "isMeteringOverageCommit", "netTermsInDays", "oracleOffer", "paymentInstallments", "paymentSchedule", "pdfURL", "privateOfferUrl", "proratedBilling", "refundCancellationPolicy", "resellerAttachEulaType", "resellerEulaType", "resellerEulaUrl", "sellerNotes", "snowflakeOffer", "startTime", "taxIds", "trialConfig", "usageBillingIntervalInMonths", "visibility"]
 
     @field_validator('visibility')
     def visibility_validate_enum(cls, value):
@@ -179,6 +202,9 @@ class OfferInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of aws_cppo_opportunity
         if self.aws_cppo_opportunity:
             _dict['awsCppoOpportunity'] = self.aws_cppo_opportunity.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of aws_renewal_term
+        if self.aws_renewal_term:
+            _dict['awsRenewalTerm'] = self.aws_renewal_term.to_dict()
         # override the default output from pydantic by calling `to_dict()` of azure_original_plan
         if self.azure_original_plan:
             _dict['azureOriginalPlan'] = self.azure_original_plan.to_dict()
@@ -195,6 +221,9 @@ class OfferInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of azure_product_variant
         if self.azure_product_variant:
             _dict['azureProductVariant'] = self.azure_product_variant.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of azure_resale_enabled_offer_authorization
+        if self.azure_resale_enabled_offer_authorization:
+            _dict['azureResaleEnabledOfferAuthorization'] = self.azure_resale_enabled_offer_authorization.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in billable_dimensions (list)
         _items = []
         if self.billable_dimensions:
@@ -223,6 +252,13 @@ class OfferInfo(BaseModel):
                 if _item_dimensions:
                     _items.append(_item_dimensions.to_dict())
             _dict['dimensions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in discount_group_applications (list)
+        _items = []
+        if self.discount_group_applications:
+            for _item_discount_group_applications in self.discount_group_applications:
+                if _item_discount_group_applications:
+                    _items.append(_item_discount_group_applications.to_dict())
+            _dict['discountGroupApplications'] = _items
         # override the default output from pydantic by calling `to_dict()` of gcp_customer_info
         if self.gcp_customer_info:
             _dict['gcpCustomerInfo'] = self.gcp_customer_info.to_dict()
@@ -256,9 +292,19 @@ class OfferInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of gcp_reseller_private_offer_plan
         if self.gcp_reseller_private_offer_plan:
             _dict['gcpResellerPrivateOfferPlan'] = self.gcp_reseller_private_offer_plan.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in gcp_sku_discounts (list)
+        _items = []
+        if self.gcp_sku_discounts:
+            for _item_gcp_sku_discounts in self.gcp_sku_discounts:
+                if _item_gcp_sku_discounts:
+                    _items.append(_item_gcp_sku_discounts.to_dict())
+            _dict['gcpSkuDiscounts'] = _items
         # override the default output from pydantic by calling `to_dict()` of gcp_sow_agreement_document
         if self.gcp_sow_agreement_document:
             _dict['gcpSowAgreementDocument'] = self.gcp_sow_agreement_document.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of oracle_offer
+        if self.oracle_offer:
+            _dict['oracleOffer'] = self.oracle_offer.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in payment_installments (list)
         _items = []
         if self.payment_installments:
@@ -272,6 +318,11 @@ class OfferInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of trial_config
         if self.trial_config:
             _dict['trialConfig'] = self.trial_config.to_dict()
+        # set to None if aws_net_payment_term (nullable) is None
+        # and model_fields_set contains the field
+        if self.aws_net_payment_term is None and "aws_net_payment_term" in self.model_fields_set:
+            _dict['awsNetPaymentTerm'] = None
+
         return _dict
 
     @classmethod
@@ -294,32 +345,43 @@ class OfferInfo(BaseModel):
             "awsCppoOpportunity": AwsMarketplaceCppoOpportunity.from_dict(obj["awsCppoOpportunity"]) if obj.get("awsCppoOpportunity") is not None else None,
             "awsMachineLearningContractDuration": obj.get("awsMachineLearningContractDuration"),
             "awsMarkupPercentage": obj.get("awsMarkupPercentage"),
+            "awsNetPaymentTerm": obj.get("awsNetPaymentTerm"),
             "awsOfferSetId": obj.get("awsOfferSetId"),
+            "awsRenewalTerm": AwsRenewalTerm.from_dict(obj["awsRenewalTerm"]) if obj.get("awsRenewalTerm") is not None else None,
             "awsResaleAuthorizationId": obj.get("awsResaleAuthorizationId"),
             "azureOriginalPlan": AzureMarketplacePriceAndAvailabilityPrivateOfferPlan.from_dict(obj["azureOriginalPlan"]) if obj.get("azureOriginalPlan") is not None else None,
             "azurePlanSoftwareReservations": [AzureMarketplacePriceAndAvailabilitySoftwareReservation.from_dict(_item) for _item in obj["azurePlanSoftwareReservations"]] if obj.get("azurePlanSoftwareReservations") is not None else None,
             "azurePrivateOffer": AzureMarketplacePrivateOffer.from_dict(obj["azurePrivateOffer"]) if obj.get("azurePrivateOffer") is not None else None,
             "azureProductVariant": AzureProductVariant.from_dict(obj["azureProductVariant"]) if obj.get("azureProductVariant") is not None else None,
+            "azureResaleEnabledOfferAuthorization": AzureMarketplaceResaleEnabledOfferAuthorization.from_dict(obj["azureResaleEnabledOfferAuthorization"]) if obj.get("azureResaleEnabledOfferAuthorization") is not None else None,
+            "azureVmImageSkuIds": obj.get("azureVmImageSkuIds"),
             "billableDimensions": [BillableDimension.from_dict(_item) for _item in obj["billableDimensions"]] if obj.get("billableDimensions") is not None else None,
             "billingCycle": obj.get("billingCycle"),
             "billingIntervalInMonths": obj.get("billingIntervalInMonths"),
             "buyerAwsAccountIds": obj.get("buyerAwsAccountIds"),
             "buyerAzureTenants": [AzureAudience.from_dict(_item) for _item in obj["buyerAzureTenants"]] if obj.get("buyerAzureTenants") is not None else None,
+            "buyerCountryCodes": obj.get("buyerCountryCodes"),
             "commitAmount": obj.get("commitAmount"),
             "commitBillingIntervalInMonths": obj.get("commitBillingIntervalInMonths"),
             "commits": [CommitDimension.from_dict(_item) for _item in obj["commits"]] if obj.get("commits") is not None else None,
             "currency": obj.get("currency"),
+            "deliveryMethod": obj.get("deliveryMethod"),
             "dimensions": [MeteringDimension.from_dict(_item) for _item in obj["dimensions"]] if obj.get("dimensions") is not None else None,
+            "discountGroupApplications": [OfferDiscountGroupApplication.from_dict(_item) for _item in obj["discountGroupApplications"]] if obj.get("discountGroupApplications") is not None else None,
             "discountPercentage": obj.get("discountPercentage"),
             "docusignEnvelopeIds": obj.get("docusignEnvelopeIds"),
             "eulaMergeOrder": obj.get("eulaMergeOrder"),
             "eulaType": obj.get("eulaType"),
             "eulaUrl": obj.get("eulaUrl"),
+            "gcpCotermAlignment": obj.get("gcpCotermAlignment"),
             "gcpCustomerInfo": GcpMarketplacePrivateOfferCustomerInfo.from_dict(obj["gcpCustomerInfo"]) if obj.get("gcpCustomerInfo") is not None else None,
             "gcpDuration": obj.get("gcpDuration"),
             "gcpFeatures": [GcpMarketplaceProductFeatureValue.from_dict(_item) for _item in obj["gcpFeatures"]] if obj.get("gcpFeatures") is not None else None,
+            "gcpMaxRenewalTimes": obj.get("gcpMaxRenewalTimes"),
             "gcpMetrics": [GcpMarketplaceProductMeteringMetric.from_dict(_item) for _item in obj["gcpMetrics"]] if obj.get("gcpMetrics") is not None else None,
+            "gcpOfferDataSource": obj.get("gcpOfferDataSource"),
             "gcpOfferDealType": obj.get("gcpOfferDealType"),
+            "gcpPaymentRecurrence": obj.get("gcpPaymentRecurrence"),
             "gcpPaymentSchedule": obj.get("gcpPaymentSchedule"),
             "gcpPlans": [GcpMarketplaceProductPurchaseOptionSpec.from_dict(_item) for _item in obj["gcpPlans"]] if obj.get("gcpPlans") is not None else None,
             "gcpPrivateOffer": GcpMarketplacePrivateOffer.from_dict(obj["gcpPrivateOffer"]) if obj.get("gcpPrivateOffer") is not None else None,
@@ -327,11 +389,13 @@ class OfferInfo(BaseModel):
             "gcpProviderInternalNote": obj.get("gcpProviderInternalNote"),
             "gcpProviderPublicNote": obj.get("gcpProviderPublicNote"),
             "gcpResellerPrivateOfferPlan": GcpMarketplaceResellerPrivateOfferPlan.from_dict(obj["gcpResellerPrivateOfferPlan"]) if obj.get("gcpResellerPrivateOfferPlan") is not None else None,
+            "gcpSkuDiscounts": [GcpOfferSkuDiscount.from_dict(_item) for _item in obj["gcpSkuDiscounts"]] if obj.get("gcpSkuDiscounts") is not None else None,
             "gcpSowAgreementDocument": GcpAgreementDocument.from_dict(obj["gcpSowAgreementDocument"]) if obj.get("gcpSowAgreementDocument") is not None else None,
             "gcpUsagePlanPriceModel": obj.get("gcpUsagePlanPriceModel"),
             "gracePeriodInDays": obj.get("gracePeriodInDays"),
             "isMeteringOverageCommit": obj.get("isMeteringOverageCommit"),
             "netTermsInDays": obj.get("netTermsInDays"),
+            "oracleOffer": OracleMarketplaceOffer.from_dict(obj["oracleOffer"]) if obj.get("oracleOffer") is not None else None,
             "paymentInstallments": [PaymentInstallment.from_dict(_item) for _item in obj["paymentInstallments"]] if obj.get("paymentInstallments") is not None else None,
             "paymentSchedule": obj.get("paymentSchedule"),
             "pdfURL": obj.get("pdfURL"),

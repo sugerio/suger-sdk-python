@@ -19,15 +19,19 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from suger_sdk_python.models.approval_info import ApprovalInfo
 from suger_sdk_python.models.aws_product_dimension import AwsProductDimension
+from suger_sdk_python.models.aws_renewal_adjusted_uplift import AwsRenewalAdjustedUplift
 from suger_sdk_python.models.aws_renewal_offer_type import AwsRenewalOfferType
 from suger_sdk_python.models.cancellation_schedule import CancellationSchedule
 from suger_sdk_python.models.contact import Contact
+from suger_sdk_python.models.created_by_source import CreatedBySource
 from suger_sdk_python.models.last_modified_by import LastModifiedBy
 from suger_sdk_python.models.notification_event import NotificationEvent
+from suger_sdk_python.models.offer_reference import OfferReference
 from suger_sdk_python.models.original_eula_info import OriginalEulaInfo
 from typing import Optional, Set
 from typing_extensions import Self
@@ -38,42 +42,68 @@ class WorkloadMetaInfo(BaseModel):
     """ # noqa: E501
     ace_apn_crm_unique_identifier: Optional[StrictStr] = Field(default=None, description="The linked ACE ApnCrmUniqueIdentifier of the private offer if available.", alias="aceApnCrmUniqueIdentifier")
     approval_info: Optional[ApprovalInfo] = Field(default=None, description="The approval information for the offer, tracking submission, approval/decline status and decision dates.", alias="approvalInfo")
+    aws_cppo_acknowledgments: Optional[List[Dict[str, Any]]] = Field(default=None, description="The acknowledgments the seller gave for an AWS CPPO_OUT, one per country whose program asks for them; each item is that country's variant. An AWS Brazil 2P Distributor authorization is created only with the BR entry and both of its acknowledgments true; a draft saves without them, e.g. [{\"country\": \"BR\", \"sellerTermsAccepted\": true, \"withholdingTaxAcknowledged\": true}].", alias="awsCppoAcknowledgments")
+    aws_renewal_adjusted_uplift: Optional[AwsRenewalAdjustedUplift] = Field(default=None, description="Applicable for AWS Marketplace pre-authorized renewals (PAR). Records the seller's finalized in-range uplift for the next renewal, set when an adjust-uplift succeeds. Stored on MetaInfo (not Info) so it survives every sync — sync rebuilds Info from the agreement/offer but leaves MetaInfo intact. AdjustedBy records who applied it (audit); the UI surfaces only the percentage.", alias="awsRenewalAdjustedUplift")
     aws_saas_product_dimensions: Optional[List[AwsProductDimension]] = Field(default=None, description="The AWS SaaS product dimensions. Applicable for AWS SaaS products only. This is used to save price info when creating AWS SaaS product.", alias="awsSaasProductDimensions")
+    azure_billing_account_id: Optional[StrictStr] = Field(default=None, description="The Azure billing account ID of the buyer for this entitlement. It is populated when syncing Azure private offers or subscriptions.", alias="azureBillingAccountID")
     azure_original_offer_id_for_upgrade: Optional[StrictStr] = Field(default=None, description="Original offer ID for Azure Upgrade", alias="azureOriginalOfferIDForUpgrade")
+    backfill_links: Optional[Dict[str, StrictStr]] = Field(default=None, description="BackfillLinks holds the links the Salesforce offer sync has yet to write, already resolved: keyed by the lookup field on Suger__Offer__c, valued by the 18-character record ID that belongs in it, e.g. {\"Suger__Invoice__c\": \"a0Y...\"}. The sync writes each field the value beside it and resolves no setting of its own, so a later settings change cannot re-target an offer that is already linked. Once Salesforce accepts the record the sync removes the entry: the field is Salesforce's from then on, so an edit made there is not reverted.  Server-owned: the offer bulk link adds entries and the offer sync removes them. The three lookups that already have a slot above (Suger__Opportunity__c, Suger__QuoteLookup__c, Suger__Account__c) are never mirrored here, so every destination field has exactly one source. Offers created from Salesforce never need an entry: the Salesforce app writes their lookup directly.", alias="backfillLinks")
     base_agreement_id: Optional[StrictStr] = Field(default=None, description="Applicable for AWS Marketplace only, when the IsAgreementBasedOffer is true.", alias="baseAgreementId")
+    base_entitlement_external_id: Optional[StrictStr] = Field(default=None, description="The externalId of the entitlement this offer amends (the ID the marketplace assigns, not the Suger entitlement ID): an AWS agreement based offer, an Azure upgrade offer or a GCP replacement offer. A private offer field mapping can set it so the Salesforce app skips the entitlement picker.", alias="baseEntitlementExternalId")
+    bulk_link_synced_at: Optional[datetime] = Field(default=None, description="BulkLinkSyncedAt is transient and never stored. The bulk-link sync sets it only on the copy of MetaInfo it writes into Suger__Offer__c.Suger__Offer_Meta_Info__c. Setting the Opportunity there makes the Salesforce app send that copy back through the metaInfo PATCH; the marker lets Suger recognise the echo, apply only the opportunity from it, and skip the notification and re-sync a user's edit would get. Every Suger writer drops it.", alias="bulkLinkSyncedAt")
+    buyer_commit_quantities: Optional[Dict[str, StrictInt]] = Field(default=None, description="Buyer-supplied per-commit quantities used when accepting a ConfigurableUpfront AWS offer. Keyed by commit dimension key. Only set on offers where at least one commit allows buyer quantity configuration. Consumed by the chromedp accept flow to fill AWS's Unit configuration inputs before clicking Accept. Offer-scoped: it stays on the offer as the accept-time record and is stripped from entitlement transfer by CleanForTransfer.", alias="buyerCommitQuantities")
     buyer_ids: Optional[List[StrictStr]] = Field(default=None, description="The Suger buyer IDs of the private offer if available.", alias="buyerIds")
     chargebee_subscription_id: Optional[StrictStr] = Field(default=None, description="The Chargebee subscription ID of the private offer if available.", alias="chargebeeSubscriptionID")
     contacts: Optional[List[Contact]] = Field(default=None, description="The contacts of the offer to notify if any updates.")
+    cosell_referral_id: Optional[StrictStr] = Field(default=None, description="The ID of the Suger co-sell referral this offer is linked to, set when the offer is linked to a co-sell (channel deal registration).", alias="cosellReferralId")
     cppo_in_offer_id: Optional[StrictStr] = Field(default=None, description="The Suger CPPO_IN offer ID.", alias="cppoInOfferId")
     cppo_offer_id: Optional[StrictStr] = Field(default=None, description="The Suger CPPO offer ID. Reseller to end buyer", alias="cppoOfferId")
     cppo_out_offer_id: Optional[StrictStr] = Field(default=None, description="The Suger CPPO_OUT offer ID. ISV to reseller", alias="cppoOutOfferId")
+    create_retry_attempts: Optional[StrictInt] = Field(default=None, description="CreateRetryAttempts counts the out-of-process create retries scheduled for this offer after the partner worker's own in-process retries were exhausted with a retryable failure. Server-owned and bounded; see partner/gcp/marketplace_offer_retry_temporal.go for the delay ladder and PE-11626 for the background. Currently written only by the GCP create path.", alias="createRetryAttempts")
+    created_by_email: Optional[StrictStr] = Field(default=None, description="The email address of the user who created the offer. This field is immutable after creation. Especially useful for offers created from Salesforce/HubSpot integrations where the creator may not have a Suger account yet.", alias="createdByEmail")
+    created_by_source: Optional[CreatedBySource] = Field(default=None, description="The source system that created the offer (CONSOLE, SALESFORCE, HUBSPOT, API). This field is immutable after creation, auto-detected from the authentication context.", alias="createdBySource")
     custom_meta_info: Optional[Dict[str, StrictStr]] = Field(default=None, description="The custom meta info of the offer can be updated by seller via API or console.", alias="customMetaInfo")
+    discount: Optional[Union[Annotated[float, Field(le=100, strict=True, ge=0)], Annotated[int, Field(le=100, strict=True, ge=0)]]] = Field(default=None, description="Discount is the private offer's uniform discount percentage relative to the product's public/list price, in 0-100 (e.g. 20 means the negotiated per-dimension rate is 20% off list), matching the Azure / GCP / DiscountGroup convention. AWS-only: unlike Azure percentage / GCP offers, AWS stores only absolute rates, so Suger persists this percentage so a later product list-price change can be re-applied to the private offer as listRate*(1-Discount/100). Set by the caller in the create-offer or updateMetaInfo request (or a backfill script); nil when unset (offer is skipped by discount propagation). A future per-dimension discount map can be added alongside this field, falling back to it.")
+    dynamics365_opportunity_id: Optional[StrictStr] = Field(default=None, description="Microsoft Dynamics 365 opportunity GUID (lowercased, no braces) linked to this offer. Persisted into workload_offer.meta_info JSONB; filtered by the dynamics365OpportunityId query parameter on the offer/entitlement list endpoints. Additive to SalesforceOpportunityId / HubspotDealId — an offer may carry any combination of the three.", alias="dynamics365OpportunityId")
     enable_test_usage_metering: Optional[StrictBool] = Field(default=None, description="If enabled, Suger will test metering the usage for this entitlement hourly.", alias="enableTestUsageMetering")
     entitlement_cancellation_schedule: Optional[CancellationSchedule] = Field(default=None, description="The cancellation schedule for the entitlement. It is nill if no cancellation schedule.", alias="entitlementCancellationSchedule")
     error_messages: Optional[List[StrictStr]] = Field(default=None, description="The error messages when the offer is invalid or offer related tasks failed. This is the raw error messages from the offer related tasks.", alias="errorMessages")
+    gcp_billing_account_id: Optional[StrictStr] = Field(default=None, description="The GCP billing account ID of the buyer for this entitlement. It is populated when syncing GCP Marketplace entitlements.", alias="gcpBillingAccountID")
     hubspot_deal_id: Optional[StrictStr] = Field(default=None, description="Hubsport deal ID of the private offer if available.", alias="hubspotDealId")
-    internal_note: Optional[StrictStr] = Field(default=None, description="The Internal note of the private offer. It is only visible to the seller/ISV, not visible to the buyer. Up to 1000 characters.", alias="internalNote")
+    internal_note: Optional[StrictStr] = Field(default=None, description="The Internal note of the private offer. It is only visible to the seller/ISV, not visible to the buyer. Up to MaxInternalNoteLength characters.", alias="internalNote")
     is_agreement_based_offer: Optional[StrictBool] = Field(default=None, description="Applicable for AWS Marketplace only, If this offer is agreement based offer.", alias="isAgreementBasedOffer")
     is_azure_upgrade_offer: Optional[StrictBool] = Field(default=None, description="If this offer is an Azure upgrade offer.", alias="isAzureUpgradeOffer")
     is_gross_revenue_full_sync: Optional[StrictBool] = Field(default=None, description="Whether the gross revenue is fully synced for the entitlement.", alias="isGrossRevenueFullSync")
-    is_renewal_offer: Optional[StrictBool] = Field(default=None, description="Applicable for AWS Marketplace only. If this offer is renewal offer of existing agreement. The existing agreement can be within or outside AWS Marketplace. AWS may audit and verify your offer is a renewal. If AWS is unable to verify your offer, then AWS may revoke the offer and entitlements from your customer.", alias="isRenewalOffer")
+    is_renewal_offer: Optional[StrictBool] = Field(default=None, description="Applicable for AWS Marketplace only. If this offer is renewal offer of existing agreement. The existing agreement can be within or outside AWS Marketplace. AWS may audit and verify your offer is a renewal. If AWS is unable to verify your offer, then AWS may revoke the offer and entitlements from your customer. Ignored for an agreement-based offer (isAgreementBasedOffer with a baseAgreementId): it never sends a renewal declaration to AWS, because the offer already names the agreement it replaces.", alias="isRenewalOffer")
     is_replacement_offer: Optional[StrictBool] = Field(default=None, description="If this offer is a GCP replacement offer. Applicable for GCP Marketplace replacement offer only.", alias="isReplacementOffer")
     last_modified_by: Optional[LastModifiedBy] = Field(default=None, description="The user who last modified the product/offer/buyer/contact.", alias="lastModifiedBy")
+    next_create_retry_at: Optional[datetime] = Field(default=None, description="NextCreateRetryAt is when the requeue Temporal workflow will resubmit the SQS create message. It is set only while the offer is PENDING_CREATE with a retry in flight, and is what distinguishes \"still retrying\" from a fresh submit; it is cleared once the offer is created, gives up, or the retry is abandoned. Best-effort: a terminated or timed-out requeue workflow can leave it stale, so treat Temporal as the source of truth.", alias="nextCreateRetryAt")
     notifications: Optional[List[NotificationEvent]] = Field(default=None, description="The notifications of the offer if any updates. In most cases, it is to notify contacts/buyers when the offer is pending acceptance.")
     offer_accept_date: Optional[datetime] = Field(default=None, description="The date when the offer is accepted by the buyer. Only available when the private offer has been accepted.", alias="offerAcceptDate")
     offer_creation_success_date: Optional[datetime] = Field(default=None, description="The datetime when the offer was successfully created on the partner's marketplace (AWS, Azure, GCP, etc).", alias="offerCreationSuccessDate")
+    orb_applied_credit_ledger_entries: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="Map of Orb credit ledger entry ID -> applied dollar amount, used to dedup usage-driven credit decrements already mirrored into the entitlement term credit (Orb credit netting). Written via targeted jsonb_set on the orbAppliedCreditLedgerEntries.{entryId} sub-key only — never full meta_info replace (cross-service JSONB rule). UpdateEntitlementMetaInfo retains it from the current row for the same reason: losing a key re-applies that decrement and double-credits the buyer, silently under-reporting usage to the cloud marketplace.", alias="orbAppliedCreditLedgerEntries")
     original_eula_info: Optional[OriginalEulaInfo] = Field(default=None, description="Original EULA info of the offer. It is used to store the original EULA info of the offer. used for clone offer.", alias="originalEulaInfo")
+    override_duplicate_active_offer_same_product: Optional[StrictBool] = Field(default=None, description="OverrideDuplicateActiveOfferSameProduct signals that the seller has been warned about an existing active offer on the same (billing account, product) pair and wants to proceed with a second concurrent offer anyway. Suger's pre-flight guardrail (checkExistingActiveOffers in partner/gcp) rejects a second same-product offer by default because GCP's default Procurement API path rejects it with PRIVATE_OFFER_MUST_AMEND_EXISTING_OFFER at publish time. GCP's April 2025 \"multiple concurrent orders\" announcement made the second offer legitimate for some SaaS products (business-unit-specific subscriptions), so the seller must be able to override the guardrail after confirming the intent. Applicable for GCP Marketplace private offer only.", alias="overrideDuplicateActiveOfferSameProduct")
     prettified_error_messages: Optional[List[StrictStr]] = Field(default=None, description="The prettified ErrorMessages. Using AI to make it more readable and understandable. The prettified error messages will be used for the offer related UI display.", alias="prettifiedErrorMessages")
-    renewal_offer_type: Optional[AwsRenewalOfferType] = Field(default=None, description="Applicable for AWS Marketplace only, required when the IsRenewalOffer is true.", alias="renewalOfferType")
+    renewal_offer_type: Optional[AwsRenewalOfferType] = Field(default=None, description="Applicable for AWS Marketplace only, required when the IsRenewalOffer is true. Ignored for an agreement-based offer, like IsRenewalOffer.", alias="renewalOfferType")
     replaced_offer_end_time: Optional[datetime] = Field(default=None, description="The end time of the replaced offer. Applicable for GCP Marketplace replacement offer only.", alias="replacedOfferEndTime")
+    replaced_offer_payment_recurrence: Optional[StrictStr] = Field(default=None, description="The payment recurrence of the replaced (base) offer, captured when the replacement draft is saved. The draft edit page rebuilds the allowed payment-recurrence options from it, since that page navigates without an entitlement and cannot re-derive the base cadence. Applicable for GCP Marketplace replacement offer only.", alias="replacedOfferPaymentRecurrence")
     replaced_offer_resource_name: Optional[StrictStr] = Field(default=None, description="The resource name of the GCP Marketplace offer that this offer is replacing. In format of \"projects/{gcpProjectNumber}/services/{productServiceName}/privateOffers/{privateOfferId}\" Applicable for GCP Marketplace replacement offer only.", alias="replacedOfferResourceName")
+    replaced_reseller_private_offer_plan: Optional[StrictStr] = Field(default=None, description="The resource name of the GCP marketplace reseller private offer plan that this offer is replacing. In format of \"resellerPrivateOfferPlans/{resellerOfferPrivatePlanId}\"", alias="replacedResellerPrivateOfferPlan")
     reseller_ids: Optional[List[StrictStr]] = Field(default=None, description="The reseller IDs (in the identity.buyer table) associated with this offer. Only applicable for CPPO_OUT & CPPO offers.", alias="resellerIds")
+    salesforce_account_id: Optional[StrictStr] = Field(default=None, description="The Salesforce account ID directly linked to the private offer if available. Lets a user associate an offer with a Salesforce Account without going through an opportunity. Surfaced alongside opportunity-linked offers in the Salesforce app's account insights panel (AccountController.getActiveAndAcceptedOffersForAccount).", alias="salesforceAccountId")
     salesforce_entitlement_url: Optional[StrictStr] = Field(default=None, description="The Salesforce entitlement URL", alias="salesforceEntitlementURL")
     salesforce_opportunity_id: Optional[StrictStr] = Field(default=None, description="The Salesforce opportunity ID of the private offer if available.", alias="salesforceOpportunityId")
     salesforce_quote_id: Optional[StrictStr] = Field(default=None, description="The Salesforce Quote ID of the private offer if available.", alias="salesforceQuoteId")
+    source_offer_cancel_after_publish_at: Optional[datetime] = Field(default=None, description="SourceOfferCancelAfterPublishAt is the time the source-offer cancellation was last attempted.", alias="sourceOfferCancelAfterPublishAt")
+    source_offer_cancel_after_publish_error: Optional[StrictStr] = Field(default=None, description="SourceOfferCancelAfterPublishError is the error/skip reason recorded when the source-offer cancellation did not succeed. Internal audit field.", alias="sourceOfferCancelAfterPublishError")
+    source_offer_cancel_after_publish_status: Optional[StrictStr] = Field(default=None, description="SourceOfferCancelAfterPublishStatus tracks the outcome of the source-offer cancellation triggered after this offer reached PENDING_ACCEPTANCE: \"\" (not attempted), \"PENDING\", \"SENT\", \"SKIPPED\" or \"FAILED\". Internal audit field; not shown to buyers.", alias="sourceOfferCancelAfterPublishStatus")
+    source_offer_id_to_cancel_after_publish: Optional[StrictStr] = Field(default=None, description="SourceOfferIdToCancelAfterPublish is the Suger offer ID of the source GCP private offer that should be cancelled once this (cloned) offer reaches PENDING_ACCEPTANCE. Set by the console clone flow; consumed by the GCP create-response sync. Applicable for GCP Marketplace clone-and-cancel offers only.", alias="sourceOfferIdToCancelAfterPublish")
+    superseded_by_offers: Optional[List[OfferReference]] = Field(default=None, description="The ACCEPTED Azure offers whose upgradedFrom points at this offer, newest first: the amendments that replaced it. Azure's upgradedFrom is held only by the amendment, so the Azure offer sync copies it here and an offer page can show \"Superseded By\" without searching every offer. Server-owned: only the sync writes it, through a write scoped to this key, and the metaInfo PATCH keeps the stored value.", alias="supersededByOffers")
     test_usage_metering_end_time: Optional[datetime] = Field(default=None, description="The test usage metering end time. It is used for test usage metering only. Required if EnableTestUsageMetering is true.", alias="testUsageMeteringEndTime")
     update_message: Optional[StrictStr] = Field(default=None, description="The message to notify when the offer is updated.", alias="updateMessage")
-    __properties: ClassVar[List[str]] = ["aceApnCrmUniqueIdentifier", "approvalInfo", "awsSaasProductDimensions", "azureOriginalOfferIDForUpgrade", "baseAgreementId", "buyerIds", "chargebeeSubscriptionID", "contacts", "cppoInOfferId", "cppoOfferId", "cppoOutOfferId", "customMetaInfo", "enableTestUsageMetering", "entitlementCancellationSchedule", "errorMessages", "hubspotDealId", "internalNote", "isAgreementBasedOffer", "isAzureUpgradeOffer", "isGrossRevenueFullSync", "isRenewalOffer", "isReplacementOffer", "lastModifiedBy", "notifications", "offerAcceptDate", "offerCreationSuccessDate", "originalEulaInfo", "prettifiedErrorMessages", "renewalOfferType", "replacedOfferEndTime", "replacedOfferResourceName", "resellerIds", "salesforceEntitlementURL", "salesforceOpportunityId", "salesforceQuoteId", "testUsageMeteringEndTime", "updateMessage"]
+    warning_messages: Optional[List[StrictStr]] = Field(default=None, description="Warning messages for non-blocking issues that were auto-fixed. For example, deal type auto-fix when Native Renewal eligibility criteria are not met.", alias="warningMessages")
+    __properties: ClassVar[List[str]] = ["aceApnCrmUniqueIdentifier", "approvalInfo", "awsCppoAcknowledgments", "awsRenewalAdjustedUplift", "awsSaasProductDimensions", "azureBillingAccountID", "azureOriginalOfferIDForUpgrade", "backfillLinks", "baseAgreementId", "baseEntitlementExternalId", "bulkLinkSyncedAt", "buyerCommitQuantities", "buyerIds", "chargebeeSubscriptionID", "contacts", "cosellReferralId", "cppoInOfferId", "cppoOfferId", "cppoOutOfferId", "createRetryAttempts", "createdByEmail", "createdBySource", "customMetaInfo", "discount", "dynamics365OpportunityId", "enableTestUsageMetering", "entitlementCancellationSchedule", "errorMessages", "gcpBillingAccountID", "hubspotDealId", "internalNote", "isAgreementBasedOffer", "isAzureUpgradeOffer", "isGrossRevenueFullSync", "isRenewalOffer", "isReplacementOffer", "lastModifiedBy", "nextCreateRetryAt", "notifications", "offerAcceptDate", "offerCreationSuccessDate", "orbAppliedCreditLedgerEntries", "originalEulaInfo", "overrideDuplicateActiveOfferSameProduct", "prettifiedErrorMessages", "renewalOfferType", "replacedOfferEndTime", "replacedOfferPaymentRecurrence", "replacedOfferResourceName", "replacedResellerPrivateOfferPlan", "resellerIds", "salesforceAccountId", "salesforceEntitlementURL", "salesforceOpportunityId", "salesforceQuoteId", "sourceOfferCancelAfterPublishAt", "sourceOfferCancelAfterPublishError", "sourceOfferCancelAfterPublishStatus", "sourceOfferIdToCancelAfterPublish", "supersededByOffers", "testUsageMeteringEndTime", "updateMessage", "warningMessages"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -117,6 +147,9 @@ class WorkloadMetaInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of approval_info
         if self.approval_info:
             _dict['approvalInfo'] = self.approval_info.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of aws_renewal_adjusted_uplift
+        if self.aws_renewal_adjusted_uplift:
+            _dict['awsRenewalAdjustedUplift'] = self.aws_renewal_adjusted_uplift.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in aws_saas_product_dimensions (list)
         _items = []
         if self.aws_saas_product_dimensions:
@@ -147,6 +180,18 @@ class WorkloadMetaInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of original_eula_info
         if self.original_eula_info:
             _dict['originalEulaInfo'] = self.original_eula_info.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in superseded_by_offers (list)
+        _items = []
+        if self.superseded_by_offers:
+            for _item_superseded_by_offers in self.superseded_by_offers:
+                if _item_superseded_by_offers:
+                    _items.append(_item_superseded_by_offers.to_dict())
+            _dict['supersededByOffers'] = _items
+        # set to None if discount (nullable) is None
+        # and model_fields_set contains the field
+        if self.discount is None and "discount" in self.model_fields_set:
+            _dict['discount'] = None
+
         return _dict
 
     @classmethod
@@ -161,19 +206,33 @@ class WorkloadMetaInfo(BaseModel):
         _obj = cls.model_validate({
             "aceApnCrmUniqueIdentifier": obj.get("aceApnCrmUniqueIdentifier"),
             "approvalInfo": ApprovalInfo.from_dict(obj["approvalInfo"]) if obj.get("approvalInfo") is not None else None,
+            "awsCppoAcknowledgments": obj.get("awsCppoAcknowledgments"),
+            "awsRenewalAdjustedUplift": AwsRenewalAdjustedUplift.from_dict(obj["awsRenewalAdjustedUplift"]) if obj.get("awsRenewalAdjustedUplift") is not None else None,
             "awsSaasProductDimensions": [AwsProductDimension.from_dict(_item) for _item in obj["awsSaasProductDimensions"]] if obj.get("awsSaasProductDimensions") is not None else None,
+            "azureBillingAccountID": obj.get("azureBillingAccountID"),
             "azureOriginalOfferIDForUpgrade": obj.get("azureOriginalOfferIDForUpgrade"),
+            "backfillLinks": obj.get("backfillLinks"),
             "baseAgreementId": obj.get("baseAgreementId"),
+            "baseEntitlementExternalId": obj.get("baseEntitlementExternalId"),
+            "bulkLinkSyncedAt": obj.get("bulkLinkSyncedAt"),
+            "buyerCommitQuantities": obj.get("buyerCommitQuantities"),
             "buyerIds": obj.get("buyerIds"),
             "chargebeeSubscriptionID": obj.get("chargebeeSubscriptionID"),
             "contacts": [Contact.from_dict(_item) for _item in obj["contacts"]] if obj.get("contacts") is not None else None,
+            "cosellReferralId": obj.get("cosellReferralId"),
             "cppoInOfferId": obj.get("cppoInOfferId"),
             "cppoOfferId": obj.get("cppoOfferId"),
             "cppoOutOfferId": obj.get("cppoOutOfferId"),
+            "createRetryAttempts": obj.get("createRetryAttempts"),
+            "createdByEmail": obj.get("createdByEmail"),
+            "createdBySource": obj.get("createdBySource"),
             "customMetaInfo": obj.get("customMetaInfo"),
+            "discount": obj.get("discount"),
+            "dynamics365OpportunityId": obj.get("dynamics365OpportunityId"),
             "enableTestUsageMetering": obj.get("enableTestUsageMetering"),
             "entitlementCancellationSchedule": CancellationSchedule.from_dict(obj["entitlementCancellationSchedule"]) if obj.get("entitlementCancellationSchedule") is not None else None,
             "errorMessages": obj.get("errorMessages"),
+            "gcpBillingAccountID": obj.get("gcpBillingAccountID"),
             "hubspotDealId": obj.get("hubspotDealId"),
             "internalNote": obj.get("internalNote"),
             "isAgreementBasedOffer": obj.get("isAgreementBasedOffer"),
@@ -182,20 +241,32 @@ class WorkloadMetaInfo(BaseModel):
             "isRenewalOffer": obj.get("isRenewalOffer"),
             "isReplacementOffer": obj.get("isReplacementOffer"),
             "lastModifiedBy": LastModifiedBy.from_dict(obj["lastModifiedBy"]) if obj.get("lastModifiedBy") is not None else None,
+            "nextCreateRetryAt": obj.get("nextCreateRetryAt"),
             "notifications": [NotificationEvent.from_dict(_item) for _item in obj["notifications"]] if obj.get("notifications") is not None else None,
             "offerAcceptDate": obj.get("offerAcceptDate"),
             "offerCreationSuccessDate": obj.get("offerCreationSuccessDate"),
+            "orbAppliedCreditLedgerEntries": obj.get("orbAppliedCreditLedgerEntries"),
             "originalEulaInfo": OriginalEulaInfo.from_dict(obj["originalEulaInfo"]) if obj.get("originalEulaInfo") is not None else None,
+            "overrideDuplicateActiveOfferSameProduct": obj.get("overrideDuplicateActiveOfferSameProduct"),
             "prettifiedErrorMessages": obj.get("prettifiedErrorMessages"),
             "renewalOfferType": obj.get("renewalOfferType"),
             "replacedOfferEndTime": obj.get("replacedOfferEndTime"),
+            "replacedOfferPaymentRecurrence": obj.get("replacedOfferPaymentRecurrence"),
             "replacedOfferResourceName": obj.get("replacedOfferResourceName"),
+            "replacedResellerPrivateOfferPlan": obj.get("replacedResellerPrivateOfferPlan"),
             "resellerIds": obj.get("resellerIds"),
+            "salesforceAccountId": obj.get("salesforceAccountId"),
             "salesforceEntitlementURL": obj.get("salesforceEntitlementURL"),
             "salesforceOpportunityId": obj.get("salesforceOpportunityId"),
             "salesforceQuoteId": obj.get("salesforceQuoteId"),
+            "sourceOfferCancelAfterPublishAt": obj.get("sourceOfferCancelAfterPublishAt"),
+            "sourceOfferCancelAfterPublishError": obj.get("sourceOfferCancelAfterPublishError"),
+            "sourceOfferCancelAfterPublishStatus": obj.get("sourceOfferCancelAfterPublishStatus"),
+            "sourceOfferIdToCancelAfterPublish": obj.get("sourceOfferIdToCancelAfterPublish"),
+            "supersededByOffers": [OfferReference.from_dict(_item) for _item in obj["supersededByOffers"]] if obj.get("supersededByOffers") is not None else None,
             "testUsageMeteringEndTime": obj.get("testUsageMeteringEndTime"),
-            "updateMessage": obj.get("updateMessage")
+            "updateMessage": obj.get("updateMessage"),
+            "warningMessages": obj.get("warningMessages")
         })
         return _obj
 

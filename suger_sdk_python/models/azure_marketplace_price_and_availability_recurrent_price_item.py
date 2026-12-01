@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from suger_sdk_python.models.azure_marketplace_price import AzureMarketplacePrice
 from suger_sdk_python.models.azure_marketplace_price_flexible_schedule import AzureMarketplacePriceFlexibleSchedule
@@ -32,12 +32,25 @@ class AzureMarketplacePriceAndAvailabilityRecurrentPriceItem(BaseModel):
     """ # noqa: E501
     billing_frequency: Optional[AzureMarketplaceTerm] = Field(default=None, description="billingFrequency defines the frequency of the billing for recurring price.", alias="billingFrequency")
     billing_term: Optional[AzureMarketplaceTerm] = Field(default=None, alias="billingTerm")
-    contract_duration: Optional[AzureMarketplaceTerm] = Field(default=None, description="contractDuration defines the duration of the contract, should always be \"year\" with value 1 or 2 or 3", alias="contractDuration")
+    contract_duration: Optional[AzureMarketplaceTerm] = Field(default=None, description="contractDuration defines the duration of the contract: month terms 1-120 (excluding multiples of 12 — use the year unit instead) or year terms 1-10. Custom (non-plan-derived) values require the early-access pricing schema 2026-07-01-preview1.", alias="contractDuration")
     flexible_schedule: Optional[AzureMarketplacePriceFlexibleSchedule] = Field(default=None, description="flexibleSchedule defines the payment installments for flexible billing.", alias="flexibleSchedule")
     payment_option: Optional[AzureMarketplaceTerm] = Field(default=None, alias="paymentOption")
     price_per_payment_in_usd: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Using omitempty", alias="pricePerPaymentInUsd")
     prices: Optional[List[AzureMarketplacePrice]] = None
-    __properties: ClassVar[List[str]] = ["billingFrequency", "billingTerm", "contractDuration", "flexibleSchedule", "paymentOption", "pricePerPaymentInUsd", "prices"]
+    renewal_behavior: Optional[StrictStr] = Field(default=None, description="renewalBehavior controls what the subscription renews into when its term ends (pricing schema 2026-07-01, SaaS only). Values: \"renewToPrivateOffer\" (renew on the private offer terms while it is active, then fall back to the selected public offer term), \"renewToPublicOffer\" (renew directly to the selected public offer term). The 2026-07-01-preview1 names renewToBaseAtEndOfPrivateOffer / renewToBaseAtEndOfSubscription are accepted on input and normalized to the GA values on write. Pair it with renewalContractDuration (the term the subscription renews into, which must be a term published on the base public plan) and renewalBillingFrequency (a billing frequency published with that term: month or year — flexible is not allowed for a renewal). All three travel together; payloads carrying them are stamped with the 2026-07-01 pricing schema.", alias="renewalBehavior")
+    renewal_billing_frequency: Optional[AzureMarketplaceTerm] = Field(default=None, alias="renewalBillingFrequency")
+    renewal_contract_duration: Optional[AzureMarketplaceTerm] = Field(default=None, alias="renewalContractDuration")
+    __properties: ClassVar[List[str]] = ["billingFrequency", "billingTerm", "contractDuration", "flexibleSchedule", "paymentOption", "pricePerPaymentInUsd", "prices", "renewalBehavior", "renewalBillingFrequency", "renewalContractDuration"]
+
+    @field_validator('renewal_behavior')
+    def renewal_behavior_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['renewToPrivateOffer', 'renewToPublicOffer']):
+            raise ValueError("must be one of enum values ('renewToPrivateOffer', 'renewToPublicOffer')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -100,6 +113,12 @@ class AzureMarketplacePriceAndAvailabilityRecurrentPriceItem(BaseModel):
                 if _item_prices:
                     _items.append(_item_prices.to_dict())
             _dict['prices'] = _items
+        # override the default output from pydantic by calling `to_dict()` of renewal_billing_frequency
+        if self.renewal_billing_frequency:
+            _dict['renewalBillingFrequency'] = self.renewal_billing_frequency.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of renewal_contract_duration
+        if self.renewal_contract_duration:
+            _dict['renewalContractDuration'] = self.renewal_contract_duration.to_dict()
         return _dict
 
     @classmethod
@@ -118,7 +137,10 @@ class AzureMarketplacePriceAndAvailabilityRecurrentPriceItem(BaseModel):
             "flexibleSchedule": AzureMarketplacePriceFlexibleSchedule.from_dict(obj["flexibleSchedule"]) if obj.get("flexibleSchedule") is not None else None,
             "paymentOption": AzureMarketplaceTerm.from_dict(obj["paymentOption"]) if obj.get("paymentOption") is not None else None,
             "pricePerPaymentInUsd": obj.get("pricePerPaymentInUsd"),
-            "prices": [AzureMarketplacePrice.from_dict(_item) for _item in obj["prices"]] if obj.get("prices") is not None else None
+            "prices": [AzureMarketplacePrice.from_dict(_item) for _item in obj["prices"]] if obj.get("prices") is not None else None,
+            "renewalBehavior": obj.get("renewalBehavior"),
+            "renewalBillingFrequency": AzureMarketplaceTerm.from_dict(obj["renewalBillingFrequency"]) if obj.get("renewalBillingFrequency") is not None else None,
+            "renewalContractDuration": AzureMarketplaceTerm.from_dict(obj["renewalContractDuration"]) if obj.get("renewalContractDuration") is not None else None
         })
         return _obj
 

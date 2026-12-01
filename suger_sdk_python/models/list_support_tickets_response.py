@@ -29,7 +29,7 @@ class ListSupportTicketsResponse(BaseModel):
     ListSupportTicketsResponse
     """ # noqa: E501
     items: Optional[List[SupportTicket]] = None
-    total_count: Optional[StrictInt] = Field(default=None, description="Only available when the request is made with offset=0.", alias="totalCount")
+    total_count: Optional[StrictInt] = Field(default=None, description="Total number of tickets matching the request's filters (ignoring limit/offset). Returned on every page so pagination is accurate on exact page-size boundaries; may be nil when a response does not compute it.", alias="totalCount")
     __properties: ClassVar[List[str]] = ["items", "totalCount"]
 
     model_config = ConfigDict(

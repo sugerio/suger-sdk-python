@@ -16,7 +16,8 @@ Name | Type | Description | Notes
 **revision_id** | **str** |  | [optional] 
 **service** | **str** | In format of \&quot;services/{product-name}.endpoints.{provider-id}.cloud.goog\&quot; | [optional] 
 **service_config** | [**GcpMarketplaceProductServiceConfig**](GcpMarketplaceProductServiceConfig.md) |  | [optional] 
-**validation_summary** | **object** | TODO: add type | [optional] 
+**standard_offers** | [**List[GcpMarketplaceStandardOffer]**](GcpMarketplaceStandardOffer.md) | StandardOffers holds the currently-effective standard offers for this service, refreshed by SyncServicesViaAPI. They are the base offer used when creating a private offer via the Commerce Producer SDK, so create can resolve the base offer without a live lookup. | [optional] 
+**validation_summary** | [**GcpMarketplaceProductValidationSummary**](GcpMarketplaceProductValidationSummary.md) | ValidationSummary is Google&#39;s own publish-readiness summary for the listing, mirrored verbatim from the Commerce Producer API response. Suger never computes or edits it. | [optional] 
 
 ## Example
 

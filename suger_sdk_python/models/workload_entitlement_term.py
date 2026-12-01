@@ -34,7 +34,7 @@ class WorkloadEntitlementTerm(BaseModel):
     """ # noqa: E501
     buyer_id: Optional[StrictStr] = Field(default=None, alias="buyerID")
     commit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="commitAmount")
-    creation_time: Optional[StrictStr] = Field(default=None, alias="creationTime")
+    creation_time: Optional[datetime] = Field(default=None, alias="creationTime")
     credit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="creditAmount")
     end_time: Optional[datetime] = Field(default=None, description="nullable", alias="endTime")
     entitlement_id: Optional[StrictStr] = Field(default=None, alias="entitlementID")
@@ -42,7 +42,7 @@ class WorkloadEntitlementTerm(BaseModel):
     external_entitlement_id: Optional[StrictStr] = Field(default=None, alias="externalEntitlementID")
     id: Optional[StrictStr] = None
     info: Optional[EntitlementTermInfo] = None
-    last_update_time: Optional[StrictStr] = Field(default=None, alias="lastUpdateTime")
+    last_update_time: Optional[datetime] = Field(default=None, alias="lastUpdateTime")
     offer_id: Optional[StrictStr] = Field(default=None, alias="offerID")
     organization_id: Optional[StrictStr] = Field(default=None, alias="organizationID")
     partner: Optional[Partner] = None

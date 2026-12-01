@@ -23,7 +23,7 @@
 
 * `GcpMarketplacePrivateOfferState_OFFER_DRAFT` (value: `'OFFER_DRAFT'`)
 
-* `GcpMarketplacePrivateOfferState_PENDING_MARKETPLACE_APPROVAL` (value: `'PENDING_GOOGLE_APPROVAL'`)
+* `GcpMarketplacePrivateOfferState_PENDING_MARKETPLACE_APPROVAL` (value: `'OFFER_PENDING_GOOGLE_APPROVAL'`)
 
 * `GcpMarketplacePrivateOfferState_OFFER_APPROVAL_FAILED` (value: `'OFFER_APPROVAL_FAILED'`)
 
