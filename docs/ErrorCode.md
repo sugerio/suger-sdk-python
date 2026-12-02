@@ -13,6 +13,8 @@
 
 * `ErrorCode_Unauthorized` (value: `'Unauthorized'`)
 
+* `ErrorCode_Conflict` (value: `'Conflict'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

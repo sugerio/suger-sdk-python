@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
@@ -27,7 +28,7 @@ class UsageRecordAggregated(BaseModel):
     """
     UsageRecordAggregated
     """ # noqa: E501
-    var_date: Optional[StrictStr] = Field(default=None, alias="date")
+    var_date: Optional[datetime] = Field(default=None, alias="date")
     dimension_key: Optional[StrictStr] = Field(default=None, alias="dimensionKey")
     quantity: Optional[Union[StrictFloat, StrictInt]] = None
     __properties: ClassVar[List[str]] = ["date", "dimensionKey", "quantity"]

@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cancel_date** | **str** | The cancellation date of the entitlement. It is required when the type is SpecificDate. | [optional] 
-**creation_date** | **str** | When this cancellation schedule is created. | [optional] 
+**cancel_date** | **datetime** | The cancellation date of the entitlement. It is required when the type is SpecificDate. | [optional] 
+**creation_date** | **datetime** | When this cancellation schedule is created. | [optional] 
 **note** | **str** | The cancellation note. Max 500 characters. | [optional] 
 **type** | [**CancellationScheduleType**](CancellationScheduleType.md) | Cancellation type | [optional] 
 

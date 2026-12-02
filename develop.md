@@ -20,3 +20,15 @@ Or, to use a different version
 ```bash
 ./regenerate.sh --version xxx
 ```
+
+### Step3: Remove files the generator no longer produces
+The generator does not delete files for operations or models that left the spec.
+- Under `suger_sdk_python/` and `docs/`: delete every file listed in the previous
+  `.openapi-generator/FILES` but not the new one.
+- Under `test/`: do NOT use `FILES`. The generator lists a test file only when it
+  creates it, and skips test files that already exist, so most tests are missing from
+  `FILES` after a regeneration. Delete only the `test/test_*.py` files that import a
+  module that no longer exists.
+
+Then run `pytest`. Hand-written tests (`test/test_simple_test.py`,
+`test/test_api_enum_values.py`) are not generated; keep them.

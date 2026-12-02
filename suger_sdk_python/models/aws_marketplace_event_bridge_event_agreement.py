@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,12 +29,15 @@ class AwsMarketplaceEventBridgeEventAgreement(BaseModel):
     AwsMarketplaceEventBridgeEventAgreement
     """ # noqa: E501
     acceptance_time: Optional[datetime] = Field(default=None, alias="acceptanceTime")
+    auto_renewal_enabled: Optional[StrictBool] = Field(default=None, alias="autoRenewalEnabled")
+    days_before_end_time: Optional[StrictInt] = Field(default=None, alias="daysBeforeEndTime")
     end_time: Optional[datetime] = Field(default=None, alias="endTime")
     id: Optional[StrictStr] = None
     intent: Optional[StrictStr] = None
+    previous_agreement_id: Optional[StrictStr] = Field(default=None, alias="previousAgreementId")
     start_time: Optional[datetime] = Field(default=None, alias="startTime")
     status: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["acceptanceTime", "endTime", "id", "intent", "startTime", "status"]
+    __properties: ClassVar[List[str]] = ["acceptanceTime", "autoRenewalEnabled", "daysBeforeEndTime", "endTime", "id", "intent", "previousAgreementId", "startTime", "status"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,9 +91,12 @@ class AwsMarketplaceEventBridgeEventAgreement(BaseModel):
 
         _obj = cls.model_validate({
             "acceptanceTime": obj.get("acceptanceTime"),
+            "autoRenewalEnabled": obj.get("autoRenewalEnabled"),
+            "daysBeforeEndTime": obj.get("daysBeforeEndTime"),
             "endTime": obj.get("endTime"),
             "id": obj.get("id"),
             "intent": obj.get("intent"),
+            "previousAgreementId": obj.get("previousAgreementId"),
             "startTime": obj.get("startTime"),
             "status": obj.get("status")
         })

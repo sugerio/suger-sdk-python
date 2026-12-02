@@ -28,12 +28,14 @@ class TypesEntitlement(BaseModel):
     """
     TypesEntitlement
     """ # noqa: E501
+    customer_aws_account_id: Optional[StrictStr] = Field(default=None, description="The CustomerAWSAccountId parameter specifies the AWS account ID of the buyer.", alias="customerAWSAccountId")
     customer_identifier: Optional[StrictStr] = Field(default=None, description="The customer identifier is a handle to each unique customer in an application. Customer identifiers are obtained through the ResolveCustomer operation in AWS Marketplace Metering Service.", alias="customerIdentifier")
     dimension: Optional[StrictStr] = Field(default=None, description="The dimension for which the given entitlement applies. Dimensions represent categories of capacity in a product and are specified when the product is listed in AWS Marketplace.")
     expiration_date: Optional[StrictStr] = Field(default=None, description="The expiration date represents the minimum date through which this entitlement is expected to remain valid. For contractual products listed on AWS Marketplace, the expiration date is the date at which the customer will renew or cancel their contract. Customers who are opting to renew their contract will still have entitlements with an expiration date.", alias="expirationDate")
+    license_arn: Optional[StrictStr] = Field(default=None, description="The LicenseArn is a unique identifier for a specific granted license. These are used for software purchased through AWS Marketplace.", alias="licenseArn")
     product_code: Optional[StrictStr] = Field(default=None, description="The product code for which the given entitlement applies. Product codes are provided by AWS Marketplace when the product listing is created.", alias="productCode")
     value: Optional[TypesEntitlementValue] = Field(default=None, description="The EntitlementValue represents the amount of capacity that the customer is entitled to for the product.")
-    __properties: ClassVar[List[str]] = ["customerIdentifier", "dimension", "expirationDate", "productCode", "value"]
+    __properties: ClassVar[List[str]] = ["customerAWSAccountId", "customerIdentifier", "dimension", "expirationDate", "licenseArn", "productCode", "value"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,9 +91,11 @@ class TypesEntitlement(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "customerAWSAccountId": obj.get("customerAWSAccountId"),
             "customerIdentifier": obj.get("customerIdentifier"),
             "dimension": obj.get("dimension"),
             "expirationDate": obj.get("expirationDate"),
+            "licenseArn": obj.get("licenseArn"),
             "productCode": obj.get("productCode"),
             "value": TypesEntitlementValue.from_dict(obj["value"]) if obj.get("value") is not None else None
         })

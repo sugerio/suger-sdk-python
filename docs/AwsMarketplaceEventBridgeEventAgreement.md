@@ -6,9 +6,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **acceptance_time** | **datetime** |  | [optional] 
+**auto_renewal_enabled** | **bool** |  | [optional] 
+**days_before_end_time** | **int** |  | [optional] 
 **end_time** | **datetime** |  | [optional] 
 **id** | **str** |  | [optional] 
 **intent** | **str** |  | [optional] 
+**previous_agreement_id** | **str** |  | [optional] 
 **start_time** | **datetime** |  | [optional] 
 **status** | **str** |  | [optional] 
 

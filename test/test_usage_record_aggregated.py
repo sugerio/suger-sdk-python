@@ -36,7 +36,7 @@ class TestUsageRecordAggregated(unittest.TestCase):
         model = UsageRecordAggregated()
         if include_optional:
             return UsageRecordAggregated(
-                var_date = '',
+                var_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 dimension_key = '',
                 quantity = 1.337
             )

@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Suger API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -22,16 +21,26 @@ from typing import List, Optional
 from typing_extensions import Annotated
 from suger_sdk_python.models.add_entitlement_credit_params import AddEntitlementCreditParams
 from suger_sdk_python.models.add_entitlement_credit_response import AddEntitlementCreditResponse
+from suger_sdk_python.models.aws_renewal_adjust_uplift_input import AwsRenewalAdjustUpliftInput
 from suger_sdk_python.models.billing_addon_record import BillingAddonRecord
 from suger_sdk_python.models.cancellation_schedule import CancellationSchedule
+from suger_sdk_python.models.create_billing_refund_requests_request import CreateBillingRefundRequestsRequest
 from suger_sdk_python.models.create_entitlement_params import CreateEntitlementParams
+from suger_sdk_python.models.crud_list_base_response_orm_billing_refund_request import CrudListBaseResponseOrmBillingRefundRequest
+from suger_sdk_python.models.crud_list_base_response_orm_entitlement_cancellation_request import CrudListBaseResponseOrmEntitlementCancellationRequest
+from suger_sdk_python.models.crud_list_base_response_orm_workload_entitlement import CrudListBaseResponseOrmWorkloadEntitlement
 from suger_sdk_python.models.divide_entitlement_commit_params import DivideEntitlementCommitParams
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_workload_entitlement import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_update_entitlement_name_params import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams
+from suger_sdk_python.models.entitlement_cancellation_request_input import EntitlementCancellationRequestInput
+from suger_sdk_python.models.entitlement_cancellation_request_withdraw import EntitlementCancellationRequestWithdraw
+from suger_sdk_python.models.lib_update_entitlement_name_params import LibUpdateEntitlementNameParams
+from suger_sdk_python.models.orm_billing_refund_request import OrmBillingRefundRequest
+from suger_sdk_python.models.orm_entitlement_cancellation_request import OrmEntitlementCancellationRequest
+from suger_sdk_python.models.refundable_invoice import RefundableInvoice
 from suger_sdk_python.models.update_entitlement_price_model_params import UpdateEntitlementPriceModelParams
 from suger_sdk_python.models.workload_entitlement import WorkloadEntitlement
 from suger_sdk_python.models.workload_entitlement_term import WorkloadEntitlementTerm
 from suger_sdk_python.models.workload_meta_info import WorkloadMetaInfo
+from suger_sdk_python.models.workload_offer import WorkloadOffer
 
 from suger_sdk_python.api_client import ApiClient, RequestSerialized
 from suger_sdk_python.api_response import ApiResponse
@@ -72,7 +81,7 @@ class EntitlementApi:
     ) -> AddEntitlementCreditResponse:
         """add entitlement credit
 
-        Add the credit amount to the given Entitlement. The credit amount is accumulated & saved in the current Entitlement Term of the gvien Entitlement.
+        Add the credit amount to the given Entitlement. The credit amount is accumulated & saved in the current Entitlement Term of the given Entitlement.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -149,7 +158,7 @@ class EntitlementApi:
     ) -> ApiResponse[AddEntitlementCreditResponse]:
         """add entitlement credit
 
-        Add the credit amount to the given Entitlement. The credit amount is accumulated & saved in the current Entitlement Term of the gvien Entitlement.
+        Add the credit amount to the given Entitlement. The credit amount is accumulated & saved in the current Entitlement Term of the given Entitlement.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -226,7 +235,7 @@ class EntitlementApi:
     ) -> RESTResponseType:
         """add entitlement credit
 
-        Add the credit amount to the given Entitlement. The credit amount is accumulated & saved in the current Entitlement Term of the gvien Entitlement.
+        Add the credit amount to the given Entitlement. The credit amount is accumulated & saved in the current Entitlement Term of the given Entitlement.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -346,6 +355,309 @@ class EntitlementApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/org/{orgId}/entitlement/{entitlementId}/addCredit',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def adjust_entitlement_renewal_uplift(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        body: Annotated[AwsRenewalAdjustUpliftInput, Field(description="Chosen uplift percentage")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> WorkloadEntitlement:
+        """Adjust the renewal uplift for an entitlement
+
+        Reprice the pending renewal offer to a seller-chosen in-range uplift (AWS). Runs asynchronously; returns the entitlement.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param body: Chosen uplift percentage (required)
+        :type body: AwsRenewalAdjustUpliftInput
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._adjust_entitlement_renewal_uplift_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            body=body,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadEntitlement",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def adjust_entitlement_renewal_uplift_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        body: Annotated[AwsRenewalAdjustUpliftInput, Field(description="Chosen uplift percentage")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[WorkloadEntitlement]:
+        """Adjust the renewal uplift for an entitlement
+
+        Reprice the pending renewal offer to a seller-chosen in-range uplift (AWS). Runs asynchronously; returns the entitlement.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param body: Chosen uplift percentage (required)
+        :type body: AwsRenewalAdjustUpliftInput
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._adjust_entitlement_renewal_uplift_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            body=body,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadEntitlement",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def adjust_entitlement_renewal_uplift_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        body: Annotated[AwsRenewalAdjustUpliftInput, Field(description="Chosen uplift percentage")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Adjust the renewal uplift for an entitlement
+
+        Reprice the pending renewal offer to a seller-chosen in-range uplift (AWS). Runs asynchronously; returns the entitlement.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param body: Chosen uplift percentage (required)
+        :type body: AwsRenewalAdjustUpliftInput
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._adjust_entitlement_renewal_uplift_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            body=body,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadEntitlement",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _adjust_entitlement_renewal_uplift_serialize(
+        self,
+        org_id,
+        entitlement_id,
+        body,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if entitlement_id is not None:
+            _path_params['entitlementId'] = entitlement_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if body is not None:
+            _body_params = body
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/org/{orgId}/entitlement/{entitlementId}/renewal/adjustUplift',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -961,6 +1273,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        data: Annotated[Optional[EntitlementCancellationRequestInput], Field(description="Cancellation request body — reasonCode is required for AWS entitlements; ignored for Azure")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -976,12 +1289,14 @@ class EntitlementApi:
     ) -> WorkloadEntitlement:
         """cancel entitlement
 
-        Cancel the active subscription in Azure Marketplace.
+        Cancel the active subscription. Azure cancels immediately (no body); AWS submits a cancellation request and requires a JSON body with reasonCode.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
+        :param data: Cancellation request body — reasonCode is required for AWS entitlements; ignored for Azure
+        :type data: EntitlementCancellationRequestInput
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1007,6 +1322,7 @@ class EntitlementApi:
         _param = self._cancel_entitlement_serialize(
             org_id=org_id,
             entitlement_id=entitlement_id,
+            data=data,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1035,6 +1351,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        data: Annotated[Optional[EntitlementCancellationRequestInput], Field(description="Cancellation request body — reasonCode is required for AWS entitlements; ignored for Azure")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1050,12 +1367,14 @@ class EntitlementApi:
     ) -> ApiResponse[WorkloadEntitlement]:
         """cancel entitlement
 
-        Cancel the active subscription in Azure Marketplace.
+        Cancel the active subscription. Azure cancels immediately (no body); AWS submits a cancellation request and requires a JSON body with reasonCode.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
+        :param data: Cancellation request body — reasonCode is required for AWS entitlements; ignored for Azure
+        :type data: EntitlementCancellationRequestInput
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1081,6 +1400,7 @@ class EntitlementApi:
         _param = self._cancel_entitlement_serialize(
             org_id=org_id,
             entitlement_id=entitlement_id,
+            data=data,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1109,6 +1429,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        data: Annotated[Optional[EntitlementCancellationRequestInput], Field(description="Cancellation request body — reasonCode is required for AWS entitlements; ignored for Azure")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1124,12 +1445,14 @@ class EntitlementApi:
     ) -> RESTResponseType:
         """cancel entitlement
 
-        Cancel the active subscription in Azure Marketplace.
+        Cancel the active subscription. Azure cancels immediately (no body); AWS submits a cancellation request and requires a JSON body with reasonCode.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
+        :param data: Cancellation request body — reasonCode is required for AWS entitlements; ignored for Azure
+        :type data: EntitlementCancellationRequestInput
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1155,6 +1478,7 @@ class EntitlementApi:
         _param = self._cancel_entitlement_serialize(
             org_id=org_id,
             entitlement_id=entitlement_id,
+            data=data,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1178,6 +1502,7 @@ class EntitlementApi:
         self,
         org_id,
         entitlement_id,
+        data,
         _request_auth,
         _content_type,
         _headers,
@@ -1207,6 +1532,8 @@ class EntitlementApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if data is not None:
+            _body_params = data
 
 
         # set the HTTP header `Accept`
@@ -1217,6 +1544,19 @@ class EntitlementApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1226,6 +1566,316 @@ class EntitlementApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/org/{orgId}/entitlement/{entitlementId}/cancel',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def create_billing_refund_requests(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        data: Annotated[CreateBillingRefundRequestsRequest, Field(description="RequestBody")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[OrmBillingRefundRequest]:
+        """create billing refund requests
+
+        Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice's `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement's currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param data: RequestBody (required)
+        :type data: CreateBillingRefundRequestsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_billing_refund_requests_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[OrmBillingRefundRequest]",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def create_billing_refund_requests_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        data: Annotated[CreateBillingRefundRequestsRequest, Field(description="RequestBody")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[OrmBillingRefundRequest]]:
+        """create billing refund requests
+
+        Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice's `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement's currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param data: RequestBody (required)
+        :type data: CreateBillingRefundRequestsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_billing_refund_requests_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[OrmBillingRefundRequest]",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def create_billing_refund_requests_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        data: Annotated[CreateBillingRefundRequestsRequest, Field(description="RequestBody")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """create billing refund requests
+
+        Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice's `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement's currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param data: RequestBody (required)
+        :type data: CreateBillingRefundRequestsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_billing_refund_requests_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[OrmBillingRefundRequest]",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_billing_refund_requests_serialize(
+        self,
+        org_id,
+        entitlement_id,
+        data,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if entitlement_id is not None:
+            _path_params['entitlementId'] = entitlement_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if data is not None:
+            _body_params = data
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/org/{orgId}/entitlement/{entitlementId}/refund',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1261,7 +1911,7 @@ class EntitlementApi:
     ) -> WorkloadEntitlement:
         """create entitlement
 
-        Create an new entitlement for the given buyer & offer. Only applicable to non cloud billing partners.
+        Create a new entitlement for the given buyer & offer. Only applicable to non cloud billing partners.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1334,7 +1984,7 @@ class EntitlementApi:
     ) -> ApiResponse[WorkloadEntitlement]:
         """create entitlement
 
-        Create an new entitlement for the given buyer & offer. Only applicable to non cloud billing partners.
+        Create a new entitlement for the given buyer & offer. Only applicable to non cloud billing partners.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1407,7 +2057,7 @@ class EntitlementApi:
     ) -> RESTResponseType:
         """create entitlement
 
-        Create an new entitlement for the given buyer & offer. Only applicable to non cloud billing partners.
+        Create a new entitlement for the given buyer & offer. Only applicable to non cloud billing partners.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2429,6 +3079,566 @@ class EntitlementApi:
 
 
     @validate_call
+    def get_entitlement_pdf(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> str:
+        """get entitlement agreement PDF
+
+        Returns a presigned S3 URL for the agreement PDF of the given AWS entitlement. The URL is valid for 24 hours. Returns 404 if no agreement PDF has been synced yet.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_entitlement_pdf_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "str",
+            '400': "str",
+            '404': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_entitlement_pdf_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[str]:
+        """get entitlement agreement PDF
+
+        Returns a presigned S3 URL for the agreement PDF of the given AWS entitlement. The URL is valid for 24 hours. Returns 404 if no agreement PDF has been synced yet.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_entitlement_pdf_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "str",
+            '400': "str",
+            '404': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_entitlement_pdf_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """get entitlement agreement PDF
+
+        Returns a presigned S3 URL for the agreement PDF of the given AWS entitlement. The URL is valid for 24 hours. Returns 404 if no agreement PDF has been synced yet.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_entitlement_pdf_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "str",
+            '400': "str",
+            '404': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_entitlement_pdf_serialize(
+        self,
+        org_id,
+        entitlement_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if entitlement_id is not None:
+            _path_params['entitlementId'] = entitlement_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'text/plain'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/org/{orgId}/entitlement/{entitlementId}/pdf',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_entitlement_renewal_draft_offer(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> WorkloadOffer:
+        """Get the draft renewal offer for an entitlement
+
+        Return the pending draft renewal offer as a WorkloadOffer so the seller can resume editing it (AWS). 404 when there is no draft.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_entitlement_renewal_draft_offer_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadOffer",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_entitlement_renewal_draft_offer_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[WorkloadOffer]:
+        """Get the draft renewal offer for an entitlement
+
+        Return the pending draft renewal offer as a WorkloadOffer so the seller can resume editing it (AWS). 404 when there is no draft.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_entitlement_renewal_draft_offer_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadOffer",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_entitlement_renewal_draft_offer_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get the draft renewal offer for an entitlement
+
+        Return the pending draft renewal offer as a WorkloadOffer so the seller can resume editing it (AWS). 404 when there is no draft.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_entitlement_renewal_draft_offer_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadOffer",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_entitlement_renewal_draft_offer_serialize(
+        self,
+        org_id,
+        entitlement_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if entitlement_id is not None:
+            _path_params['entitlementId'] = entitlement_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/org/{orgId}/entitlement/{entitlementId}/renewal/draftOffer',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_entitlement_term(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
@@ -2710,6 +3920,1005 @@ class EntitlementApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/org/{orgId}/entitlement/{entitlementId}/entitlementTerm/{entitlementTermId}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def list_billing_refund_invoices(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        agreement_id: Annotated[Optional[StrictStr], Field(description="Billing term's marketplace agreement id; defaults to the current term")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[RefundableInvoice]:
+        """list refundable invoices
+
+        List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param agreement_id: Billing term's marketplace agreement id; defaults to the current term
+        :type agreement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_billing_refund_invoices_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            agreement_id=agreement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[RefundableInvoice]",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def list_billing_refund_invoices_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        agreement_id: Annotated[Optional[StrictStr], Field(description="Billing term's marketplace agreement id; defaults to the current term")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[RefundableInvoice]]:
+        """list refundable invoices
+
+        List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param agreement_id: Billing term's marketplace agreement id; defaults to the current term
+        :type agreement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_billing_refund_invoices_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            agreement_id=agreement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[RefundableInvoice]",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def list_billing_refund_invoices_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        agreement_id: Annotated[Optional[StrictStr], Field(description="Billing term's marketplace agreement id; defaults to the current term")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """list refundable invoices
+
+        List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param agreement_id: Billing term's marketplace agreement id; defaults to the current term
+        :type agreement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_billing_refund_invoices_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            agreement_id=agreement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[RefundableInvoice]",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_billing_refund_invoices_serialize(
+        self,
+        org_id,
+        entitlement_id,
+        agreement_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if entitlement_id is not None:
+            _path_params['entitlementId'] = entitlement_id
+        # process the query parameters
+        if agreement_id is not None:
+            
+            _query_params.append(('agreementId', agreement_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/org/{orgId}/entitlement/{entitlementId}/refund/invoice',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def list_billing_refund_requests(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 200)")] = None,
+        page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status')")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CrudListBaseResponseOrmBillingRefundRequest:
+        """list billing refund requests
+
+        List the refund requests of an entitlement, newest first, with filtering, sorting and pagination using the CRUD query language.  Use it to follow requests made with CreateBillingRefundRequests: `status` is DRAFT when created, PENDING_SUBMIT while it is being sent to AWS, SUBMIT_FAILED if AWS refused it, PENDING once AWS accepted it, then COMPLETED or FAILED when AWS has processed it.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param page_size: Number of items per page (default 20, max 200)
+        :type page_size: int
+        :param page_number: Page number (default 1)
+        :type page_number: int
+        :param q: LISP-style filter expression (e.g., '(= status \\
+        :type q: str
+        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status')
+        :type s: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_billing_refund_requests_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            page_size=page_size,
+            page_number=page_number,
+            q=q,
+            s=s,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CrudListBaseResponseOrmBillingRefundRequest",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def list_billing_refund_requests_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 200)")] = None,
+        page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status')")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CrudListBaseResponseOrmBillingRefundRequest]:
+        """list billing refund requests
+
+        List the refund requests of an entitlement, newest first, with filtering, sorting and pagination using the CRUD query language.  Use it to follow requests made with CreateBillingRefundRequests: `status` is DRAFT when created, PENDING_SUBMIT while it is being sent to AWS, SUBMIT_FAILED if AWS refused it, PENDING once AWS accepted it, then COMPLETED or FAILED when AWS has processed it.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param page_size: Number of items per page (default 20, max 200)
+        :type page_size: int
+        :param page_number: Page number (default 1)
+        :type page_number: int
+        :param q: LISP-style filter expression (e.g., '(= status \\
+        :type q: str
+        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status')
+        :type s: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_billing_refund_requests_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            page_size=page_size,
+            page_number=page_number,
+            q=q,
+            s=s,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CrudListBaseResponseOrmBillingRefundRequest",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def list_billing_refund_requests_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 200)")] = None,
+        page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status')")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """list billing refund requests
+
+        List the refund requests of an entitlement, newest first, with filtering, sorting and pagination using the CRUD query language.  Use it to follow requests made with CreateBillingRefundRequests: `status` is DRAFT when created, PENDING_SUBMIT while it is being sent to AWS, SUBMIT_FAILED if AWS refused it, PENDING once AWS accepted it, then COMPLETED or FAILED when AWS has processed it.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param page_size: Number of items per page (default 20, max 200)
+        :type page_size: int
+        :param page_number: Page number (default 1)
+        :type page_number: int
+        :param q: LISP-style filter expression (e.g., '(= status \\
+        :type q: str
+        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status')
+        :type s: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_billing_refund_requests_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            page_size=page_size,
+            page_number=page_number,
+            q=q,
+            s=s,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CrudListBaseResponseOrmBillingRefundRequest",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_billing_refund_requests_serialize(
+        self,
+        org_id,
+        entitlement_id,
+        page_size,
+        page_number,
+        q,
+        s,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if entitlement_id is not None:
+            _path_params['entitlementId'] = entitlement_id
+        # process the query parameters
+        if page_size is not None:
+            
+            _query_params.append(('page_size', page_size))
+            
+        if page_number is not None:
+            
+            _query_params.append(('page_number', page_number))
+            
+        if q is not None:
+            
+            _query_params.append(('q', q))
+            
+        if s is not None:
+            
+            _query_params.append(('s', s))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/org/{orgId}/entitlement/{entitlementId}/refund',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def list_entitlement_cancellation_requests(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc')")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CrudListBaseResponseOrmEntitlementCancellationRequest:
+        """list entitlement cancellation requests
+
+        List entitlement cancellation requests with filtering, sorting, and pagination.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param page_size: Number of items per page (default 20, max 1000)
+        :type page_size: int
+        :param page_number: Page number (default 1)
+        :type page_number: int
+        :param q: LISP-style filter expression (e.g., '(= status \\
+        :type q: str
+        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc')
+        :type s: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_entitlement_cancellation_requests_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            page_size=page_size,
+            page_number=page_number,
+            q=q,
+            s=s,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CrudListBaseResponseOrmEntitlementCancellationRequest",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def list_entitlement_cancellation_requests_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc')")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CrudListBaseResponseOrmEntitlementCancellationRequest]:
+        """list entitlement cancellation requests
+
+        List entitlement cancellation requests with filtering, sorting, and pagination.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param page_size: Number of items per page (default 20, max 1000)
+        :type page_size: int
+        :param page_number: Page number (default 1)
+        :type page_number: int
+        :param q: LISP-style filter expression (e.g., '(= status \\
+        :type q: str
+        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc')
+        :type s: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_entitlement_cancellation_requests_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            page_size=page_size,
+            page_number=page_number,
+            q=q,
+            s=s,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CrudListBaseResponseOrmEntitlementCancellationRequest",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def list_entitlement_cancellation_requests_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc')")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """list entitlement cancellation requests
+
+        List entitlement cancellation requests with filtering, sorting, and pagination.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param page_size: Number of items per page (default 20, max 1000)
+        :type page_size: int
+        :param page_number: Page number (default 1)
+        :type page_number: int
+        :param q: LISP-style filter expression (e.g., '(= status \\
+        :type q: str
+        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc')
+        :type s: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_entitlement_cancellation_requests_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            page_size=page_size,
+            page_number=page_number,
+            q=q,
+            s=s,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CrudListBaseResponseOrmEntitlementCancellationRequest",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_entitlement_cancellation_requests_serialize(
+        self,
+        org_id,
+        entitlement_id,
+        page_size,
+        page_number,
+        q,
+        s,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if entitlement_id is not None:
+            _path_params['entitlementId'] = entitlement_id
+        # process the query parameters
+        if page_size is not None:
+            
+            _query_params.append(('page_size', page_size))
+            
+        if page_number is not None:
+            
+            _query_params.append(('page_number', page_number))
+            
+        if q is not None:
+            
+            _query_params.append(('q', q))
+            
+        if s is not None:
+            
+            _query_params.append(('s', s))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/org/{orgId}/entitlement/{entitlementId}/cancel',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -3019,6 +5228,7 @@ class EntitlementApi:
         aws_account_id: Annotated[Optional[StrictStr], Field(description="filter by awsAccountId of the entitlement buyer")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspotDealId")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforceOpportunityId")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
         _request_timeout: Union[
@@ -3036,7 +5246,7 @@ class EntitlementApi:
     ) -> List[WorkloadEntitlement]:
         """list entitlements
 
-        List entitlements under the given organization with pagination and optional filters.
+        List entitlements under the given organization with pagination and optional filters. NOTE: limit defaults to 1000 — always pass one. Use QueryEntitlements when you need to select fields, sort, or read fewer than a page: this endpoint returns whole records in no particular order.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3056,6 +5266,8 @@ class EntitlementApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforceOpportunityId
         :type salesforce_opportunity_id: str
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
@@ -3092,6 +5304,7 @@ class EntitlementApi:
             aws_account_id=aws_account_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -3128,6 +5341,7 @@ class EntitlementApi:
         aws_account_id: Annotated[Optional[StrictStr], Field(description="filter by awsAccountId of the entitlement buyer")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspotDealId")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforceOpportunityId")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
         _request_timeout: Union[
@@ -3145,7 +5359,7 @@ class EntitlementApi:
     ) -> ApiResponse[List[WorkloadEntitlement]]:
         """list entitlements
 
-        List entitlements under the given organization with pagination and optional filters.
+        List entitlements under the given organization with pagination and optional filters. NOTE: limit defaults to 1000 — always pass one. Use QueryEntitlements when you need to select fields, sort, or read fewer than a page: this endpoint returns whole records in no particular order.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3165,6 +5379,8 @@ class EntitlementApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforceOpportunityId
         :type salesforce_opportunity_id: str
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
@@ -3201,6 +5417,7 @@ class EntitlementApi:
             aws_account_id=aws_account_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -3237,6 +5454,7 @@ class EntitlementApi:
         aws_account_id: Annotated[Optional[StrictStr], Field(description="filter by awsAccountId of the entitlement buyer")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspotDealId")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforceOpportunityId")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
         _request_timeout: Union[
@@ -3254,7 +5472,7 @@ class EntitlementApi:
     ) -> RESTResponseType:
         """list entitlements
 
-        List entitlements under the given organization with pagination and optional filters.
+        List entitlements under the given organization with pagination and optional filters. NOTE: limit defaults to 1000 — always pass one. Use QueryEntitlements when you need to select fields, sort, or read fewer than a page: this endpoint returns whole records in no particular order.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3274,6 +5492,8 @@ class EntitlementApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforceOpportunityId
         :type salesforce_opportunity_id: str
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
@@ -3310,6 +5530,7 @@ class EntitlementApi:
             aws_account_id=aws_account_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -3341,6 +5562,7 @@ class EntitlementApi:
         aws_account_id,
         hubspot_deal_id,
         salesforce_opportunity_id,
+        dynamics365_opportunity_id,
         limit,
         offset,
         _request_auth,
@@ -3399,6 +5621,10 @@ class EntitlementApi:
             
             _query_params.append(('salesforceOpportunityId', salesforce_opportunity_id))
             
+        if dynamics365_opportunity_id is not None:
+            
+            _query_params.append(('dynamics365OpportunityId', dynamics365_opportunity_id))
+            
         if limit is not None:
             
             _query_params.append(('limit', limit))
@@ -3445,6 +5671,281 @@ class EntitlementApi:
 
 
     @validate_call
+    def opt_out_entitlement_renewal(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> WorkloadEntitlement:
+        """Opt out of auto-renewal for an entitlement
+
+        Expire the pending renewal offer so the agreement does not auto-renew (AWS). Runs asynchronously; returns the entitlement.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._opt_out_entitlement_renewal_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadEntitlement",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def opt_out_entitlement_renewal_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[WorkloadEntitlement]:
+        """Opt out of auto-renewal for an entitlement
+
+        Expire the pending renewal offer so the agreement does not auto-renew (AWS). Runs asynchronously; returns the entitlement.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._opt_out_entitlement_renewal_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadEntitlement",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def opt_out_entitlement_renewal_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Opt out of auto-renewal for an entitlement
+
+        Expire the pending renewal offer so the agreement does not auto-renew (AWS). Runs asynchronously; returns the entitlement.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._opt_out_entitlement_renewal_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WorkloadEntitlement",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _opt_out_entitlement_renewal_serialize(
+        self,
+        org_id,
+        entitlement_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if entitlement_id is not None:
+            _path_params['entitlementId'] = entitlement_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/org/{orgId}/entitlement/{entitlementId}/renewal/optOut',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def query_entitlements(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
@@ -3464,10 +5965,10 @@ class EntitlementApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement:
+    ) -> CrudListBaseResponseOrmWorkloadEntitlement:
         """query entitlements
 
-        Query entitlements with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query entitlements with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3514,7 +6015,7 @@ class EntitlementApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement",
+            '200': "CrudListBaseResponseOrmWorkloadEntitlement",
             '400': "str",
             '500': "str",
         }
@@ -3549,10 +6050,10 @@ class EntitlementApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement]:
+    ) -> ApiResponse[CrudListBaseResponseOrmWorkloadEntitlement]:
         """query entitlements
 
-        Query entitlements with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query entitlements with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3599,7 +6100,7 @@ class EntitlementApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement",
+            '200': "CrudListBaseResponseOrmWorkloadEntitlement",
             '400': "str",
             '500': "str",
         }
@@ -3637,7 +6138,7 @@ class EntitlementApi:
     ) -> RESTResponseType:
         """query entitlements
 
-        Query entitlements with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query entitlements with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3684,7 +6185,7 @@ class EntitlementApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement",
+            '200': "CrudListBaseResponseOrmWorkloadEntitlement",
             '400': "str",
             '500': "str",
         }
@@ -4686,7 +7187,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
-        data: Annotated[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams, Field(description="UpdateEntitlementNameParams")],
+        data: Annotated[LibUpdateEntitlementNameParams, Field(description="UpdateEntitlementNameParams")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4709,7 +7210,7 @@ class EntitlementApi:
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
         :param data: UpdateEntitlementNameParams (required)
-        :type data: GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams
+        :type data: LibUpdateEntitlementNameParams
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4763,7 +7264,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
-        data: Annotated[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams, Field(description="UpdateEntitlementNameParams")],
+        data: Annotated[LibUpdateEntitlementNameParams, Field(description="UpdateEntitlementNameParams")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4786,7 +7287,7 @@ class EntitlementApi:
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
         :param data: UpdateEntitlementNameParams (required)
-        :type data: GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams
+        :type data: LibUpdateEntitlementNameParams
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4840,7 +7341,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
-        data: Annotated[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams, Field(description="UpdateEntitlementNameParams")],
+        data: Annotated[LibUpdateEntitlementNameParams, Field(description="UpdateEntitlementNameParams")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4863,7 +7364,7 @@ class EntitlementApi:
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
         :param data: UpdateEntitlementNameParams (required)
-        :type data: GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams
+        :type data: LibUpdateEntitlementNameParams
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5585,6 +8086,316 @@ class EntitlementApi:
         return self.api_client.param_serialize(
             method='PATCH',
             resource_path='/org/{orgId}/entitlement/{entitlementId}/seat',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def withdraw_entitlement_cancellation_request(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        data: Annotated[EntitlementCancellationRequestWithdraw, Field(description="Withdraw request body")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> OrmEntitlementCancellationRequest:
+        """withdraw entitlement cancellation request
+
+        Withdraw an entitlement cancellation request.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param data: Withdraw request body (required)
+        :type data: EntitlementCancellationRequestWithdraw
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._withdraw_entitlement_cancellation_request_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "OrmEntitlementCancellationRequest",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def withdraw_entitlement_cancellation_request_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        data: Annotated[EntitlementCancellationRequestWithdraw, Field(description="Withdraw request body")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[OrmEntitlementCancellationRequest]:
+        """withdraw entitlement cancellation request
+
+        Withdraw an entitlement cancellation request.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param data: Withdraw request body (required)
+        :type data: EntitlementCancellationRequestWithdraw
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._withdraw_entitlement_cancellation_request_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "OrmEntitlementCancellationRequest",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def withdraw_entitlement_cancellation_request_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
+        data: Annotated[EntitlementCancellationRequestWithdraw, Field(description="Withdraw request body")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """withdraw entitlement cancellation request
+
+        Withdraw an entitlement cancellation request.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param entitlement_id: Entitlement ID (required)
+        :type entitlement_id: str
+        :param data: Withdraw request body (required)
+        :type data: EntitlementCancellationRequestWithdraw
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._withdraw_entitlement_cancellation_request_serialize(
+            org_id=org_id,
+            entitlement_id=entitlement_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "OrmEntitlementCancellationRequest",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _withdraw_entitlement_cancellation_request_serialize(
+        self,
+        org_id,
+        entitlement_id,
+        data,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if entitlement_id is not None:
+            _path_params['entitlementId'] = entitlement_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if data is not None:
+            _body_params = data
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/org/{orgId}/entitlement/{entitlementId}/cancel/withdraw',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

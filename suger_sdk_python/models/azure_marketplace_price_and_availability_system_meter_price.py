@@ -28,9 +28,9 @@ class AzureMarketplacePriceAndAvailabilitySystemMeterPrice(BaseModel):
     """
     AzureMarketplacePriceAndAvailabilitySystemMeterPrice
     """ # noqa: E501
-    price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="default 0")
+    price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Monthly USD price per billing unit. Only one of Price or Prices should be set.")
     price_input_option: Optional[StrictStr] = Field(default=None, alias="priceInputOption")
-    prices: Optional[List[AzureMarketplacePrice]] = None
+    prices: Optional[List[AzureMarketplacePrice]] = Field(default=None, description="Only set for perMarket pricing. minItems: 1 when present.")
     __properties: ClassVar[List[str]] = ["price", "priceInputOption", "prices"]
 
     @field_validator('price_input_option')

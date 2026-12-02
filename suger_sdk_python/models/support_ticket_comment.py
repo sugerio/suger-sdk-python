@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.support_ticket_comment_detail import SupportTicketCommentDetail
 from suger_sdk_python.models.support_ticket_user import SupportTicketUser
@@ -33,8 +33,10 @@ class SupportTicketComment(BaseModel):
     comment_text: Optional[StrictStr] = Field(default=None, description="When creating a new comment, only CommentText is required.")
     creator: Optional[SupportTicketUser] = Field(default=None, description="who created the comment")
     var_date: Optional[StrictStr] = Field(default=None, alias="date")
+    edited: Optional[StrictBool] = Field(default=None, description="Edited is set when the comment was changed after it was posted (GitHub's updated_at is after its created_at). Response-only; comments are never stored on our side.")
     id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["comment", "comment_text", "creator", "date", "id"]
+    replies: Optional[List[SupportTicketComment]] = Field(default=None, description="Replies holds the threaded replies to this comment, oldest first.")
+    __properties: ClassVar[List[str]] = ["comment", "comment_text", "creator", "date", "edited", "id", "replies"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,6 +87,13 @@ class SupportTicketComment(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of creator
         if self.creator:
             _dict['creator'] = self.creator.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in replies (list)
+        _items = []
+        if self.replies:
+            for _item_replies in self.replies:
+                if _item_replies:
+                    _items.append(_item_replies.to_dict())
+            _dict['replies'] = _items
         return _dict
 
     @classmethod
@@ -101,8 +110,12 @@ class SupportTicketComment(BaseModel):
             "comment_text": obj.get("comment_text"),
             "creator": SupportTicketUser.from_dict(obj["creator"]) if obj.get("creator") is not None else None,
             "date": obj.get("date"),
-            "id": obj.get("id")
+            "edited": obj.get("edited"),
+            "id": obj.get("id"),
+            "replies": [SupportTicketComment.from_dict(_item) for _item in obj["replies"]] if obj.get("replies") is not None else None
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SupportTicketComment.model_rebuild(raise_errors=False)
 

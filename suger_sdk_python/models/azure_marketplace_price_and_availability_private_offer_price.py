@@ -18,10 +18,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.azure_marketplace_price_and_availability_private_offer_custom_meters import AzureMarketplacePriceAndAvailabilityPrivateOfferCustomMeters
 from suger_sdk_python.models.azure_marketplace_price_and_availability_recurrent_price import AzureMarketplacePriceAndAvailabilityRecurrentPrice
+from suger_sdk_python.models.azure_marketplace_price_and_availability_system_meter_price import AzureMarketplacePriceAndAvailabilitySystemMeterPrice
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,8 +31,20 @@ class AzureMarketplacePriceAndAvailabilityPrivateOfferPrice(BaseModel):
     AzureMarketplacePriceAndAvailabilityPrivateOfferPrice
     """ # noqa: E501
     custom_meters: Optional[AzureMarketplacePriceAndAvailabilityPrivateOfferCustomMeters] = Field(default=None, alias="customMeters")
+    license_model: Optional[StrictStr] = Field(default=None, alias="licenseModel")
     recurrent_price: Optional[AzureMarketplacePriceAndAvailabilityRecurrentPrice] = Field(default=None, alias="recurrentPrice")
-    __properties: ClassVar[List[str]] = ["customMeters", "recurrentPrice"]
+    system_meter_pricing: Optional[AzureMarketplacePriceAndAvailabilitySystemMeterPrice] = Field(default=None, alias="systemMeterPricing")
+    __properties: ClassVar[List[str]] = ["customMeters", "licenseModel", "recurrentPrice", "systemMeterPricing"]
+
+    @field_validator('license_model')
+    def license_model_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['byol', 'payAsYouGo']):
+            raise ValueError("must be one of enum values ('byol', 'payAsYouGo')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -78,6 +91,9 @@ class AzureMarketplacePriceAndAvailabilityPrivateOfferPrice(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of recurrent_price
         if self.recurrent_price:
             _dict['recurrentPrice'] = self.recurrent_price.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of system_meter_pricing
+        if self.system_meter_pricing:
+            _dict['systemMeterPricing'] = self.system_meter_pricing.to_dict()
         return _dict
 
     @classmethod
@@ -91,7 +107,9 @@ class AzureMarketplacePriceAndAvailabilityPrivateOfferPrice(BaseModel):
 
         _obj = cls.model_validate({
             "customMeters": AzureMarketplacePriceAndAvailabilityPrivateOfferCustomMeters.from_dict(obj["customMeters"]) if obj.get("customMeters") is not None else None,
-            "recurrentPrice": AzureMarketplacePriceAndAvailabilityRecurrentPrice.from_dict(obj["recurrentPrice"]) if obj.get("recurrentPrice") is not None else None
+            "licenseModel": obj.get("licenseModel"),
+            "recurrentPrice": AzureMarketplacePriceAndAvailabilityRecurrentPrice.from_dict(obj["recurrentPrice"]) if obj.get("recurrentPrice") is not None else None,
+            "systemMeterPricing": AzureMarketplacePriceAndAvailabilitySystemMeterPrice.from_dict(obj["systemMeterPricing"]) if obj.get("systemMeterPricing") is not None else None
         })
         return _obj
 

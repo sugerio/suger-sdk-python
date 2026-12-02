@@ -6,9 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **approval_status** | [**ApprovalStatus**](ApprovalStatus.md) | ApprovalStatus holds the current approval status of the offer | \&quot;Submitted\&quot; | \&quot;Approved\&quot; | \&quot;Declined\&quot; | \&quot;Action Required\&quot;; | [optional] 
-**decision_date** | **str** | DecisionDate is when the final approval/decline happened (nil when pending) Latest DecisionDate | [optional] 
+**decision_date** | **datetime** | DecisionDate is when the final approval/decline happened (nil when pending) Latest DecisionDate | [optional] 
 **message** | **str** | Message is the reason or explanation provided when the approval status is set to Declined or Action Required. It always stores the latest message for the current status transition. Historical messages are stored in notification events. | [optional] 
-**request_date** | **str** | Latest  RequestDate | [optional] 
+**request_date** | **datetime** | Latest  RequestDate | [optional] 
 
 ## Example
 

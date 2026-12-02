@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.company_meta_info import CompanyMetaInfo
@@ -32,14 +33,14 @@ class Company(BaseModel):
     city: Optional[StrictStr] = None
     contact_email: Optional[StrictStr] = Field(default=None, description="Contact", alias="contactEmail")
     country: Optional[StrictStr] = Field(default=None, description="Location information")
-    creation_time: Optional[StrictStr] = Field(default=None, description="Timestamps", alias="creationTime")
+    creation_time: Optional[datetime] = Field(default=None, description="Timestamps", alias="creationTime")
     domain: Optional[StrictStr] = None
     employee_count: Optional[StrictInt] = Field(default=None, alias="employeeCount")
     founded_year: Optional[StrictStr] = Field(default=None, alias="foundedYear")
     id: Optional[StrictStr] = Field(default=None, description="Core identification fields")
     industry: Optional[StrictStr] = None
     is_vendor: Optional[StrictBool] = Field(default=None, description="Vendor flag", alias="isVendor")
-    last_update_time: Optional[StrictStr] = Field(default=None, alias="lastUpdateTime")
+    last_update_time: Optional[datetime] = Field(default=None, alias="lastUpdateTime")
     linked_in: Optional[StrictStr] = Field(default=None, description="The link to the linkedin profile", alias="linkedIn")
     meta_info: Optional[CompanyMetaInfo] = Field(default=None, description="Additional information about the company populated by Suger, such as partner engagement scores", alias="metaInfo")
     name: Optional[StrictStr] = Field(default=None, description="Basic company information")

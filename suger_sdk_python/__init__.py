@@ -15,30 +15,26 @@
 """  # noqa: E501
 
 
-__version__ = "v3.128.222"
+__version__ = "v3.129.0"
 
 # Define package exports
 __all__ = [
-    "AIUsageApi",
     "APIApi",
     "AuditingApi",
-    "BillingApi",
     "BuyerApi",
-    "CRMEnrichmentApi",
-    "CatalogApi",
     "ContactApi",
     "CosellApi",
     "EntitlementApi",
+    "FundingApi",
     "MeteringApi",
     "NotificationApi",
     "OfferApi",
+    "OfferSetApi",
     "OperationApi",
+    "OrganizationApi",
     "ProductApi",
-    "QuotaApi",
     "ReportApi",
-    "SearchApi",
     "SupportApi",
-    "VendorApi",
     "ApiResponse",
     "ApiClient",
     "Configuration",
@@ -48,10 +44,16 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "AIBillingConfig",
+    "AIBillingDisabledReason",
+    "AIConfig",
+    "AccountFieldMapping",
+    "AccountInfo",
     "AceEventBridgeEvent",
     "AceEventBridgeEventDetail",
     "AceEventEngagementInvitation",
     "AceEventOpportunity",
+    "AceOpportunity",
     "AddEntitlementCreditParams",
     "AddEntitlementCreditResponse",
     "AdyenBuyer",
@@ -75,16 +77,19 @@ __all__ = [
     "AlibabaMarketplaceProductSkuOrderPeriod",
     "AlibabaMarketplaceProductSkuOrderPeriods",
     "AlibabaMarketplaceProductSkus",
+    "AllowedAIIntegration",
     "ApprovalInfo",
     "ApprovalStatus",
+    "AttachFundingApplicationFileRequest",
     "AuditingEvent",
     "AuditingEventPriority",
+    "AuthProvider",
     "AwsAccountIdentifier",
+    "AwsBillingAdjustmentInfo",
+    "AwsBuyerContact",
+    "AwsBuyerContactResult",
     "AwsChannelPartner",
-    "AwsInvoice",
-    "AwsInvoiceLineItemDetail",
-    "AwsInvoiceLineItems",
-    "AwsInvoiceLinkedAccountAllocation",
+    "AwsEndTimeBehavior",
     "AwsMarketplaceAgreementStatus",
     "AwsMarketplaceAgreementV2",
     "AwsMarketplaceBuyerAccount",
@@ -95,6 +100,7 @@ __all__ = [
     "AwsMarketplaceCatalogPricingTermRateCard",
     "AwsMarketplaceCatalogPricingTermRateCardItem",
     "AwsMarketplaceCatalogPricingTermRateCardSelector",
+    "AwsMarketplaceCatalogRegionalPrice",
     "AwsMarketplaceCppoDiscountType",
     "AwsMarketplaceCppoDurationType",
     "AwsMarketplaceCppoOpportunity",
@@ -108,6 +114,7 @@ __all__ = [
     "AwsMarketplaceCppoOpportunityTermType",
     "AwsMarketplaceCppoOpportunityUpfrontPriceGrant",
     "AwsMarketplaceEvent",
+    "AwsMarketplaceEventBridgeEndTimeBehavior",
     "AwsMarketplaceEventBridgeEvent",
     "AwsMarketplaceEventBridgeEventAccount",
     "AwsMarketplaceEventBridgeEventAgreement",
@@ -115,15 +122,19 @@ __all__ = [
     "AwsMarketplaceEventBridgeEventLicense",
     "AwsMarketplaceEventBridgeEventOffer",
     "AwsMarketplaceEventBridgeEventProduct",
+    "AwsMarketplaceEventBridgeEventRenewalSummary",
     "AwsMarketplaceEventBridgeEventResaleAuthorization",
     "AwsMarketplaceMeteringBatchMeterUsageInput",
     "AwsMarketplaceMeteringTag",
     "AwsMarketplaceMeteringUsageAllocation",
     "AwsMarketplaceMeteringUsageRecord",
+    "AwsMarketplaceNetPaymentTerm",
     "AwsMarketplacePreExistingAgreement",
     "AwsMarketplaceProductVisibility",
     "AwsMarketplacePurchaseConstraints",
-    "AwsPaymentTransaction",
+    "AwsMarketplaceResellerRole",
+    "AwsMcpRecommendationAction",
+    "AwsPercentageRange",
     "AwsProduct",
     "AwsProductAdditionalResource",
     "AwsProductDeliveryOption",
@@ -132,13 +143,23 @@ __all__ = [
     "AwsProductDeliveryOptionApiEndpointSchema",
     "AwsProductDescription",
     "AwsProductDimension",
+    "AwsProductPositiveTargeting",
     "AwsProductPromotionalResources",
     "AwsProductRepository",
     "AwsProductSignatureVerificationKey",
     "AwsProductSupportInformation",
+    "AwsProductTargeting",
     "AwsProductVersion",
     "AwsProductVideo",
+    "AwsRenewalAdjustUpliftInput",
+    "AwsRenewalAdjustedUplift",
     "AwsRenewalOfferType",
+    "AwsRenewalPriceIncrease",
+    "AwsRenewalScheduleEntry",
+    "AwsRenewalSummary",
+    "AwsRenewalTerm",
+    "AwsRenewalTermConfiguration",
+    "AwsRenewalTermTemplate",
     "AwsSnsSubscription",
     "AwsSnsSubscriptionStatus",
     "AzureADIdentifier",
@@ -152,7 +173,9 @@ __all__ = [
     "AzureLocalizedTimeRange",
     "AzureMarket",
     "AzureMarketState",
+    "AzureMarketplaceCnabReference",
     "AzureMarketplaceContact",
+    "AzureMarketplaceContainerPlanTechnicalConfiguration",
     "AzureMarketplaceCustomAmendment",
     "AzureMarketplaceCustomAmendmentTenant",
     "AzureMarketplaceCustomAmendmentTenantManualEntry",
@@ -202,6 +225,7 @@ __all__ = [
     "AzureMarketplacePrivateOfferBeneficiary",
     "AzureMarketplacePrivateOfferBeneficiaryRecipient",
     "AzureMarketplacePrivateOfferPartner",
+    "AzureMarketplacePrivateOfferPlanAutoActivationConfiguration",
     "AzureMarketplacePrivateOfferPricing",
     "AzureMarketplacePrivateOfferPricingNewPlanDetails",
     "AzureMarketplacePrivateOfferPromotionReference",
@@ -213,6 +237,8 @@ __all__ = [
     "AzureMarketplaceProductResource",
     "AzureMarketplaceProductType",
     "AzureMarketplaceProperty",
+    "AzureMarketplaceResaleEnabledOfferAuthorization",
+    "AzureMarketplaceResaleEnabledOfferAuthorizationStatus",
     "AzureMarketplaceReseller",
     "AzureMarketplaceResourceLifecycleState",
     "AzureMarketplaceResourceTarget",
@@ -221,6 +247,7 @@ __all__ = [
     "AzureMarketplaceSubscription",
     "AzureMarketplaceSubscriptionStatus",
     "AzureMarketplaceTerm",
+    "AzureMarketplaceVMPlanTechnicalConfiguration",
     "AzureMarketplaceValidation",
     "AzureMarketplaceVmPricePropertyItem",
     "AzurePendingUpdateInfo",
@@ -241,15 +268,14 @@ __all__ = [
     "AzureProductVariant",
     "AzureProductVariantCustomMeter",
     "AzureProductVariantPriceSchedule",
+    "AzureProductVariantSubType",
     "AzureProductVariantTrial",
     "AzureTerm",
     "AzureTypeValue",
+    "AzureVMPlanSku",
     "AzureValidationResult",
     "AzureVariantResource",
     "BillableDimension",
-    "BillableDimensionFeeDetail",
-    "BillableDimensionPriceModelDetail",
-    "BillableDimensionUsageDailyRevenue",
     "BillableMetric",
     "BillableMetricAggregationType",
     "BillableMetricFilter",
@@ -262,16 +288,9 @@ __all__ = [
     "BillingCycle",
     "BillingDiscount",
     "BillingDiscountType",
-    "BillingInvoice",
-    "BillingInvoiceInfo",
-    "BillingInvoiceStatus",
-    "BillingInvoiceType",
     "BillingMinimumCommitScope",
-    "BillingPaymentInstallmentDetail",
-    "BillingPaymentStatus",
-    "BillingPaymentTransaction",
-    "BillingPaymentTransactionInfo",
-    "BillingPaymentTransactionType",
+    "BillingRefundReasonCode",
+    "BillingRefundRequestInfo",
     "BillingWallet",
     "BillingWalletInfo",
     "BillingWalletStatus",
@@ -279,6 +298,7 @@ __all__ = [
     "BuyerInfo",
     "CancellationSchedule",
     "CancellationScheduleType",
+    "ChannelType",
     "ClientDescribeInstanceResponseBody",
     "ClientDescribeInstanceResponseBodyModules",
     "ClientDescribeInstanceResponseBodyModulesModule",
@@ -291,29 +311,110 @@ __all__ = [
     "ClientDescribeOrderResponseBodyInstanceIds",
     "ClientDescribeOrderResponseBodySupplierTelephones",
     "ClientPushMeteringDataRequestMeteringData",
+    "ClientSignupPageConfigInfo",
+    "CommissionLifecycle",
+    "CommissionLifecycleEntry",
+    "CommissionUpdateProposal",
     "CommitDimension",
     "CommitDimensionType",
-    "CommitRevenueDetail",
     "Company",
     "CompanyContact",
     "CompanyContactInfo",
     "CompanyInfo",
     "CompanyMetaInfo",
     "Contact",
+    "CosellAccountMappingConfig",
+    "CosellActionReferral",
+    "CosellActionsData",
+    "CosellAgentFundRequest",
+    "CosellAgentLifecycle",
+    "CosellAgentProposal",
+    "CosellAgentProposalKind",
+    "CosellAgentReferralState",
+    "CosellAgentRejection",
+    "CosellAgentRun",
+    "CosellAgentRunSnapshot",
+    "CosellAgentRunStatus",
+    "CosellAgentStatusCode",
+    "CosellClosedWonSummary",
+    "CosellConversationVisibility",
+    "CosellDashboardData",
+    "CosellDuplicateGroup",
+    "CosellDuplicateRef",
+    "CosellDuplicateSummary",
+    "CosellFailureReason",
+    "CosellFailureRef",
+    "CosellIntelligenceConfigInfo",
+    "CosellLeadEnrichmentConfig",
+    "CosellMonthlyTCV",
+    "CosellMonthlyTrend",
+    "CosellOverview",
+    "CosellPartnerContactMetrics",
+    "CosellProviderCount",
+    "CosellProviderMetric",
+    "CosellRevenueMetric",
+    "CosellTCVByCurrency",
+    "CosellTCVByMonth",
+    "CosellTopContact",
+    "CosellTrendBucket",
+    "CosellleadDirection",
+    "CosellleadInvitationStatus",
+    "CosellleadPartner",
+    "CosellreferralDirection",
+    "CosellreferralPartner",
+    "CreateBillingRefundRequestItem",
+    "CreateBillingRefundRequestsRequest",
     "CreateBuyerParams",
+    "CreateCreditWalletParam",
     "CreateEntitlementParams",
+    "CreateOfferSetParams",
+    "CreateReferralRequest",
     "CreateUsageRecordGroupParams",
+    "CreatedBySource",
+    "CrmContactSyncFailure",
+    "CrmContactSyncFailureReason",
+    "CrmFieldOption",
+    "CrmFieldRecipient",
+    "CrmSource",
+    "CrudListBaseResponseAuditingEvent",
+    "CrudListBaseResponseOrmBillingRefundRequest",
+    "CrudListBaseResponseOrmEntitlementCancellationRequest",
+    "CrudListBaseResponseOrmFundingApplication",
+    "CrudListBaseResponseOrmIdentityBuyer",
+    "CrudListBaseResponseOrmIdentityContact",
+    "CrudListBaseResponseOrmProduct",
+    "CrudListBaseResponseOrmWorkloadEntitlement",
+    "CrudListBaseResponseOrmWorkloadOffer",
+    "CrudListBaseResponseOrmWorkloadOfferSet",
     "DatabaseSqlNullTime",
+    "DealType",
+    "DimensionTagConfig",
+    "DiscountGroupOperator",
     "DivideEntitlementCommitParams",
+    "DuplicateOpenReferral",
+    "EmailNotificationScopeEventConfig",
     "EnrichmentDataStatus",
+    "EnrichmentInputSource",
+    "EntitlementCancellationRequestInfo",
+    "EntitlementCancellationRequestInput",
+    "EntitlementCancellationRequestWithdraw",
     "EntitlementInfo",
     "EntitlementStatus",
     "EntitlementTermInfo",
     "EntitlementTermType",
+    "EntityField",
+    "EntityFieldOption",
+    "EntityFieldRecipient",
     "EntityType",
     "ErrorCode",
     "ErrorResponse",
     "EulaType",
+    "FundingApplicationCosellAgentInfo",
+    "FundingApplicationDraftResponse",
+    "FundingBenefit",
+    "FundingCardOption",
+    "FundingapplicationPartner",
+    "GCPOpportunity",
     "GcpAgreementDocument",
     "GcpAmountConstraint",
     "GcpAmountUnit",
@@ -381,6 +482,7 @@ __all__ = [
     "GcpMarketplaceProductSupportSpec",
     "GcpMarketplaceProductTermsSpec",
     "GcpMarketplaceProductUsageFee",
+    "GcpMarketplaceProductValidationSummary",
     "GcpMarketplacePurchaseChannel",
     "GcpMarketplaceResellerInfo",
     "GcpMarketplaceResellerPrivateOfferPlan",
@@ -399,6 +501,7 @@ __all__ = [
     "GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplateFixedPrice",
     "GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplateOverage",
     "GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplatePayg",
+    "GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata",
     "GcpMarketplaceResellerPrivateOfferPlanReusePolicy",
     "GcpMarketplaceResellerPrivateOfferPlanState",
     "GcpMarketplaceResellerPrivateOfferPlanStateTransition",
@@ -406,6 +509,7 @@ __all__ = [
     "GcpMarketplaceRevenueShareChange",
     "GcpMarketplaceRevenueShareType",
     "GcpMarketplaceRevenueShareValue",
+    "GcpMarketplaceStandardOffer",
     "GcpMarketplaceStartPolicy",
     "GcpMarketplaceUnstructuredDocument",
     "GcpMarketplaceUsagePlanPriceModel",
@@ -413,110 +517,215 @@ __all__ = [
     "GcpMarketplaceUserAccountApproval",
     "GcpMarketplaceUserAccountApprovalState",
     "GcpMarketplaceUserAccountState",
+    "GcpMarketplaceUserLabel",
+    "GcpOfferSkuDiscount",
     "GcpPeriodDuration",
     "GcpPeriodDurationUnit",
+    "GcpPreviousCreditBalancePolicy",
     "GcpPriceModelDiscountTemplate",
     "GcpPriceTier",
     "GcpPriceValue",
+    "GcpPrivateOfferSkuDiscount",
     "GcpUserInfo",
-    "GetRevenueReportParams",
+    "GetOrganizationLicensesAndServicesResponse",
     "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest",
     "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody",
     "GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest",
     "GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody",
-    "GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement",
-    "GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlementValue",
-    "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput",
     "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesTag",
-    "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageAllocation",
-    "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecord",
-    "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResult",
-    "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResultStatus",
-    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent",
-    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany",
-    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer",
-    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact",
-    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing",
-    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct",
-    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement",
-    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer",
-    "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent",
-    "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue",
-    "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage",
-    "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient",
-    "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams",
-    "GithubComSugerioMarketplaceServicePkgOrmGlobalCompany",
-    "GithubComSugerioMarketplaceServicePkgOrmIdentityBuyer",
-    "GithubComSugerioMarketplaceServicePkgOrmIdentityContact",
-    "GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing",
-    "GithubComSugerioMarketplaceServicePkgOrmNotificationMessage",
-    "GithubComSugerioMarketplaceServicePkgOrmNotificationmessageType",
-    "GithubComSugerioMarketplaceServicePkgOrmProduct",
-    "GithubComSugerioMarketplaceServicePkgOrmProductProductType",
-    "GithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement",
-    "GithubComSugerioMarketplaceServicePkgOrmWorkloadOffer",
-    "GithubComSugerioMarketplaceServicePkgSearchTag",
-    "GithubComSugerioMarketplaceServicePkgSearchTagType",
-    "GithubComSugerioMarketplaceServicePkgStructsMarketplaceListingInfo",
-    "GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus",
-    "GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult",
-    "GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse",
-    "GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageBatchEventOkMessage",
-    "GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponse",
-    "GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponseAdditionalInfo",
-    "GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventOkResponse",
-    "GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventStatusEnum",
-    "GroupByInterval",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesAccount",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesAddress",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitAllocationStatus",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitApplicationStatus",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFulfillmentType",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContact",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadCustomer",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInsights",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInteraction",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationCustomer",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationInteraction",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLifeCycle",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesMarketing",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesMonetaryValue",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesNextStepsHistory",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesOpportunityQuality",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProject",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProjectDetails",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingInsights",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResultAws",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResultCustomer",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesReceiver",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers",
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue",
+    "HubspotList",
     "IdentityBuyer",
     "IdentityConctactInfo",
     "IdentityContact",
-    "InvoiceAddFixedFee",
-    "InvoiceAdjustDiscountByDimension",
-    "InvoiceAdjustMinimumSpendByDimension",
-    "InvoiceAdjustOverallDiscount",
-    "InvoiceAdjustOverallMinimumSpend",
+    "InvitationToPartner",
+    "InvitePartnerCollaborationRequest",
     "LastModifiedBy",
+    "LeadEnrichmentAutoShare",
+    "LeadEnrichmentContactSelection",
+    "LeadEnrichmentFieldMapping",
+    "LibBillingAwsBillingEvent",
+    "LibBillingAzureCmaRevenue",
+    "LibBillingGcpChargeUsage",
+    "LibIdentityApiClient",
+    "LibIdentityUser",
+    "LibUpdateEntitlementNameParams",
+    "LicenseView",
+    "ListCosellReferralsResponse",
     "ListNotificationEventsResponse",
     "ListNotificationMessagesResponse",
     "ListOperationsResponse",
     "ListOperationsV2Request",
-    "ListRevenueRecordDetailsResponse",
-    "ListRevenueRecordsResponse",
+    "ListOrganizationsByUserRow",
     "ListSupportTicketsResponse",
     "ListUsageMeteringDailyRecordsResponse",
     "ListUsageRecordGroupsResponse",
     "ListUsageRecordReportsResponse",
+    "LocationWithRegion",
+    "MarketplacemeteringBatchMeterUsageOutput",
+    "Marketplacemeteringv1BatchUsageEventOkResponse",
+    "Marketplacemeteringv1UsageBatchEventOkMessage",
+    "Marketplacemeteringv1UsageEventConflictResponse",
+    "Marketplacemeteringv1UsageEventConflictResponseAdditionalInfo",
+    "Marketplacemeteringv1UsageEventOkResponse",
+    "Marketplacemeteringv1UsageEventStatusEnum",
     "MeteringDimension",
     "MeteringUsageRecord",
     "MeteringUsageRecordGroup",
-    "MeteringUsageRecordGroupByKey",
     "MeteringUsageRecordGroupMetaInfo",
     "MeteringUsageRecordReport",
     "MeteringUsageRecordReportInfo",
+    "MicrosoftPartnerReferral",
+    "MicrosoftPartnerReferralAdditionalRequirements",
+    "MicrosoftPartnerReferralAddress",
+    "MicrosoftPartnerReferralConsent",
+    "MicrosoftPartnerReferralContactPreference",
+    "MicrosoftPartnerReferralContract",
+    "MicrosoftPartnerReferralDetail",
+    "MicrosoftPartnerReferralInviteContext",
+    "MicrosoftPartnerReferralInvitedByInfo",
+    "MicrosoftPartnerReferralIot",
+    "MicrosoftPartnerReferralLink",
+    "MicrosoftPartnerReferralLinkInfo",
+    "MicrosoftPartnerReferralPerson",
+    "MicrosoftPartnerReferralProfile",
+    "MicrosoftPartnerReferralProfileId",
+    "MicrosoftPartnerReferralQualification",
+    "MicrosoftPartnerReferralRequirementAttribute",
+    "MicrosoftPartnerReferralRequirements",
+    "MicrosoftPartnerReferralSolution",
+    "MicrosoftPartnerReferralStatus",
+    "MicrosoftPartnerReferralSubStatus",
+    "MicrosoftPartnerReferralTag",
+    "MicrosoftPartnerReferralTarget",
+    "MicrosoftPartnerReferralTargetType",
+    "MicrosoftPartnerReferralTrackingInfo",
+    "MicrosoftPartnerReferralType",
+    "MicrosoftReferralSet",
+    "MicrosoftSolution",
+    "MicrosoftSolutionIdentifier",
+    "MicrosoftSolutionLookupResponse",
+    "MonthlyEngagement",
     "NewUsageRecordGroup",
     "NotificationChannel",
+    "NotificationConfigInfo",
     "NotificationEvent",
     "NotificationEventAction",
     "NotificationEventStatus",
+    "NotificationLease",
     "NotificationMessageInfo",
+    "NotificationScope",
+    "NotificationSenderProvider",
+    "NotificationmessageType",
+    "OfferDeliveryMethod",
+    "OfferDiscountGroupApplication",
+    "OfferDiscountGroupCondition",
+    "OfferDiscountGroupFilter",
+    "OfferFieldMappingConfigInfo",
+    "OfferFillerConfigInfo",
+    "OfferFillerCrmPartnerConfigInfo",
+    "OfferFillerFieldMappingInfo",
     "OfferInfo",
+    "OfferReference",
+    "OfferSetInfo",
+    "OfferSetStatus",
     "OfferStatus",
+    "OfferSubStatus",
+    "OfferTargetObject",
     "OfferType",
+    "OfferVisibility",
+    "OnboardingCheck",
+    "OnboardingCheckKey",
+    "OnboardingCheckState",
+    "OnboardingInfo",
+    "OnboardingStatus",
+    "OnboardingStep",
+    "OnboardingStepKey",
+    "OnboardingStepState",
     "Operation",
     "OperationEventsResponse",
+    "OperationExecutionDetails",
     "OperationFilter",
     "OperationHistoryEvent",
     "OperationType",
+    "OppOwner",
+    "OpportunityFieldMapping",
+    "OpportunityInfo",
+    "OracleContact",
+    "OracleMarketplaceBuyer",
+    "OracleMarketplaceOffer",
+    "OracleMarketplaceProduct",
+    "OracleMeteringRequest",
+    "OracleMeteringResponse",
+    "OracleOfferPricing",
+    "OracleOfferResourceBundle",
+    "OracleUsageRecordSubmission",
+    "OrganizationConfigInfo",
+    "OrganizationEnvironment",
+    "OrganizationInfo",
+    "OrganizationServiceView",
+    "OrganizationType",
     "OriginalEulaInfo",
+    "OrmBillingRefundRequest",
+    "OrmCosellLead",
+    "OrmCosellReferral",
+    "OrmEntitlementCancellationRequest",
+    "OrmFundingApplication",
+    "OrmIdentityBuyer",
+    "OrmIdentityContact",
+    "OrmNotificationMessage",
+    "OrmProduct",
+    "OrmWorkloadEntitlement",
+    "OrmWorkloadOffer",
+    "OrmWorkloadOfferSet",
     "Partner",
+    "PartnerChampionContact",
+    "PartnerContactCollaborationScore",
+    "PartnerContactInfo",
+    "PartnerContactsResponse",
     "PartnerService",
     "PartnerUsageMeteringConfig",
+    "Partnerapiv1ContractTerm",
     "PaymentConfig",
     "PaymentInstallment",
     "PaymentScheduleType",
-    "PkgHandlerGetEnrichmentProgressResponse",
-    "PkgHandlerValidateQueryRequest",
-    "PkgHandlerValidateQueryResponse",
+    "PendingSubmission",
+    "PreCheckCrossCloudConflictAction",
+    "PreCheckCrossCloudConflictInfo",
+    "PreCheckCrossCloudConflictMatchType",
     "PriceModelBasic",
     "PriceModelBulk",
     "PriceModelCategory",
@@ -530,25 +739,39 @@ __all__ = [
     "PriceModelTieredPercentageConfig",
     "PriceModelVolume",
     "PriceModelVolumeConfig",
+    "PricingType",
+    "PrivateOfferConfigInfo",
     "PrivateOfferDiscountType",
+    "ProductDefaultOfferValues",
     "ProductInfo",
+    "ProductProductType",
+    "ProductTagConfig",
+    "ProductType",
+    "ProfessionalServicesQuotaPeriodView",
+    "ProposeCosellReferralUpdateRequest",
+    "ReadinessNotifiedEntry",
+    "ReferralFundingRecommendation",
+    "ReferralInfo",
+    "ReferralMetaInfo",
+    "RefundableInvoice",
+    "RegionalRate",
     "RevenueBillingModel",
     "RevenueChannel",
     "RevenueRecord",
-    "RevenueRecordDetail",
     "RevenueRecordInfo",
-    "RevenueReport",
-    "RevenueReportType",
-    "SearchResponse",
-    "SearchResultItem",
-    "ServiceMarketplaceServiceApiAIUsageRecord",
-    "ServiceMarketplaceServiceApiGetAIUsageResponse",
-    "ServiceMarketplaceServiceApiUpdateContactTagsRequest",
+    "RevenueRecordTaxReceipt",
+    "RoleGroupOption",
+    "RoleGroupRecipient",
+    "SSOConfigInfo",
+    "SSOConnectionInfo",
+    "SendEngagementInvitationRequest",
     "ServicecontrolReportError",
     "ServicecontrolReportResponse",
     "ServicecontrolStatus",
+    "SharedBatchCreateCosellReferralsRequest",
     "SnowflakeMarketplaceBuyer",
     "SnowflakeMarketplaceOffer",
+    "SnowflakeMarketplaceOfferAttachment",
     "SnowflakeMarketplaceOfferOneTimeOverride",
     "SnowflakeMarketplaceOfferPaymentTerms",
     "SnowflakeMarketplaceOfferPricingPlanDetails",
@@ -563,14 +786,10 @@ __all__ = [
     "SnowflakeMarketplaceProductPricingPlan",
     "SnowflakeMarketplaceProductType",
     "SnowflakeMarketplaceTrialDetails",
-    "StripeBalanceTransaction",
-    "StripeBalanceTransactionFeeDetail",
+    "SnowflakeMeteringCharge",
+    "SnowflakeProviderUsageCharge",
     "StripeCustomer",
     "StripeCustomerAddress",
-    "StripeDispute",
-    "StripeError",
-    "StripePaymentIntent",
-    "StripePaymentIntentStatus",
     "StripePaymentMethod",
     "StripePaymentMethodBACSDebit",
     "StripePaymentMethodCard",
@@ -579,13 +798,100 @@ __all__ = [
     "StripeProduct",
     "StripeProductMarketingFeature",
     "StripeProductPackageDimensions",
-    "StripeRefund",
-    "StripeRefundDestinationDetails",
-    "StripeRefundDestinationDetailsCard",
-    "StripeRefundDestinationDetailsUSBankTransfer",
-    "StripeRefundStatus",
+    "StructsAwsDenialReason",
+    "StructsAwsMcpActionType",
+    "StructsBatchPreviewCosellReferralsRequest",
+    "StructsBiStrMap",
+    "StructsCommissionLifecycleAction",
+    "StructsCommissionLifecycleState",
+    "StructsCosellAOMirroringConfig",
+    "StructsCosellAceHubspotConfigInfo",
+    "StructsCosellAceSalesforceConfigInfo",
+    "StructsCosellAgentAccessMode",
+    "StructsCosellAgentConfigInfo",
+    "StructsCosellAgentCustomSkill",
+    "StructsCosellAgentIntegration",
+    "StructsCosellAgentKnowledgeBase",
+    "StructsCosellAgentMode",
+    "StructsCosellAutoShareConfig",
+    "StructsCosellAutoShareHubspotListConfig",
+    "StructsCosellAutoUpdateAccountCondition",
+    "StructsCosellAutoUpdateAccountConfig",
+    "StructsCosellAutoUpdateContactConfig",
+    "StructsCosellAutoUpdateOppCondition",
+    "StructsCosellAutoUpdateOppConfig",
+    "StructsCosellConfigInfo",
+    "StructsCosellFieldMapping",
+    "StructsCosellFillerConfigInfo",
+    "StructsCosellFillerFieldMappingInfo",
+    "StructsCosellMicrosoftHubspotConfigInfo",
+    "StructsCosellMicrosoftSalesforceConfigInfo",
+    "StructsCosellPairConfigInfo",
+    "StructsFundingApplicationFieldMappingConfigInfo",
+    "StructsFundingApplicationFieldMappingInfo",
+    "StructsFundingApplicationFieldMappingIssue",
+    "StructsFundingApplicationFieldMappingPreviewContextKey",
+    "StructsFundingApplicationFieldMappingPreviewRequest",
+    "StructsFundingApplicationFieldMappingPreviewResponse",
+    "StructsFundingApplicationFieldMappingPreviewResult",
+    "StructsFundingApplicationInfo",
+    "StructsGcpMarketplaceCotermAlignment",
+    "StructsGcpMarketplacePaymentRecurrence",
+    "StructsGcpOfferDataSource",
+    "StructsGcpRevenuePayout",
+    "StructsHubSpotListFilter",
+    "StructsHubspotListFilterBranch",
+    "StructsHubspotListFilterOption",
+    "StructsLeadInfo",
+    "StructsNavigationItemID",
+    "StructsPartnerConnectionSearchResult",
+    "StructsPredictQualityScoreRequest",
+    "StructsPredictQualityScoreResponse",
+    "StructsPredictedQualityScoreSnapshot",
+    "StructsQualityScoreDimension",
+    "StructsQualityScoreFix",
+    "StructsQualityScoreGateIssue",
+    "StructsQuotaUnit",
+    "StructsServiceID",
+    "StructsSugerAttributionRole",
+    "StructsSugerCommissionGuardrailReason",
+    "StructsSugerDealRole",
+    "StructsSugerRevenueShareModel",
+    "StructsSupportContentOperation",
+    "StructsValidateFundingApplicationRequest",
+    "StructsValidateFundingApplicationResponse",
+    "StructsValidateReferralFieldError",
+    "StructsValidateReferralRequest",
+    "StructsValidateReferralResponse",
+    "SugerAddress",
+    "SugerCoSellPartnerInput",
+    "SugerCollaborationContext",
+    "SugerCommissionPreview",
+    "SugerContact",
+    "SugerContacts",
+    "SugerCosellConversation",
+    "SugerCosellConversationSource",
+    "SugerCustomerContact",
+    "SugerCustomerInfo",
+    "SugerDealDetails",
+    "SugerDealRegistrationContact",
+    "SugerDealRegistrationDraft",
+    "SugerDealRegistrationSlackSource",
+    "SugerDealRegistrationSourceObject",
+    "SugerInvitedByInfo",
+    "SugerOnBehalfConfirmation",
+    "SugerOnBehalfConfirmationState",
+    "SugerOnBehalfRegistration",
+    "SugerOpportunity",
+    "SugerPartnerActionToken",
+    "SugerPartnerRecipientMode",
+    "SugerPublicRegistration",
+    "SugerRegistrationSource",
+    "SugerRevenueShareTerms",
+    "SugerTeamMember",
     "SupportTicket",
     "SupportTicketAttachment",
+    "SupportTicketAttachmentURL",
     "SupportTicketComment",
     "SupportTicketCommentDetail",
     "SupportTicketFrame",
@@ -595,17 +901,63 @@ __all__ = [
     "SupportTicketTaskType",
     "SupportTicketUser",
     "TemporalWorkflowAttr",
+    "ThirdPartySolution",
+    "ThirdPartySolutionLookupResponse",
     "TimeUnit",
     "TrackEvent",
     "TrackEventActionType",
     "TrialConfig",
-    "TriggerOnDemandEnrichmentResponse",
+    "TypesAceOpportunityV2",
+    "TypesBenefitAllocation",
+    "TypesBenefitApplication",
+    "TypesCustomerContact",
+    "TypesCustomerDetails",
+    "TypesCustomerInfo",
+    "TypesEngagementInvitation",
+    "TypesEngagementInvitationPayload",
+    "TypesEntitlement",
+    "TypesEntitlementValue",
+    "TypesGCPCustomerContact",
+    "TypesGCPMoney",
+    "TypesGCPOppoStage",
+    "TypesGCPOppoState",
+    "TypesGcpCosellAddress",
+    "TypesGcpCosellDate",
+    "TypesInsights",
+    "TypesIsvSolutionConnectInfo",
+    "TypesLeadAddress",
+    "TypesOpportunity",
+    "TypesOpportunityInfo",
+    "TypesOpportunityLine",
+    "TypesOpportunityTeamMember",
+    "TypesPartnerInfo",
+    "TypesPhoneNumber",
+    "TypesQualificationInfo",
+    "TypesRebateExtension",
+    "TypesReceiverAccount",
+    "TypesSalesCycle",
+    "TypesShortCode",
+    "TypesUsageAllocation",
+    "TypesUsageRecord",
+    "TypesUsageRecordResult",
+    "TypesUsageRecordResultStatus",
+    "TypesWinLossInfo",
+    "UnifiedCommit",
+    "UnifiedDimension",
+    "UnifiedPlan",
+    "UnifiedPriceResult",
+    "UnifiedTerm",
     "UniqueCountAggregationResult",
     "UpdateBillableMetricParams",
     "UpdateBuyerParams",
+    "UpdateContactTagsRequest",
+    "UpdateCreditWalletParam",
     "UpdateEntitlementPriceModelParams",
-    "UpdateInvoiceInfoRequest",
+    "UpdateOnboardingInfoParams",
     "UpdateProductParams",
+    "UpdateProductPriceRequest",
+    "UpdateProductPriceResponse",
+    "UpdateProductTargetingRequest",
     "UpdateSupportTicketRequest",
     "UsageAllocation",
     "UsageAllocationTag",
@@ -617,6 +969,7 @@ __all__ = [
     "UsageRecordAggregated",
     "UsageRecordGroupSource",
     "UsageRecordReportStatus",
+    "UserRole",
     "ValueType",
     "WorkExperience",
     "WorkloadEntitlement",
@@ -627,26 +980,22 @@ __all__ = [
 ]
 
 # import apis into sdk package
-from suger_sdk_python.api.ai_usage_api import AIUsageApi as AIUsageApi
 from suger_sdk_python.api.api_api import APIApi as APIApi
 from suger_sdk_python.api.auditing_api import AuditingApi as AuditingApi
-from suger_sdk_python.api.billing_api import BillingApi as BillingApi
 from suger_sdk_python.api.buyer_api import BuyerApi as BuyerApi
-from suger_sdk_python.api.crm_enrichment_api import CRMEnrichmentApi as CRMEnrichmentApi
-from suger_sdk_python.api.catalog_api import CatalogApi as CatalogApi
 from suger_sdk_python.api.contact_api import ContactApi as ContactApi
 from suger_sdk_python.api.cosell_api import CosellApi as CosellApi
 from suger_sdk_python.api.entitlement_api import EntitlementApi as EntitlementApi
+from suger_sdk_python.api.funding_api import FundingApi as FundingApi
 from suger_sdk_python.api.metering_api import MeteringApi as MeteringApi
 from suger_sdk_python.api.notification_api import NotificationApi as NotificationApi
 from suger_sdk_python.api.offer_api import OfferApi as OfferApi
+from suger_sdk_python.api.offer_set_api import OfferSetApi as OfferSetApi
 from suger_sdk_python.api.operation_api import OperationApi as OperationApi
+from suger_sdk_python.api.organization_api import OrganizationApi as OrganizationApi
 from suger_sdk_python.api.product_api import ProductApi as ProductApi
-from suger_sdk_python.api.quota_api import QuotaApi as QuotaApi
 from suger_sdk_python.api.report_api import ReportApi as ReportApi
-from suger_sdk_python.api.search_api import SearchApi as SearchApi
 from suger_sdk_python.api.support_api import SupportApi as SupportApi
-from suger_sdk_python.api.vendor_api import VendorApi as VendorApi
 
 # import ApiClient
 from suger_sdk_python.api_response import ApiResponse as ApiResponse
@@ -660,10 +1009,16 @@ from suger_sdk_python.exceptions import ApiAttributeError as ApiAttributeError
 from suger_sdk_python.exceptions import ApiException as ApiException
 
 # import models into sdk package
+from suger_sdk_python.models.ai_billing_config import AIBillingConfig as AIBillingConfig
+from suger_sdk_python.models.ai_billing_disabled_reason import AIBillingDisabledReason as AIBillingDisabledReason
+from suger_sdk_python.models.ai_config import AIConfig as AIConfig
+from suger_sdk_python.models.account_field_mapping import AccountFieldMapping as AccountFieldMapping
+from suger_sdk_python.models.account_info import AccountInfo as AccountInfo
 from suger_sdk_python.models.ace_event_bridge_event import AceEventBridgeEvent as AceEventBridgeEvent
 from suger_sdk_python.models.ace_event_bridge_event_detail import AceEventBridgeEventDetail as AceEventBridgeEventDetail
 from suger_sdk_python.models.ace_event_engagement_invitation import AceEventEngagementInvitation as AceEventEngagementInvitation
 from suger_sdk_python.models.ace_event_opportunity import AceEventOpportunity as AceEventOpportunity
+from suger_sdk_python.models.ace_opportunity import AceOpportunity as AceOpportunity
 from suger_sdk_python.models.add_entitlement_credit_params import AddEntitlementCreditParams as AddEntitlementCreditParams
 from suger_sdk_python.models.add_entitlement_credit_response import AddEntitlementCreditResponse as AddEntitlementCreditResponse
 from suger_sdk_python.models.adyen_buyer import AdyenBuyer as AdyenBuyer
@@ -687,16 +1042,19 @@ from suger_sdk_python.models.alibaba_marketplace_product_sku_modules import Alib
 from suger_sdk_python.models.alibaba_marketplace_product_sku_order_period import AlibabaMarketplaceProductSkuOrderPeriod as AlibabaMarketplaceProductSkuOrderPeriod
 from suger_sdk_python.models.alibaba_marketplace_product_sku_order_periods import AlibabaMarketplaceProductSkuOrderPeriods as AlibabaMarketplaceProductSkuOrderPeriods
 from suger_sdk_python.models.alibaba_marketplace_product_skus import AlibabaMarketplaceProductSkus as AlibabaMarketplaceProductSkus
+from suger_sdk_python.models.allowed_ai_integration import AllowedAIIntegration as AllowedAIIntegration
 from suger_sdk_python.models.approval_info import ApprovalInfo as ApprovalInfo
 from suger_sdk_python.models.approval_status import ApprovalStatus as ApprovalStatus
+from suger_sdk_python.models.attach_funding_application_file_request import AttachFundingApplicationFileRequest as AttachFundingApplicationFileRequest
 from suger_sdk_python.models.auditing_event import AuditingEvent as AuditingEvent
 from suger_sdk_python.models.auditing_event_priority import AuditingEventPriority as AuditingEventPriority
+from suger_sdk_python.models.auth_provider import AuthProvider as AuthProvider
 from suger_sdk_python.models.aws_account_identifier import AwsAccountIdentifier as AwsAccountIdentifier
+from suger_sdk_python.models.aws_billing_adjustment_info import AwsBillingAdjustmentInfo as AwsBillingAdjustmentInfo
+from suger_sdk_python.models.aws_buyer_contact import AwsBuyerContact as AwsBuyerContact
+from suger_sdk_python.models.aws_buyer_contact_result import AwsBuyerContactResult as AwsBuyerContactResult
 from suger_sdk_python.models.aws_channel_partner import AwsChannelPartner as AwsChannelPartner
-from suger_sdk_python.models.aws_invoice import AwsInvoice as AwsInvoice
-from suger_sdk_python.models.aws_invoice_line_item_detail import AwsInvoiceLineItemDetail as AwsInvoiceLineItemDetail
-from suger_sdk_python.models.aws_invoice_line_items import AwsInvoiceLineItems as AwsInvoiceLineItems
-from suger_sdk_python.models.aws_invoice_linked_account_allocation import AwsInvoiceLinkedAccountAllocation as AwsInvoiceLinkedAccountAllocation
+from suger_sdk_python.models.aws_end_time_behavior import AwsEndTimeBehavior as AwsEndTimeBehavior
 from suger_sdk_python.models.aws_marketplace_agreement_status import AwsMarketplaceAgreementStatus as AwsMarketplaceAgreementStatus
 from suger_sdk_python.models.aws_marketplace_agreement_v2 import AwsMarketplaceAgreementV2 as AwsMarketplaceAgreementV2
 from suger_sdk_python.models.aws_marketplace_buyer_account import AwsMarketplaceBuyerAccount as AwsMarketplaceBuyerAccount
@@ -707,6 +1065,7 @@ from suger_sdk_python.models.aws_marketplace_catalog_pricing_model import AwsMar
 from suger_sdk_python.models.aws_marketplace_catalog_pricing_term_rate_card import AwsMarketplaceCatalogPricingTermRateCard as AwsMarketplaceCatalogPricingTermRateCard
 from suger_sdk_python.models.aws_marketplace_catalog_pricing_term_rate_card_item import AwsMarketplaceCatalogPricingTermRateCardItem as AwsMarketplaceCatalogPricingTermRateCardItem
 from suger_sdk_python.models.aws_marketplace_catalog_pricing_term_rate_card_selector import AwsMarketplaceCatalogPricingTermRateCardSelector as AwsMarketplaceCatalogPricingTermRateCardSelector
+from suger_sdk_python.models.aws_marketplace_catalog_regional_price import AwsMarketplaceCatalogRegionalPrice as AwsMarketplaceCatalogRegionalPrice
 from suger_sdk_python.models.aws_marketplace_cppo_discount_type import AwsMarketplaceCppoDiscountType as AwsMarketplaceCppoDiscountType
 from suger_sdk_python.models.aws_marketplace_cppo_duration_type import AwsMarketplaceCppoDurationType as AwsMarketplaceCppoDurationType
 from suger_sdk_python.models.aws_marketplace_cppo_opportunity import AwsMarketplaceCppoOpportunity as AwsMarketplaceCppoOpportunity
@@ -720,6 +1079,7 @@ from suger_sdk_python.models.aws_marketplace_cppo_opportunity_term import AwsMar
 from suger_sdk_python.models.aws_marketplace_cppo_opportunity_term_type import AwsMarketplaceCppoOpportunityTermType as AwsMarketplaceCppoOpportunityTermType
 from suger_sdk_python.models.aws_marketplace_cppo_opportunity_upfront_price_grant import AwsMarketplaceCppoOpportunityUpfrontPriceGrant as AwsMarketplaceCppoOpportunityUpfrontPriceGrant
 from suger_sdk_python.models.aws_marketplace_event import AwsMarketplaceEvent as AwsMarketplaceEvent
+from suger_sdk_python.models.aws_marketplace_event_bridge_end_time_behavior import AwsMarketplaceEventBridgeEndTimeBehavior as AwsMarketplaceEventBridgeEndTimeBehavior
 from suger_sdk_python.models.aws_marketplace_event_bridge_event import AwsMarketplaceEventBridgeEvent as AwsMarketplaceEventBridgeEvent
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_account import AwsMarketplaceEventBridgeEventAccount as AwsMarketplaceEventBridgeEventAccount
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_agreement import AwsMarketplaceEventBridgeEventAgreement as AwsMarketplaceEventBridgeEventAgreement
@@ -727,15 +1087,19 @@ from suger_sdk_python.models.aws_marketplace_event_bridge_event_detail import Aw
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_license import AwsMarketplaceEventBridgeEventLicense as AwsMarketplaceEventBridgeEventLicense
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_offer import AwsMarketplaceEventBridgeEventOffer as AwsMarketplaceEventBridgeEventOffer
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_product import AwsMarketplaceEventBridgeEventProduct as AwsMarketplaceEventBridgeEventProduct
+from suger_sdk_python.models.aws_marketplace_event_bridge_event_renewal_summary import AwsMarketplaceEventBridgeEventRenewalSummary as AwsMarketplaceEventBridgeEventRenewalSummary
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_resale_authorization import AwsMarketplaceEventBridgeEventResaleAuthorization as AwsMarketplaceEventBridgeEventResaleAuthorization
 from suger_sdk_python.models.aws_marketplace_metering_batch_meter_usage_input import AwsMarketplaceMeteringBatchMeterUsageInput as AwsMarketplaceMeteringBatchMeterUsageInput
 from suger_sdk_python.models.aws_marketplace_metering_tag import AwsMarketplaceMeteringTag as AwsMarketplaceMeteringTag
 from suger_sdk_python.models.aws_marketplace_metering_usage_allocation import AwsMarketplaceMeteringUsageAllocation as AwsMarketplaceMeteringUsageAllocation
 from suger_sdk_python.models.aws_marketplace_metering_usage_record import AwsMarketplaceMeteringUsageRecord as AwsMarketplaceMeteringUsageRecord
+from suger_sdk_python.models.aws_marketplace_net_payment_term import AwsMarketplaceNetPaymentTerm as AwsMarketplaceNetPaymentTerm
 from suger_sdk_python.models.aws_marketplace_pre_existing_agreement import AwsMarketplacePreExistingAgreement as AwsMarketplacePreExistingAgreement
 from suger_sdk_python.models.aws_marketplace_product_visibility import AwsMarketplaceProductVisibility as AwsMarketplaceProductVisibility
 from suger_sdk_python.models.aws_marketplace_purchase_constraints import AwsMarketplacePurchaseConstraints as AwsMarketplacePurchaseConstraints
-from suger_sdk_python.models.aws_payment_transaction import AwsPaymentTransaction as AwsPaymentTransaction
+from suger_sdk_python.models.aws_marketplace_reseller_role import AwsMarketplaceResellerRole as AwsMarketplaceResellerRole
+from suger_sdk_python.models.aws_mcp_recommendation_action import AwsMcpRecommendationAction as AwsMcpRecommendationAction
+from suger_sdk_python.models.aws_percentage_range import AwsPercentageRange as AwsPercentageRange
 from suger_sdk_python.models.aws_product import AwsProduct as AwsProduct
 from suger_sdk_python.models.aws_product_additional_resource import AwsProductAdditionalResource as AwsProductAdditionalResource
 from suger_sdk_python.models.aws_product_delivery_option import AwsProductDeliveryOption as AwsProductDeliveryOption
@@ -744,13 +1108,23 @@ from suger_sdk_python.models.aws_product_delivery_option_api_endpoint_integratio
 from suger_sdk_python.models.aws_product_delivery_option_api_endpoint_schema import AwsProductDeliveryOptionApiEndpointSchema as AwsProductDeliveryOptionApiEndpointSchema
 from suger_sdk_python.models.aws_product_description import AwsProductDescription as AwsProductDescription
 from suger_sdk_python.models.aws_product_dimension import AwsProductDimension as AwsProductDimension
+from suger_sdk_python.models.aws_product_positive_targeting import AwsProductPositiveTargeting as AwsProductPositiveTargeting
 from suger_sdk_python.models.aws_product_promotional_resources import AwsProductPromotionalResources as AwsProductPromotionalResources
 from suger_sdk_python.models.aws_product_repository import AwsProductRepository as AwsProductRepository
 from suger_sdk_python.models.aws_product_signature_verification_key import AwsProductSignatureVerificationKey as AwsProductSignatureVerificationKey
 from suger_sdk_python.models.aws_product_support_information import AwsProductSupportInformation as AwsProductSupportInformation
+from suger_sdk_python.models.aws_product_targeting import AwsProductTargeting as AwsProductTargeting
 from suger_sdk_python.models.aws_product_version import AwsProductVersion as AwsProductVersion
 from suger_sdk_python.models.aws_product_video import AwsProductVideo as AwsProductVideo
+from suger_sdk_python.models.aws_renewal_adjust_uplift_input import AwsRenewalAdjustUpliftInput as AwsRenewalAdjustUpliftInput
+from suger_sdk_python.models.aws_renewal_adjusted_uplift import AwsRenewalAdjustedUplift as AwsRenewalAdjustedUplift
 from suger_sdk_python.models.aws_renewal_offer_type import AwsRenewalOfferType as AwsRenewalOfferType
+from suger_sdk_python.models.aws_renewal_price_increase import AwsRenewalPriceIncrease as AwsRenewalPriceIncrease
+from suger_sdk_python.models.aws_renewal_schedule_entry import AwsRenewalScheduleEntry as AwsRenewalScheduleEntry
+from suger_sdk_python.models.aws_renewal_summary import AwsRenewalSummary as AwsRenewalSummary
+from suger_sdk_python.models.aws_renewal_term import AwsRenewalTerm as AwsRenewalTerm
+from suger_sdk_python.models.aws_renewal_term_configuration import AwsRenewalTermConfiguration as AwsRenewalTermConfiguration
+from suger_sdk_python.models.aws_renewal_term_template import AwsRenewalTermTemplate as AwsRenewalTermTemplate
 from suger_sdk_python.models.aws_sns_subscription import AwsSnsSubscription as AwsSnsSubscription
 from suger_sdk_python.models.aws_sns_subscription_status import AwsSnsSubscriptionStatus as AwsSnsSubscriptionStatus
 from suger_sdk_python.models.azure_ad_identifier import AzureADIdentifier as AzureADIdentifier
@@ -764,7 +1138,9 @@ from suger_sdk_python.models.azure_localized_date_time import AzureLocalizedDate
 from suger_sdk_python.models.azure_localized_time_range import AzureLocalizedTimeRange as AzureLocalizedTimeRange
 from suger_sdk_python.models.azure_market import AzureMarket as AzureMarket
 from suger_sdk_python.models.azure_market_state import AzureMarketState as AzureMarketState
+from suger_sdk_python.models.azure_marketplace_cnab_reference import AzureMarketplaceCnabReference as AzureMarketplaceCnabReference
 from suger_sdk_python.models.azure_marketplace_contact import AzureMarketplaceContact as AzureMarketplaceContact
+from suger_sdk_python.models.azure_marketplace_container_plan_technical_configuration import AzureMarketplaceContainerPlanTechnicalConfiguration as AzureMarketplaceContainerPlanTechnicalConfiguration
 from suger_sdk_python.models.azure_marketplace_custom_amendment import AzureMarketplaceCustomAmendment as AzureMarketplaceCustomAmendment
 from suger_sdk_python.models.azure_marketplace_custom_amendment_tenant import AzureMarketplaceCustomAmendmentTenant as AzureMarketplaceCustomAmendmentTenant
 from suger_sdk_python.models.azure_marketplace_custom_amendment_tenant_manual_entry import AzureMarketplaceCustomAmendmentTenantManualEntry as AzureMarketplaceCustomAmendmentTenantManualEntry
@@ -814,6 +1190,7 @@ from suger_sdk_python.models.azure_marketplace_private_offer_acceptance_link imp
 from suger_sdk_python.models.azure_marketplace_private_offer_beneficiary import AzureMarketplacePrivateOfferBeneficiary as AzureMarketplacePrivateOfferBeneficiary
 from suger_sdk_python.models.azure_marketplace_private_offer_beneficiary_recipient import AzureMarketplacePrivateOfferBeneficiaryRecipient as AzureMarketplacePrivateOfferBeneficiaryRecipient
 from suger_sdk_python.models.azure_marketplace_private_offer_partner import AzureMarketplacePrivateOfferPartner as AzureMarketplacePrivateOfferPartner
+from suger_sdk_python.models.azure_marketplace_private_offer_plan_auto_activation_configuration import AzureMarketplacePrivateOfferPlanAutoActivationConfiguration as AzureMarketplacePrivateOfferPlanAutoActivationConfiguration
 from suger_sdk_python.models.azure_marketplace_private_offer_pricing import AzureMarketplacePrivateOfferPricing as AzureMarketplacePrivateOfferPricing
 from suger_sdk_python.models.azure_marketplace_private_offer_pricing_new_plan_details import AzureMarketplacePrivateOfferPricingNewPlanDetails as AzureMarketplacePrivateOfferPricingNewPlanDetails
 from suger_sdk_python.models.azure_marketplace_private_offer_promotion_reference import AzureMarketplacePrivateOfferPromotionReference as AzureMarketplacePrivateOfferPromotionReference
@@ -825,6 +1202,8 @@ from suger_sdk_python.models.azure_marketplace_product import AzureMarketplacePr
 from suger_sdk_python.models.azure_marketplace_product_resource import AzureMarketplaceProductResource as AzureMarketplaceProductResource
 from suger_sdk_python.models.azure_marketplace_product_type import AzureMarketplaceProductType as AzureMarketplaceProductType
 from suger_sdk_python.models.azure_marketplace_property import AzureMarketplaceProperty as AzureMarketplaceProperty
+from suger_sdk_python.models.azure_marketplace_resale_enabled_offer_authorization import AzureMarketplaceResaleEnabledOfferAuthorization as AzureMarketplaceResaleEnabledOfferAuthorization
+from suger_sdk_python.models.azure_marketplace_resale_enabled_offer_authorization_status import AzureMarketplaceResaleEnabledOfferAuthorizationStatus as AzureMarketplaceResaleEnabledOfferAuthorizationStatus
 from suger_sdk_python.models.azure_marketplace_reseller import AzureMarketplaceReseller as AzureMarketplaceReseller
 from suger_sdk_python.models.azure_marketplace_resource_lifecycle_state import AzureMarketplaceResourceLifecycleState as AzureMarketplaceResourceLifecycleState
 from suger_sdk_python.models.azure_marketplace_resource_target import AzureMarketplaceResourceTarget as AzureMarketplaceResourceTarget
@@ -833,6 +1212,7 @@ from suger_sdk_python.models.azure_marketplace_submission import AzureMarketplac
 from suger_sdk_python.models.azure_marketplace_subscription import AzureMarketplaceSubscription as AzureMarketplaceSubscription
 from suger_sdk_python.models.azure_marketplace_subscription_status import AzureMarketplaceSubscriptionStatus as AzureMarketplaceSubscriptionStatus
 from suger_sdk_python.models.azure_marketplace_term import AzureMarketplaceTerm as AzureMarketplaceTerm
+from suger_sdk_python.models.azure_marketplace_vm_plan_technical_configuration import AzureMarketplaceVMPlanTechnicalConfiguration as AzureMarketplaceVMPlanTechnicalConfiguration
 from suger_sdk_python.models.azure_marketplace_validation import AzureMarketplaceValidation as AzureMarketplaceValidation
 from suger_sdk_python.models.azure_marketplace_vm_price_property_item import AzureMarketplaceVmPricePropertyItem as AzureMarketplaceVmPricePropertyItem
 from suger_sdk_python.models.azure_pending_update_info import AzurePendingUpdateInfo as AzurePendingUpdateInfo
@@ -853,15 +1233,14 @@ from suger_sdk_python.models.azure_product_submission import AzureProductSubmiss
 from suger_sdk_python.models.azure_product_variant import AzureProductVariant as AzureProductVariant
 from suger_sdk_python.models.azure_product_variant_custom_meter import AzureProductVariantCustomMeter as AzureProductVariantCustomMeter
 from suger_sdk_python.models.azure_product_variant_price_schedule import AzureProductVariantPriceSchedule as AzureProductVariantPriceSchedule
+from suger_sdk_python.models.azure_product_variant_sub_type import AzureProductVariantSubType as AzureProductVariantSubType
 from suger_sdk_python.models.azure_product_variant_trial import AzureProductVariantTrial as AzureProductVariantTrial
 from suger_sdk_python.models.azure_term import AzureTerm as AzureTerm
 from suger_sdk_python.models.azure_type_value import AzureTypeValue as AzureTypeValue
+from suger_sdk_python.models.azure_vm_plan_sku import AzureVMPlanSku as AzureVMPlanSku
 from suger_sdk_python.models.azure_validation_result import AzureValidationResult as AzureValidationResult
 from suger_sdk_python.models.azure_variant_resource import AzureVariantResource as AzureVariantResource
 from suger_sdk_python.models.billable_dimension import BillableDimension as BillableDimension
-from suger_sdk_python.models.billable_dimension_fee_detail import BillableDimensionFeeDetail as BillableDimensionFeeDetail
-from suger_sdk_python.models.billable_dimension_price_model_detail import BillableDimensionPriceModelDetail as BillableDimensionPriceModelDetail
-from suger_sdk_python.models.billable_dimension_usage_daily_revenue import BillableDimensionUsageDailyRevenue as BillableDimensionUsageDailyRevenue
 from suger_sdk_python.models.billable_metric import BillableMetric as BillableMetric
 from suger_sdk_python.models.billable_metric_aggregation_type import BillableMetricAggregationType as BillableMetricAggregationType
 from suger_sdk_python.models.billable_metric_filter import BillableMetricFilter as BillableMetricFilter
@@ -874,16 +1253,9 @@ from suger_sdk_python.models.billing_addon_record import BillingAddonRecord as B
 from suger_sdk_python.models.billing_cycle import BillingCycle as BillingCycle
 from suger_sdk_python.models.billing_discount import BillingDiscount as BillingDiscount
 from suger_sdk_python.models.billing_discount_type import BillingDiscountType as BillingDiscountType
-from suger_sdk_python.models.billing_invoice import BillingInvoice as BillingInvoice
-from suger_sdk_python.models.billing_invoice_info import BillingInvoiceInfo as BillingInvoiceInfo
-from suger_sdk_python.models.billing_invoice_status import BillingInvoiceStatus as BillingInvoiceStatus
-from suger_sdk_python.models.billing_invoice_type import BillingInvoiceType as BillingInvoiceType
 from suger_sdk_python.models.billing_minimum_commit_scope import BillingMinimumCommitScope as BillingMinimumCommitScope
-from suger_sdk_python.models.billing_payment_installment_detail import BillingPaymentInstallmentDetail as BillingPaymentInstallmentDetail
-from suger_sdk_python.models.billing_payment_status import BillingPaymentStatus as BillingPaymentStatus
-from suger_sdk_python.models.billing_payment_transaction import BillingPaymentTransaction as BillingPaymentTransaction
-from suger_sdk_python.models.billing_payment_transaction_info import BillingPaymentTransactionInfo as BillingPaymentTransactionInfo
-from suger_sdk_python.models.billing_payment_transaction_type import BillingPaymentTransactionType as BillingPaymentTransactionType
+from suger_sdk_python.models.billing_refund_reason_code import BillingRefundReasonCode as BillingRefundReasonCode
+from suger_sdk_python.models.billing_refund_request_info import BillingRefundRequestInfo as BillingRefundRequestInfo
 from suger_sdk_python.models.billing_wallet import BillingWallet as BillingWallet
 from suger_sdk_python.models.billing_wallet_info import BillingWalletInfo as BillingWalletInfo
 from suger_sdk_python.models.billing_wallet_status import BillingWalletStatus as BillingWalletStatus
@@ -891,6 +1263,7 @@ from suger_sdk_python.models.billing_wallet_type import BillingWalletType as Bil
 from suger_sdk_python.models.buyer_info import BuyerInfo as BuyerInfo
 from suger_sdk_python.models.cancellation_schedule import CancellationSchedule as CancellationSchedule
 from suger_sdk_python.models.cancellation_schedule_type import CancellationScheduleType as CancellationScheduleType
+from suger_sdk_python.models.channel_type import ChannelType as ChannelType
 from suger_sdk_python.models.client_describe_instance_response_body import ClientDescribeInstanceResponseBody as ClientDescribeInstanceResponseBody
 from suger_sdk_python.models.client_describe_instance_response_body_modules import ClientDescribeInstanceResponseBodyModules as ClientDescribeInstanceResponseBodyModules
 from suger_sdk_python.models.client_describe_instance_response_body_modules_module import ClientDescribeInstanceResponseBodyModulesModule as ClientDescribeInstanceResponseBodyModulesModule
@@ -903,29 +1276,110 @@ from suger_sdk_python.models.client_describe_order_response_body import ClientDe
 from suger_sdk_python.models.client_describe_order_response_body_instance_ids import ClientDescribeOrderResponseBodyInstanceIds as ClientDescribeOrderResponseBodyInstanceIds
 from suger_sdk_python.models.client_describe_order_response_body_supplier_telephones import ClientDescribeOrderResponseBodySupplierTelephones as ClientDescribeOrderResponseBodySupplierTelephones
 from suger_sdk_python.models.client_push_metering_data_request_metering_data import ClientPushMeteringDataRequestMeteringData as ClientPushMeteringDataRequestMeteringData
+from suger_sdk_python.models.client_signup_page_config_info import ClientSignupPageConfigInfo as ClientSignupPageConfigInfo
+from suger_sdk_python.models.commission_lifecycle import CommissionLifecycle as CommissionLifecycle
+from suger_sdk_python.models.commission_lifecycle_entry import CommissionLifecycleEntry as CommissionLifecycleEntry
+from suger_sdk_python.models.commission_update_proposal import CommissionUpdateProposal as CommissionUpdateProposal
 from suger_sdk_python.models.commit_dimension import CommitDimension as CommitDimension
 from suger_sdk_python.models.commit_dimension_type import CommitDimensionType as CommitDimensionType
-from suger_sdk_python.models.commit_revenue_detail import CommitRevenueDetail as CommitRevenueDetail
 from suger_sdk_python.models.company import Company as Company
 from suger_sdk_python.models.company_contact import CompanyContact as CompanyContact
 from suger_sdk_python.models.company_contact_info import CompanyContactInfo as CompanyContactInfo
 from suger_sdk_python.models.company_info import CompanyInfo as CompanyInfo
 from suger_sdk_python.models.company_meta_info import CompanyMetaInfo as CompanyMetaInfo
 from suger_sdk_python.models.contact import Contact as Contact
+from suger_sdk_python.models.cosell_account_mapping_config import CosellAccountMappingConfig as CosellAccountMappingConfig
+from suger_sdk_python.models.cosell_action_referral import CosellActionReferral as CosellActionReferral
+from suger_sdk_python.models.cosell_actions_data import CosellActionsData as CosellActionsData
+from suger_sdk_python.models.cosell_agent_fund_request import CosellAgentFundRequest as CosellAgentFundRequest
+from suger_sdk_python.models.cosell_agent_lifecycle import CosellAgentLifecycle as CosellAgentLifecycle
+from suger_sdk_python.models.cosell_agent_proposal import CosellAgentProposal as CosellAgentProposal
+from suger_sdk_python.models.cosell_agent_proposal_kind import CosellAgentProposalKind as CosellAgentProposalKind
+from suger_sdk_python.models.cosell_agent_referral_state import CosellAgentReferralState as CosellAgentReferralState
+from suger_sdk_python.models.cosell_agent_rejection import CosellAgentRejection as CosellAgentRejection
+from suger_sdk_python.models.cosell_agent_run import CosellAgentRun as CosellAgentRun
+from suger_sdk_python.models.cosell_agent_run_snapshot import CosellAgentRunSnapshot as CosellAgentRunSnapshot
+from suger_sdk_python.models.cosell_agent_run_status import CosellAgentRunStatus as CosellAgentRunStatus
+from suger_sdk_python.models.cosell_agent_status_code import CosellAgentStatusCode as CosellAgentStatusCode
+from suger_sdk_python.models.cosell_closed_won_summary import CosellClosedWonSummary as CosellClosedWonSummary
+from suger_sdk_python.models.cosell_conversation_visibility import CosellConversationVisibility as CosellConversationVisibility
+from suger_sdk_python.models.cosell_dashboard_data import CosellDashboardData as CosellDashboardData
+from suger_sdk_python.models.cosell_duplicate_group import CosellDuplicateGroup as CosellDuplicateGroup
+from suger_sdk_python.models.cosell_duplicate_ref import CosellDuplicateRef as CosellDuplicateRef
+from suger_sdk_python.models.cosell_duplicate_summary import CosellDuplicateSummary as CosellDuplicateSummary
+from suger_sdk_python.models.cosell_failure_reason import CosellFailureReason as CosellFailureReason
+from suger_sdk_python.models.cosell_failure_ref import CosellFailureRef as CosellFailureRef
+from suger_sdk_python.models.cosell_intelligence_config_info import CosellIntelligenceConfigInfo as CosellIntelligenceConfigInfo
+from suger_sdk_python.models.cosell_lead_enrichment_config import CosellLeadEnrichmentConfig as CosellLeadEnrichmentConfig
+from suger_sdk_python.models.cosell_monthly_tcv import CosellMonthlyTCV as CosellMonthlyTCV
+from suger_sdk_python.models.cosell_monthly_trend import CosellMonthlyTrend as CosellMonthlyTrend
+from suger_sdk_python.models.cosell_overview import CosellOverview as CosellOverview
+from suger_sdk_python.models.cosell_partner_contact_metrics import CosellPartnerContactMetrics as CosellPartnerContactMetrics
+from suger_sdk_python.models.cosell_provider_count import CosellProviderCount as CosellProviderCount
+from suger_sdk_python.models.cosell_provider_metric import CosellProviderMetric as CosellProviderMetric
+from suger_sdk_python.models.cosell_revenue_metric import CosellRevenueMetric as CosellRevenueMetric
+from suger_sdk_python.models.cosell_tcvby_currency import CosellTCVByCurrency as CosellTCVByCurrency
+from suger_sdk_python.models.cosell_tcvby_month import CosellTCVByMonth as CosellTCVByMonth
+from suger_sdk_python.models.cosell_top_contact import CosellTopContact as CosellTopContact
+from suger_sdk_python.models.cosell_trend_bucket import CosellTrendBucket as CosellTrendBucket
+from suger_sdk_python.models.coselllead_direction import CosellleadDirection as CosellleadDirection
+from suger_sdk_python.models.coselllead_invitation_status import CosellleadInvitationStatus as CosellleadInvitationStatus
+from suger_sdk_python.models.coselllead_partner import CosellleadPartner as CosellleadPartner
+from suger_sdk_python.models.cosellreferral_direction import CosellreferralDirection as CosellreferralDirection
+from suger_sdk_python.models.cosellreferral_partner import CosellreferralPartner as CosellreferralPartner
+from suger_sdk_python.models.create_billing_refund_request_item import CreateBillingRefundRequestItem as CreateBillingRefundRequestItem
+from suger_sdk_python.models.create_billing_refund_requests_request import CreateBillingRefundRequestsRequest as CreateBillingRefundRequestsRequest
 from suger_sdk_python.models.create_buyer_params import CreateBuyerParams as CreateBuyerParams
+from suger_sdk_python.models.create_credit_wallet_param import CreateCreditWalletParam as CreateCreditWalletParam
 from suger_sdk_python.models.create_entitlement_params import CreateEntitlementParams as CreateEntitlementParams
+from suger_sdk_python.models.create_offer_set_params import CreateOfferSetParams as CreateOfferSetParams
+from suger_sdk_python.models.create_referral_request import CreateReferralRequest as CreateReferralRequest
 from suger_sdk_python.models.create_usage_record_group_params import CreateUsageRecordGroupParams as CreateUsageRecordGroupParams
+from suger_sdk_python.models.created_by_source import CreatedBySource as CreatedBySource
+from suger_sdk_python.models.crm_contact_sync_failure import CrmContactSyncFailure as CrmContactSyncFailure
+from suger_sdk_python.models.crm_contact_sync_failure_reason import CrmContactSyncFailureReason as CrmContactSyncFailureReason
+from suger_sdk_python.models.crm_field_option import CrmFieldOption as CrmFieldOption
+from suger_sdk_python.models.crm_field_recipient import CrmFieldRecipient as CrmFieldRecipient
+from suger_sdk_python.models.crm_source import CrmSource as CrmSource
+from suger_sdk_python.models.crud_list_base_response_auditing_event import CrudListBaseResponseAuditingEvent as CrudListBaseResponseAuditingEvent
+from suger_sdk_python.models.crud_list_base_response_orm_billing_refund_request import CrudListBaseResponseOrmBillingRefundRequest as CrudListBaseResponseOrmBillingRefundRequest
+from suger_sdk_python.models.crud_list_base_response_orm_entitlement_cancellation_request import CrudListBaseResponseOrmEntitlementCancellationRequest as CrudListBaseResponseOrmEntitlementCancellationRequest
+from suger_sdk_python.models.crud_list_base_response_orm_funding_application import CrudListBaseResponseOrmFundingApplication as CrudListBaseResponseOrmFundingApplication
+from suger_sdk_python.models.crud_list_base_response_orm_identity_buyer import CrudListBaseResponseOrmIdentityBuyer as CrudListBaseResponseOrmIdentityBuyer
+from suger_sdk_python.models.crud_list_base_response_orm_identity_contact import CrudListBaseResponseOrmIdentityContact as CrudListBaseResponseOrmIdentityContact
+from suger_sdk_python.models.crud_list_base_response_orm_product import CrudListBaseResponseOrmProduct as CrudListBaseResponseOrmProduct
+from suger_sdk_python.models.crud_list_base_response_orm_workload_entitlement import CrudListBaseResponseOrmWorkloadEntitlement as CrudListBaseResponseOrmWorkloadEntitlement
+from suger_sdk_python.models.crud_list_base_response_orm_workload_offer import CrudListBaseResponseOrmWorkloadOffer as CrudListBaseResponseOrmWorkloadOffer
+from suger_sdk_python.models.crud_list_base_response_orm_workload_offer_set import CrudListBaseResponseOrmWorkloadOfferSet as CrudListBaseResponseOrmWorkloadOfferSet
 from suger_sdk_python.models.database_sql_null_time import DatabaseSqlNullTime as DatabaseSqlNullTime
+from suger_sdk_python.models.deal_type import DealType as DealType
+from suger_sdk_python.models.dimension_tag_config import DimensionTagConfig as DimensionTagConfig
+from suger_sdk_python.models.discount_group_operator import DiscountGroupOperator as DiscountGroupOperator
 from suger_sdk_python.models.divide_entitlement_commit_params import DivideEntitlementCommitParams as DivideEntitlementCommitParams
+from suger_sdk_python.models.duplicate_open_referral import DuplicateOpenReferral as DuplicateOpenReferral
+from suger_sdk_python.models.email_notification_scope_event_config import EmailNotificationScopeEventConfig as EmailNotificationScopeEventConfig
 from suger_sdk_python.models.enrichment_data_status import EnrichmentDataStatus as EnrichmentDataStatus
+from suger_sdk_python.models.enrichment_input_source import EnrichmentInputSource as EnrichmentInputSource
+from suger_sdk_python.models.entitlement_cancellation_request_info import EntitlementCancellationRequestInfo as EntitlementCancellationRequestInfo
+from suger_sdk_python.models.entitlement_cancellation_request_input import EntitlementCancellationRequestInput as EntitlementCancellationRequestInput
+from suger_sdk_python.models.entitlement_cancellation_request_withdraw import EntitlementCancellationRequestWithdraw as EntitlementCancellationRequestWithdraw
 from suger_sdk_python.models.entitlement_info import EntitlementInfo as EntitlementInfo
 from suger_sdk_python.models.entitlement_status import EntitlementStatus as EntitlementStatus
 from suger_sdk_python.models.entitlement_term_info import EntitlementTermInfo as EntitlementTermInfo
 from suger_sdk_python.models.entitlement_term_type import EntitlementTermType as EntitlementTermType
+from suger_sdk_python.models.entity_field import EntityField as EntityField
+from suger_sdk_python.models.entity_field_option import EntityFieldOption as EntityFieldOption
+from suger_sdk_python.models.entity_field_recipient import EntityFieldRecipient as EntityFieldRecipient
 from suger_sdk_python.models.entity_type import EntityType as EntityType
 from suger_sdk_python.models.error_code import ErrorCode as ErrorCode
 from suger_sdk_python.models.error_response import ErrorResponse as ErrorResponse
 from suger_sdk_python.models.eula_type import EulaType as EulaType
+from suger_sdk_python.models.funding_application_cosell_agent_info import FundingApplicationCosellAgentInfo as FundingApplicationCosellAgentInfo
+from suger_sdk_python.models.funding_application_draft_response import FundingApplicationDraftResponse as FundingApplicationDraftResponse
+from suger_sdk_python.models.funding_benefit import FundingBenefit as FundingBenefit
+from suger_sdk_python.models.funding_card_option import FundingCardOption as FundingCardOption
+from suger_sdk_python.models.fundingapplication_partner import FundingapplicationPartner as FundingapplicationPartner
+from suger_sdk_python.models.gcp_opportunity import GCPOpportunity as GCPOpportunity
 from suger_sdk_python.models.gcp_agreement_document import GcpAgreementDocument as GcpAgreementDocument
 from suger_sdk_python.models.gcp_amount_constraint import GcpAmountConstraint as GcpAmountConstraint
 from suger_sdk_python.models.gcp_amount_unit import GcpAmountUnit as GcpAmountUnit
@@ -993,6 +1447,7 @@ from suger_sdk_python.models.gcp_marketplace_product_subscription_plan import Gc
 from suger_sdk_python.models.gcp_marketplace_product_support_spec import GcpMarketplaceProductSupportSpec as GcpMarketplaceProductSupportSpec
 from suger_sdk_python.models.gcp_marketplace_product_terms_spec import GcpMarketplaceProductTermsSpec as GcpMarketplaceProductTermsSpec
 from suger_sdk_python.models.gcp_marketplace_product_usage_fee import GcpMarketplaceProductUsageFee as GcpMarketplaceProductUsageFee
+from suger_sdk_python.models.gcp_marketplace_product_validation_summary import GcpMarketplaceProductValidationSummary as GcpMarketplaceProductValidationSummary
 from suger_sdk_python.models.gcp_marketplace_purchase_channel import GcpMarketplacePurchaseChannel as GcpMarketplacePurchaseChannel
 from suger_sdk_python.models.gcp_marketplace_reseller_info import GcpMarketplaceResellerInfo as GcpMarketplaceResellerInfo
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan import GcpMarketplaceResellerPrivateOfferPlan as GcpMarketplaceResellerPrivateOfferPlan
@@ -1011,6 +1466,7 @@ from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_price_m
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_price_model_template_fixed_price import GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplateFixedPrice as GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplateFixedPrice
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_price_model_template_overage import GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplateOverage as GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplateOverage
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_price_model_template_payg import GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplatePayg as GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplatePayg
+from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_replacement_metadata import GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata as GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_reuse_policy import GcpMarketplaceResellerPrivateOfferPlanReusePolicy as GcpMarketplaceResellerPrivateOfferPlanReusePolicy
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_state import GcpMarketplaceResellerPrivateOfferPlanState as GcpMarketplaceResellerPrivateOfferPlanState
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_state_transition import GcpMarketplaceResellerPrivateOfferPlanStateTransition as GcpMarketplaceResellerPrivateOfferPlanStateTransition
@@ -1018,6 +1474,7 @@ from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_state_t
 from suger_sdk_python.models.gcp_marketplace_revenue_share_change import GcpMarketplaceRevenueShareChange as GcpMarketplaceRevenueShareChange
 from suger_sdk_python.models.gcp_marketplace_revenue_share_type import GcpMarketplaceRevenueShareType as GcpMarketplaceRevenueShareType
 from suger_sdk_python.models.gcp_marketplace_revenue_share_value import GcpMarketplaceRevenueShareValue as GcpMarketplaceRevenueShareValue
+from suger_sdk_python.models.gcp_marketplace_standard_offer import GcpMarketplaceStandardOffer as GcpMarketplaceStandardOffer
 from suger_sdk_python.models.gcp_marketplace_start_policy import GcpMarketplaceStartPolicy as GcpMarketplaceStartPolicy
 from suger_sdk_python.models.gcp_marketplace_unstructured_document import GcpMarketplaceUnstructuredDocument as GcpMarketplaceUnstructuredDocument
 from suger_sdk_python.models.gcp_marketplace_usage_plan_price_model import GcpMarketplaceUsagePlanPriceModel as GcpMarketplaceUsagePlanPriceModel
@@ -1025,110 +1482,215 @@ from suger_sdk_python.models.gcp_marketplace_user_account import GcpMarketplaceU
 from suger_sdk_python.models.gcp_marketplace_user_account_approval import GcpMarketplaceUserAccountApproval as GcpMarketplaceUserAccountApproval
 from suger_sdk_python.models.gcp_marketplace_user_account_approval_state import GcpMarketplaceUserAccountApprovalState as GcpMarketplaceUserAccountApprovalState
 from suger_sdk_python.models.gcp_marketplace_user_account_state import GcpMarketplaceUserAccountState as GcpMarketplaceUserAccountState
+from suger_sdk_python.models.gcp_marketplace_user_label import GcpMarketplaceUserLabel as GcpMarketplaceUserLabel
+from suger_sdk_python.models.gcp_offer_sku_discount import GcpOfferSkuDiscount as GcpOfferSkuDiscount
 from suger_sdk_python.models.gcp_period_duration import GcpPeriodDuration as GcpPeriodDuration
 from suger_sdk_python.models.gcp_period_duration_unit import GcpPeriodDurationUnit as GcpPeriodDurationUnit
+from suger_sdk_python.models.gcp_previous_credit_balance_policy import GcpPreviousCreditBalancePolicy as GcpPreviousCreditBalancePolicy
 from suger_sdk_python.models.gcp_price_model_discount_template import GcpPriceModelDiscountTemplate as GcpPriceModelDiscountTemplate
 from suger_sdk_python.models.gcp_price_tier import GcpPriceTier as GcpPriceTier
 from suger_sdk_python.models.gcp_price_value import GcpPriceValue as GcpPriceValue
+from suger_sdk_python.models.gcp_private_offer_sku_discount import GcpPrivateOfferSkuDiscount as GcpPrivateOfferSkuDiscount
 from suger_sdk_python.models.gcp_user_info import GcpUserInfo as GcpUserInfo
-from suger_sdk_python.models.get_revenue_report_params import GetRevenueReportParams as GetRevenueReportParams
+from suger_sdk_python.models.get_organization_licenses_and_services_response import GetOrganizationLicensesAndServicesResponse as GetOrganizationLicensesAndServicesResponse
 from suger_sdk_python.models.github_com_alibabacloud_go_market20151101_v3_client_push_metering_data_request import GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest as GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest
 from suger_sdk_python.models.github_com_alibabacloud_go_market20151101_v3_client_push_metering_data_response_body import GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody as GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody
 from suger_sdk_python.models.github_com_alibabacloud_go_marketplaceintl20221230_client_push_metering_data_request import GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest as GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest
 from suger_sdk_python.models.github_com_alibabacloud_go_marketplaceintl20221230_client_push_metering_data_response_body import GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody as GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody
-from suger_sdk_python.models.github_com_aws_aws_sdk_go_v2_service_marketplaceentitlementservice_types_entitlement import GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement as GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement
-from suger_sdk_python.models.github_com_aws_aws_sdk_go_v2_service_marketplaceentitlementservice_types_entitlement_value import GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlementValue as GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlementValue
-from suger_sdk_python.models.github_com_aws_aws_sdk_go_v2_service_marketplacemetering_batch_meter_usage_output import GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput as GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput
 from suger_sdk_python.models.github_com_aws_aws_sdk_go_v2_service_marketplacemetering_types_tag import GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesTag as GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesTag
-from suger_sdk_python.models.github_com_aws_aws_sdk_go_v2_service_marketplacemetering_types_usage_allocation import GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageAllocation as GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageAllocation
-from suger_sdk_python.models.github_com_aws_aws_sdk_go_v2_service_marketplacemetering_types_usage_record import GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecord as GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecord
-from suger_sdk_python.models.github_com_aws_aws_sdk_go_v2_service_marketplacemetering_types_usage_record_result import GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResult as GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResult
-from suger_sdk_python.models.github_com_aws_aws_sdk_go_v2_service_marketplacemetering_types_usage_record_result_status import GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResultStatus as GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResultStatus
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_auditing_event import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent as GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_global_company import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany as GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_identity_buyer import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer as GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_identity_contact import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact as GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_marketplace_listing import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing as GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_product import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct as GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_workload_entitlement import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement as GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_workload_offer import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer as GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_billing_aws_billing_event import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent as GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_billing_azure_cma_revenue import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue as GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_billing_gcp_charge_usage import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage as GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_identity_api_client import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient as GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_update_entitlement_name_params import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams as GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_orm_global_company import GithubComSugerioMarketplaceServicePkgOrmGlobalCompany as GithubComSugerioMarketplaceServicePkgOrmGlobalCompany
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_orm_identity_buyer import GithubComSugerioMarketplaceServicePkgOrmIdentityBuyer as GithubComSugerioMarketplaceServicePkgOrmIdentityBuyer
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_orm_identity_contact import GithubComSugerioMarketplaceServicePkgOrmIdentityContact as GithubComSugerioMarketplaceServicePkgOrmIdentityContact
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_orm_marketplace_listing import GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing as GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_orm_notification_message import GithubComSugerioMarketplaceServicePkgOrmNotificationMessage as GithubComSugerioMarketplaceServicePkgOrmNotificationMessage
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_orm_notificationmessage_type import GithubComSugerioMarketplaceServicePkgOrmNotificationmessageType as GithubComSugerioMarketplaceServicePkgOrmNotificationmessageType
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_orm_product import GithubComSugerioMarketplaceServicePkgOrmProduct as GithubComSugerioMarketplaceServicePkgOrmProduct
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_orm_product_product_type import GithubComSugerioMarketplaceServicePkgOrmProductProductType as GithubComSugerioMarketplaceServicePkgOrmProductProductType
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_orm_workload_entitlement import GithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement as GithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_orm_workload_offer import GithubComSugerioMarketplaceServicePkgOrmWorkloadOffer as GithubComSugerioMarketplaceServicePkgOrmWorkloadOffer
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_search_tag import GithubComSugerioMarketplaceServicePkgSearchTag as GithubComSugerioMarketplaceServicePkgSearchTag
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_search_tag_type import GithubComSugerioMarketplaceServicePkgSearchTagType as GithubComSugerioMarketplaceServicePkgSearchTagType
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_structs_marketplace_listing_info import GithubComSugerioMarketplaceServicePkgStructsMarketplaceListingInfo as GithubComSugerioMarketplaceServicePkgStructsMarketplaceListingInfo
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_structs_offer_sub_status import GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus as GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_structs_partner_connection_search_result import GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult as GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_third_party_azure_sdk_marketplacemeteringv1_batch_usage_event_ok_response import GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse as GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_third_party_azure_sdk_marketplacemeteringv1_usage_batch_event_ok_message import GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageBatchEventOkMessage as GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageBatchEventOkMessage
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_third_party_azure_sdk_marketplacemeteringv1_usage_event_conflict_response import GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponse as GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponse
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_third_party_azure_sdk_marketplacemeteringv1_usage_event_conflict_response_additional_info import GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponseAdditionalInfo as GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponseAdditionalInfo
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_third_party_azure_sdk_marketplacemeteringv1_usage_event_ok_response import GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventOkResponse as GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventOkResponse
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_third_party_azure_sdk_marketplacemeteringv1_usage_event_status_enum import GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventStatusEnum as GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventStatusEnum
-from suger_sdk_python.models.group_by_interval import GroupByInterval as GroupByInterval
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_account import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesAccount as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesAccount
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_address import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesAddress as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesAddress
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_benefit_allocation_status import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitAllocationStatus as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitAllocationStatus
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_benefit_application_status import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitApplicationStatus as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitApplicationStatus
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_contact import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_customer import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_engagement_customer import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_engagement_member import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_expected_customer_spend import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_file_detail import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_fulfillment_type import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFulfillmentType as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFulfillmentType
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_lead_contact import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContact as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContact
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_lead_context import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_lead_customer import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadCustomer as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadCustomer
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_lead_insights import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInsights as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInsights
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_lead_interaction import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInteraction as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInteraction
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_lead_invitation_customer import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationCustomer as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationCustomer
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_lead_invitation_interaction import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationInteraction as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationInteraction
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_lead_invitation_payload import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_life_cycle import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLifeCycle as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLifeCycle
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_marketing import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesMarketing as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesMarketing
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_monetary_value import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesMonetaryValue as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesMonetaryValue
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_next_steps_history import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesNextStepsHistory as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesNextStepsHistory
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_opportunity_quality import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesOpportunityQuality as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesOpportunityQuality
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_project import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProject as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProject
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_project_details import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProjectDetails as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProjectDetails
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_prospecting_insights import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingInsights as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingInsights
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_prospecting_result import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_prospecting_result_aws import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResultAws as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResultAws
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_prospecting_result_customer import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResultCustomer as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResultCustomer
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_receiver import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesReceiver as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesReceiver
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_recommendation import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_related_entity_identifiers import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_software_revenue import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue
+from suger_sdk_python.models.hubspot_list import HubspotList as HubspotList
 from suger_sdk_python.models.identity_buyer import IdentityBuyer as IdentityBuyer
 from suger_sdk_python.models.identity_conctact_info import IdentityConctactInfo as IdentityConctactInfo
 from suger_sdk_python.models.identity_contact import IdentityContact as IdentityContact
-from suger_sdk_python.models.invoice_add_fixed_fee import InvoiceAddFixedFee as InvoiceAddFixedFee
-from suger_sdk_python.models.invoice_adjust_discount_by_dimension import InvoiceAdjustDiscountByDimension as InvoiceAdjustDiscountByDimension
-from suger_sdk_python.models.invoice_adjust_minimum_spend_by_dimension import InvoiceAdjustMinimumSpendByDimension as InvoiceAdjustMinimumSpendByDimension
-from suger_sdk_python.models.invoice_adjust_overall_discount import InvoiceAdjustOverallDiscount as InvoiceAdjustOverallDiscount
-from suger_sdk_python.models.invoice_adjust_overall_minimum_spend import InvoiceAdjustOverallMinimumSpend as InvoiceAdjustOverallMinimumSpend
+from suger_sdk_python.models.invitation_to_partner import InvitationToPartner as InvitationToPartner
+from suger_sdk_python.models.invite_partner_collaboration_request import InvitePartnerCollaborationRequest as InvitePartnerCollaborationRequest
 from suger_sdk_python.models.last_modified_by import LastModifiedBy as LastModifiedBy
+from suger_sdk_python.models.lead_enrichment_auto_share import LeadEnrichmentAutoShare as LeadEnrichmentAutoShare
+from suger_sdk_python.models.lead_enrichment_contact_selection import LeadEnrichmentContactSelection as LeadEnrichmentContactSelection
+from suger_sdk_python.models.lead_enrichment_field_mapping import LeadEnrichmentFieldMapping as LeadEnrichmentFieldMapping
+from suger_sdk_python.models.lib_billing_aws_billing_event import LibBillingAwsBillingEvent as LibBillingAwsBillingEvent
+from suger_sdk_python.models.lib_billing_azure_cma_revenue import LibBillingAzureCmaRevenue as LibBillingAzureCmaRevenue
+from suger_sdk_python.models.lib_billing_gcp_charge_usage import LibBillingGcpChargeUsage as LibBillingGcpChargeUsage
+from suger_sdk_python.models.lib_identity_api_client import LibIdentityApiClient as LibIdentityApiClient
+from suger_sdk_python.models.lib_identity_user import LibIdentityUser as LibIdentityUser
+from suger_sdk_python.models.lib_update_entitlement_name_params import LibUpdateEntitlementNameParams as LibUpdateEntitlementNameParams
+from suger_sdk_python.models.license_view import LicenseView as LicenseView
+from suger_sdk_python.models.list_cosell_referrals_response import ListCosellReferralsResponse as ListCosellReferralsResponse
 from suger_sdk_python.models.list_notification_events_response import ListNotificationEventsResponse as ListNotificationEventsResponse
 from suger_sdk_python.models.list_notification_messages_response import ListNotificationMessagesResponse as ListNotificationMessagesResponse
 from suger_sdk_python.models.list_operations_response import ListOperationsResponse as ListOperationsResponse
 from suger_sdk_python.models.list_operations_v2_request import ListOperationsV2Request as ListOperationsV2Request
-from suger_sdk_python.models.list_revenue_record_details_response import ListRevenueRecordDetailsResponse as ListRevenueRecordDetailsResponse
-from suger_sdk_python.models.list_revenue_records_response import ListRevenueRecordsResponse as ListRevenueRecordsResponse
+from suger_sdk_python.models.list_organizations_by_user_row import ListOrganizationsByUserRow as ListOrganizationsByUserRow
 from suger_sdk_python.models.list_support_tickets_response import ListSupportTicketsResponse as ListSupportTicketsResponse
 from suger_sdk_python.models.list_usage_metering_daily_records_response import ListUsageMeteringDailyRecordsResponse as ListUsageMeteringDailyRecordsResponse
 from suger_sdk_python.models.list_usage_record_groups_response import ListUsageRecordGroupsResponse as ListUsageRecordGroupsResponse
 from suger_sdk_python.models.list_usage_record_reports_response import ListUsageRecordReportsResponse as ListUsageRecordReportsResponse
+from suger_sdk_python.models.location_with_region import LocationWithRegion as LocationWithRegion
+from suger_sdk_python.models.marketplacemetering_batch_meter_usage_output import MarketplacemeteringBatchMeterUsageOutput as MarketplacemeteringBatchMeterUsageOutput
+from suger_sdk_python.models.marketplacemeteringv1_batch_usage_event_ok_response import Marketplacemeteringv1BatchUsageEventOkResponse as Marketplacemeteringv1BatchUsageEventOkResponse
+from suger_sdk_python.models.marketplacemeteringv1_usage_batch_event_ok_message import Marketplacemeteringv1UsageBatchEventOkMessage as Marketplacemeteringv1UsageBatchEventOkMessage
+from suger_sdk_python.models.marketplacemeteringv1_usage_event_conflict_response import Marketplacemeteringv1UsageEventConflictResponse as Marketplacemeteringv1UsageEventConflictResponse
+from suger_sdk_python.models.marketplacemeteringv1_usage_event_conflict_response_additional_info import Marketplacemeteringv1UsageEventConflictResponseAdditionalInfo as Marketplacemeteringv1UsageEventConflictResponseAdditionalInfo
+from suger_sdk_python.models.marketplacemeteringv1_usage_event_ok_response import Marketplacemeteringv1UsageEventOkResponse as Marketplacemeteringv1UsageEventOkResponse
+from suger_sdk_python.models.marketplacemeteringv1_usage_event_status_enum import Marketplacemeteringv1UsageEventStatusEnum as Marketplacemeteringv1UsageEventStatusEnum
 from suger_sdk_python.models.metering_dimension import MeteringDimension as MeteringDimension
 from suger_sdk_python.models.metering_usage_record import MeteringUsageRecord as MeteringUsageRecord
 from suger_sdk_python.models.metering_usage_record_group import MeteringUsageRecordGroup as MeteringUsageRecordGroup
-from suger_sdk_python.models.metering_usage_record_group_by_key import MeteringUsageRecordGroupByKey as MeteringUsageRecordGroupByKey
 from suger_sdk_python.models.metering_usage_record_group_meta_info import MeteringUsageRecordGroupMetaInfo as MeteringUsageRecordGroupMetaInfo
 from suger_sdk_python.models.metering_usage_record_report import MeteringUsageRecordReport as MeteringUsageRecordReport
 from suger_sdk_python.models.metering_usage_record_report_info import MeteringUsageRecordReportInfo as MeteringUsageRecordReportInfo
+from suger_sdk_python.models.microsoft_partner_referral import MicrosoftPartnerReferral as MicrosoftPartnerReferral
+from suger_sdk_python.models.microsoft_partner_referral_additional_requirements import MicrosoftPartnerReferralAdditionalRequirements as MicrosoftPartnerReferralAdditionalRequirements
+from suger_sdk_python.models.microsoft_partner_referral_address import MicrosoftPartnerReferralAddress as MicrosoftPartnerReferralAddress
+from suger_sdk_python.models.microsoft_partner_referral_consent import MicrosoftPartnerReferralConsent as MicrosoftPartnerReferralConsent
+from suger_sdk_python.models.microsoft_partner_referral_contact_preference import MicrosoftPartnerReferralContactPreference as MicrosoftPartnerReferralContactPreference
+from suger_sdk_python.models.microsoft_partner_referral_contract import MicrosoftPartnerReferralContract as MicrosoftPartnerReferralContract
+from suger_sdk_python.models.microsoft_partner_referral_detail import MicrosoftPartnerReferralDetail as MicrosoftPartnerReferralDetail
+from suger_sdk_python.models.microsoft_partner_referral_invite_context import MicrosoftPartnerReferralInviteContext as MicrosoftPartnerReferralInviteContext
+from suger_sdk_python.models.microsoft_partner_referral_invited_by_info import MicrosoftPartnerReferralInvitedByInfo as MicrosoftPartnerReferralInvitedByInfo
+from suger_sdk_python.models.microsoft_partner_referral_iot import MicrosoftPartnerReferralIot as MicrosoftPartnerReferralIot
+from suger_sdk_python.models.microsoft_partner_referral_link import MicrosoftPartnerReferralLink as MicrosoftPartnerReferralLink
+from suger_sdk_python.models.microsoft_partner_referral_link_info import MicrosoftPartnerReferralLinkInfo as MicrosoftPartnerReferralLinkInfo
+from suger_sdk_python.models.microsoft_partner_referral_person import MicrosoftPartnerReferralPerson as MicrosoftPartnerReferralPerson
+from suger_sdk_python.models.microsoft_partner_referral_profile import MicrosoftPartnerReferralProfile as MicrosoftPartnerReferralProfile
+from suger_sdk_python.models.microsoft_partner_referral_profile_id import MicrosoftPartnerReferralProfileId as MicrosoftPartnerReferralProfileId
+from suger_sdk_python.models.microsoft_partner_referral_qualification import MicrosoftPartnerReferralQualification as MicrosoftPartnerReferralQualification
+from suger_sdk_python.models.microsoft_partner_referral_requirement_attribute import MicrosoftPartnerReferralRequirementAttribute as MicrosoftPartnerReferralRequirementAttribute
+from suger_sdk_python.models.microsoft_partner_referral_requirements import MicrosoftPartnerReferralRequirements as MicrosoftPartnerReferralRequirements
+from suger_sdk_python.models.microsoft_partner_referral_solution import MicrosoftPartnerReferralSolution as MicrosoftPartnerReferralSolution
+from suger_sdk_python.models.microsoft_partner_referral_status import MicrosoftPartnerReferralStatus as MicrosoftPartnerReferralStatus
+from suger_sdk_python.models.microsoft_partner_referral_sub_status import MicrosoftPartnerReferralSubStatus as MicrosoftPartnerReferralSubStatus
+from suger_sdk_python.models.microsoft_partner_referral_tag import MicrosoftPartnerReferralTag as MicrosoftPartnerReferralTag
+from suger_sdk_python.models.microsoft_partner_referral_target import MicrosoftPartnerReferralTarget as MicrosoftPartnerReferralTarget
+from suger_sdk_python.models.microsoft_partner_referral_target_type import MicrosoftPartnerReferralTargetType as MicrosoftPartnerReferralTargetType
+from suger_sdk_python.models.microsoft_partner_referral_tracking_info import MicrosoftPartnerReferralTrackingInfo as MicrosoftPartnerReferralTrackingInfo
+from suger_sdk_python.models.microsoft_partner_referral_type import MicrosoftPartnerReferralType as MicrosoftPartnerReferralType
+from suger_sdk_python.models.microsoft_referral_set import MicrosoftReferralSet as MicrosoftReferralSet
+from suger_sdk_python.models.microsoft_solution import MicrosoftSolution as MicrosoftSolution
+from suger_sdk_python.models.microsoft_solution_identifier import MicrosoftSolutionIdentifier as MicrosoftSolutionIdentifier
+from suger_sdk_python.models.microsoft_solution_lookup_response import MicrosoftSolutionLookupResponse as MicrosoftSolutionLookupResponse
+from suger_sdk_python.models.monthly_engagement import MonthlyEngagement as MonthlyEngagement
 from suger_sdk_python.models.new_usage_record_group import NewUsageRecordGroup as NewUsageRecordGroup
 from suger_sdk_python.models.notification_channel import NotificationChannel as NotificationChannel
+from suger_sdk_python.models.notification_config_info import NotificationConfigInfo as NotificationConfigInfo
 from suger_sdk_python.models.notification_event import NotificationEvent as NotificationEvent
 from suger_sdk_python.models.notification_event_action import NotificationEventAction as NotificationEventAction
 from suger_sdk_python.models.notification_event_status import NotificationEventStatus as NotificationEventStatus
+from suger_sdk_python.models.notification_lease import NotificationLease as NotificationLease
 from suger_sdk_python.models.notification_message_info import NotificationMessageInfo as NotificationMessageInfo
+from suger_sdk_python.models.notification_scope import NotificationScope as NotificationScope
+from suger_sdk_python.models.notification_sender_provider import NotificationSenderProvider as NotificationSenderProvider
+from suger_sdk_python.models.notificationmessage_type import NotificationmessageType as NotificationmessageType
+from suger_sdk_python.models.offer_delivery_method import OfferDeliveryMethod as OfferDeliveryMethod
+from suger_sdk_python.models.offer_discount_group_application import OfferDiscountGroupApplication as OfferDiscountGroupApplication
+from suger_sdk_python.models.offer_discount_group_condition import OfferDiscountGroupCondition as OfferDiscountGroupCondition
+from suger_sdk_python.models.offer_discount_group_filter import OfferDiscountGroupFilter as OfferDiscountGroupFilter
+from suger_sdk_python.models.offer_field_mapping_config_info import OfferFieldMappingConfigInfo as OfferFieldMappingConfigInfo
+from suger_sdk_python.models.offer_filler_config_info import OfferFillerConfigInfo as OfferFillerConfigInfo
+from suger_sdk_python.models.offer_filler_crm_partner_config_info import OfferFillerCrmPartnerConfigInfo as OfferFillerCrmPartnerConfigInfo
+from suger_sdk_python.models.offer_filler_field_mapping_info import OfferFillerFieldMappingInfo as OfferFillerFieldMappingInfo
 from suger_sdk_python.models.offer_info import OfferInfo as OfferInfo
+from suger_sdk_python.models.offer_reference import OfferReference as OfferReference
+from suger_sdk_python.models.offer_set_info import OfferSetInfo as OfferSetInfo
+from suger_sdk_python.models.offer_set_status import OfferSetStatus as OfferSetStatus
 from suger_sdk_python.models.offer_status import OfferStatus as OfferStatus
+from suger_sdk_python.models.offer_sub_status import OfferSubStatus as OfferSubStatus
+from suger_sdk_python.models.offer_target_object import OfferTargetObject as OfferTargetObject
 from suger_sdk_python.models.offer_type import OfferType as OfferType
+from suger_sdk_python.models.offer_visibility import OfferVisibility as OfferVisibility
+from suger_sdk_python.models.onboarding_check import OnboardingCheck as OnboardingCheck
+from suger_sdk_python.models.onboarding_check_key import OnboardingCheckKey as OnboardingCheckKey
+from suger_sdk_python.models.onboarding_check_state import OnboardingCheckState as OnboardingCheckState
+from suger_sdk_python.models.onboarding_info import OnboardingInfo as OnboardingInfo
+from suger_sdk_python.models.onboarding_status import OnboardingStatus as OnboardingStatus
+from suger_sdk_python.models.onboarding_step import OnboardingStep as OnboardingStep
+from suger_sdk_python.models.onboarding_step_key import OnboardingStepKey as OnboardingStepKey
+from suger_sdk_python.models.onboarding_step_state import OnboardingStepState as OnboardingStepState
 from suger_sdk_python.models.operation import Operation as Operation
 from suger_sdk_python.models.operation_events_response import OperationEventsResponse as OperationEventsResponse
+from suger_sdk_python.models.operation_execution_details import OperationExecutionDetails as OperationExecutionDetails
 from suger_sdk_python.models.operation_filter import OperationFilter as OperationFilter
 from suger_sdk_python.models.operation_history_event import OperationHistoryEvent as OperationHistoryEvent
 from suger_sdk_python.models.operation_type import OperationType as OperationType
+from suger_sdk_python.models.opp_owner import OppOwner as OppOwner
+from suger_sdk_python.models.opportunity_field_mapping import OpportunityFieldMapping as OpportunityFieldMapping
+from suger_sdk_python.models.opportunity_info import OpportunityInfo as OpportunityInfo
+from suger_sdk_python.models.oracle_contact import OracleContact as OracleContact
+from suger_sdk_python.models.oracle_marketplace_buyer import OracleMarketplaceBuyer as OracleMarketplaceBuyer
+from suger_sdk_python.models.oracle_marketplace_offer import OracleMarketplaceOffer as OracleMarketplaceOffer
+from suger_sdk_python.models.oracle_marketplace_product import OracleMarketplaceProduct as OracleMarketplaceProduct
+from suger_sdk_python.models.oracle_metering_request import OracleMeteringRequest as OracleMeteringRequest
+from suger_sdk_python.models.oracle_metering_response import OracleMeteringResponse as OracleMeteringResponse
+from suger_sdk_python.models.oracle_offer_pricing import OracleOfferPricing as OracleOfferPricing
+from suger_sdk_python.models.oracle_offer_resource_bundle import OracleOfferResourceBundle as OracleOfferResourceBundle
+from suger_sdk_python.models.oracle_usage_record_submission import OracleUsageRecordSubmission as OracleUsageRecordSubmission
+from suger_sdk_python.models.organization_config_info import OrganizationConfigInfo as OrganizationConfigInfo
+from suger_sdk_python.models.organization_environment import OrganizationEnvironment as OrganizationEnvironment
+from suger_sdk_python.models.organization_info import OrganizationInfo as OrganizationInfo
+from suger_sdk_python.models.organization_service_view import OrganizationServiceView as OrganizationServiceView
+from suger_sdk_python.models.organization_type import OrganizationType as OrganizationType
 from suger_sdk_python.models.original_eula_info import OriginalEulaInfo as OriginalEulaInfo
+from suger_sdk_python.models.orm_billing_refund_request import OrmBillingRefundRequest as OrmBillingRefundRequest
+from suger_sdk_python.models.orm_cosell_lead import OrmCosellLead as OrmCosellLead
+from suger_sdk_python.models.orm_cosell_referral import OrmCosellReferral as OrmCosellReferral
+from suger_sdk_python.models.orm_entitlement_cancellation_request import OrmEntitlementCancellationRequest as OrmEntitlementCancellationRequest
+from suger_sdk_python.models.orm_funding_application import OrmFundingApplication as OrmFundingApplication
+from suger_sdk_python.models.orm_identity_buyer import OrmIdentityBuyer as OrmIdentityBuyer
+from suger_sdk_python.models.orm_identity_contact import OrmIdentityContact as OrmIdentityContact
+from suger_sdk_python.models.orm_notification_message import OrmNotificationMessage as OrmNotificationMessage
+from suger_sdk_python.models.orm_product import OrmProduct as OrmProduct
+from suger_sdk_python.models.orm_workload_entitlement import OrmWorkloadEntitlement as OrmWorkloadEntitlement
+from suger_sdk_python.models.orm_workload_offer import OrmWorkloadOffer as OrmWorkloadOffer
+from suger_sdk_python.models.orm_workload_offer_set import OrmWorkloadOfferSet as OrmWorkloadOfferSet
 from suger_sdk_python.models.partner import Partner as Partner
+from suger_sdk_python.models.partner_champion_contact import PartnerChampionContact as PartnerChampionContact
+from suger_sdk_python.models.partner_contact_collaboration_score import PartnerContactCollaborationScore as PartnerContactCollaborationScore
+from suger_sdk_python.models.partner_contact_info import PartnerContactInfo as PartnerContactInfo
+from suger_sdk_python.models.partner_contacts_response import PartnerContactsResponse as PartnerContactsResponse
 from suger_sdk_python.models.partner_service import PartnerService as PartnerService
 from suger_sdk_python.models.partner_usage_metering_config import PartnerUsageMeteringConfig as PartnerUsageMeteringConfig
+from suger_sdk_python.models.partnerapiv1_contract_term import Partnerapiv1ContractTerm as Partnerapiv1ContractTerm
 from suger_sdk_python.models.payment_config import PaymentConfig as PaymentConfig
 from suger_sdk_python.models.payment_installment import PaymentInstallment as PaymentInstallment
 from suger_sdk_python.models.payment_schedule_type import PaymentScheduleType as PaymentScheduleType
-from suger_sdk_python.models.pkg_handler_get_enrichment_progress_response import PkgHandlerGetEnrichmentProgressResponse as PkgHandlerGetEnrichmentProgressResponse
-from suger_sdk_python.models.pkg_handler_validate_query_request import PkgHandlerValidateQueryRequest as PkgHandlerValidateQueryRequest
-from suger_sdk_python.models.pkg_handler_validate_query_response import PkgHandlerValidateQueryResponse as PkgHandlerValidateQueryResponse
+from suger_sdk_python.models.pending_submission import PendingSubmission as PendingSubmission
+from suger_sdk_python.models.pre_check_cross_cloud_conflict_action import PreCheckCrossCloudConflictAction as PreCheckCrossCloudConflictAction
+from suger_sdk_python.models.pre_check_cross_cloud_conflict_info import PreCheckCrossCloudConflictInfo as PreCheckCrossCloudConflictInfo
+from suger_sdk_python.models.pre_check_cross_cloud_conflict_match_type import PreCheckCrossCloudConflictMatchType as PreCheckCrossCloudConflictMatchType
 from suger_sdk_python.models.price_model_basic import PriceModelBasic as PriceModelBasic
 from suger_sdk_python.models.price_model_bulk import PriceModelBulk as PriceModelBulk
 from suger_sdk_python.models.price_model_category import PriceModelCategory as PriceModelCategory
@@ -1142,25 +1704,39 @@ from suger_sdk_python.models.price_model_tiered_percentage import PriceModelTier
 from suger_sdk_python.models.price_model_tiered_percentage_config import PriceModelTieredPercentageConfig as PriceModelTieredPercentageConfig
 from suger_sdk_python.models.price_model_volume import PriceModelVolume as PriceModelVolume
 from suger_sdk_python.models.price_model_volume_config import PriceModelVolumeConfig as PriceModelVolumeConfig
+from suger_sdk_python.models.pricing_type import PricingType as PricingType
+from suger_sdk_python.models.private_offer_config_info import PrivateOfferConfigInfo as PrivateOfferConfigInfo
 from suger_sdk_python.models.private_offer_discount_type import PrivateOfferDiscountType as PrivateOfferDiscountType
+from suger_sdk_python.models.product_default_offer_values import ProductDefaultOfferValues as ProductDefaultOfferValues
 from suger_sdk_python.models.product_info import ProductInfo as ProductInfo
+from suger_sdk_python.models.product_product_type import ProductProductType as ProductProductType
+from suger_sdk_python.models.product_tag_config import ProductTagConfig as ProductTagConfig
+from suger_sdk_python.models.product_type import ProductType as ProductType
+from suger_sdk_python.models.professional_services_quota_period_view import ProfessionalServicesQuotaPeriodView as ProfessionalServicesQuotaPeriodView
+from suger_sdk_python.models.propose_cosell_referral_update_request import ProposeCosellReferralUpdateRequest as ProposeCosellReferralUpdateRequest
+from suger_sdk_python.models.readiness_notified_entry import ReadinessNotifiedEntry as ReadinessNotifiedEntry
+from suger_sdk_python.models.referral_funding_recommendation import ReferralFundingRecommendation as ReferralFundingRecommendation
+from suger_sdk_python.models.referral_info import ReferralInfo as ReferralInfo
+from suger_sdk_python.models.referral_meta_info import ReferralMetaInfo as ReferralMetaInfo
+from suger_sdk_python.models.refundable_invoice import RefundableInvoice as RefundableInvoice
+from suger_sdk_python.models.regional_rate import RegionalRate as RegionalRate
 from suger_sdk_python.models.revenue_billing_model import RevenueBillingModel as RevenueBillingModel
 from suger_sdk_python.models.revenue_channel import RevenueChannel as RevenueChannel
 from suger_sdk_python.models.revenue_record import RevenueRecord as RevenueRecord
-from suger_sdk_python.models.revenue_record_detail import RevenueRecordDetail as RevenueRecordDetail
 from suger_sdk_python.models.revenue_record_info import RevenueRecordInfo as RevenueRecordInfo
-from suger_sdk_python.models.revenue_report import RevenueReport as RevenueReport
-from suger_sdk_python.models.revenue_report_type import RevenueReportType as RevenueReportType
-from suger_sdk_python.models.search_response import SearchResponse as SearchResponse
-from suger_sdk_python.models.search_result_item import SearchResultItem as SearchResultItem
-from suger_sdk_python.models.service_marketplace_service_api_ai_usage_record import ServiceMarketplaceServiceApiAIUsageRecord as ServiceMarketplaceServiceApiAIUsageRecord
-from suger_sdk_python.models.service_marketplace_service_api_get_ai_usage_response import ServiceMarketplaceServiceApiGetAIUsageResponse as ServiceMarketplaceServiceApiGetAIUsageResponse
-from suger_sdk_python.models.service_marketplace_service_api_update_contact_tags_request import ServiceMarketplaceServiceApiUpdateContactTagsRequest as ServiceMarketplaceServiceApiUpdateContactTagsRequest
+from suger_sdk_python.models.revenue_record_tax_receipt import RevenueRecordTaxReceipt as RevenueRecordTaxReceipt
+from suger_sdk_python.models.role_group_option import RoleGroupOption as RoleGroupOption
+from suger_sdk_python.models.role_group_recipient import RoleGroupRecipient as RoleGroupRecipient
+from suger_sdk_python.models.sso_config_info import SSOConfigInfo as SSOConfigInfo
+from suger_sdk_python.models.sso_connection_info import SSOConnectionInfo as SSOConnectionInfo
+from suger_sdk_python.models.send_engagement_invitation_request import SendEngagementInvitationRequest as SendEngagementInvitationRequest
 from suger_sdk_python.models.servicecontrol_report_error import ServicecontrolReportError as ServicecontrolReportError
 from suger_sdk_python.models.servicecontrol_report_response import ServicecontrolReportResponse as ServicecontrolReportResponse
 from suger_sdk_python.models.servicecontrol_status import ServicecontrolStatus as ServicecontrolStatus
+from suger_sdk_python.models.shared_batch_create_cosell_referrals_request import SharedBatchCreateCosellReferralsRequest as SharedBatchCreateCosellReferralsRequest
 from suger_sdk_python.models.snowflake_marketplace_buyer import SnowflakeMarketplaceBuyer as SnowflakeMarketplaceBuyer
 from suger_sdk_python.models.snowflake_marketplace_offer import SnowflakeMarketplaceOffer as SnowflakeMarketplaceOffer
+from suger_sdk_python.models.snowflake_marketplace_offer_attachment import SnowflakeMarketplaceOfferAttachment as SnowflakeMarketplaceOfferAttachment
 from suger_sdk_python.models.snowflake_marketplace_offer_one_time_override import SnowflakeMarketplaceOfferOneTimeOverride as SnowflakeMarketplaceOfferOneTimeOverride
 from suger_sdk_python.models.snowflake_marketplace_offer_payment_terms import SnowflakeMarketplaceOfferPaymentTerms as SnowflakeMarketplaceOfferPaymentTerms
 from suger_sdk_python.models.snowflake_marketplace_offer_pricing_plan_details import SnowflakeMarketplaceOfferPricingPlanDetails as SnowflakeMarketplaceOfferPricingPlanDetails
@@ -1175,14 +1751,10 @@ from suger_sdk_python.models.snowflake_marketplace_product_metadata import Snowf
 from suger_sdk_python.models.snowflake_marketplace_product_pricing_plan import SnowflakeMarketplaceProductPricingPlan as SnowflakeMarketplaceProductPricingPlan
 from suger_sdk_python.models.snowflake_marketplace_product_type import SnowflakeMarketplaceProductType as SnowflakeMarketplaceProductType
 from suger_sdk_python.models.snowflake_marketplace_trial_details import SnowflakeMarketplaceTrialDetails as SnowflakeMarketplaceTrialDetails
-from suger_sdk_python.models.stripe_balance_transaction import StripeBalanceTransaction as StripeBalanceTransaction
-from suger_sdk_python.models.stripe_balance_transaction_fee_detail import StripeBalanceTransactionFeeDetail as StripeBalanceTransactionFeeDetail
+from suger_sdk_python.models.snowflake_metering_charge import SnowflakeMeteringCharge as SnowflakeMeteringCharge
+from suger_sdk_python.models.snowflake_provider_usage_charge import SnowflakeProviderUsageCharge as SnowflakeProviderUsageCharge
 from suger_sdk_python.models.stripe_customer import StripeCustomer as StripeCustomer
 from suger_sdk_python.models.stripe_customer_address import StripeCustomerAddress as StripeCustomerAddress
-from suger_sdk_python.models.stripe_dispute import StripeDispute as StripeDispute
-from suger_sdk_python.models.stripe_error import StripeError as StripeError
-from suger_sdk_python.models.stripe_payment_intent import StripePaymentIntent as StripePaymentIntent
-from suger_sdk_python.models.stripe_payment_intent_status import StripePaymentIntentStatus as StripePaymentIntentStatus
 from suger_sdk_python.models.stripe_payment_method import StripePaymentMethod as StripePaymentMethod
 from suger_sdk_python.models.stripe_payment_method_bacs_debit import StripePaymentMethodBACSDebit as StripePaymentMethodBACSDebit
 from suger_sdk_python.models.stripe_payment_method_card import StripePaymentMethodCard as StripePaymentMethodCard
@@ -1191,13 +1763,100 @@ from suger_sdk_python.models.stripe_payment_method_us_bank_account import Stripe
 from suger_sdk_python.models.stripe_product import StripeProduct as StripeProduct
 from suger_sdk_python.models.stripe_product_marketing_feature import StripeProductMarketingFeature as StripeProductMarketingFeature
 from suger_sdk_python.models.stripe_product_package_dimensions import StripeProductPackageDimensions as StripeProductPackageDimensions
-from suger_sdk_python.models.stripe_refund import StripeRefund as StripeRefund
-from suger_sdk_python.models.stripe_refund_destination_details import StripeRefundDestinationDetails as StripeRefundDestinationDetails
-from suger_sdk_python.models.stripe_refund_destination_details_card import StripeRefundDestinationDetailsCard as StripeRefundDestinationDetailsCard
-from suger_sdk_python.models.stripe_refund_destination_details_us_bank_transfer import StripeRefundDestinationDetailsUSBankTransfer as StripeRefundDestinationDetailsUSBankTransfer
-from suger_sdk_python.models.stripe_refund_status import StripeRefundStatus as StripeRefundStatus
+from suger_sdk_python.models.structs_aws_denial_reason import StructsAwsDenialReason as StructsAwsDenialReason
+from suger_sdk_python.models.structs_aws_mcp_action_type import StructsAwsMcpActionType as StructsAwsMcpActionType
+from suger_sdk_python.models.structs_batch_preview_cosell_referrals_request import StructsBatchPreviewCosellReferralsRequest as StructsBatchPreviewCosellReferralsRequest
+from suger_sdk_python.models.structs_bi_str_map import StructsBiStrMap as StructsBiStrMap
+from suger_sdk_python.models.structs_commission_lifecycle_action import StructsCommissionLifecycleAction as StructsCommissionLifecycleAction
+from suger_sdk_python.models.structs_commission_lifecycle_state import StructsCommissionLifecycleState as StructsCommissionLifecycleState
+from suger_sdk_python.models.structs_cosell_ao_mirroring_config import StructsCosellAOMirroringConfig as StructsCosellAOMirroringConfig
+from suger_sdk_python.models.structs_cosell_ace_hubspot_config_info import StructsCosellAceHubspotConfigInfo as StructsCosellAceHubspotConfigInfo
+from suger_sdk_python.models.structs_cosell_ace_salesforce_config_info import StructsCosellAceSalesforceConfigInfo as StructsCosellAceSalesforceConfigInfo
+from suger_sdk_python.models.structs_cosell_agent_access_mode import StructsCosellAgentAccessMode as StructsCosellAgentAccessMode
+from suger_sdk_python.models.structs_cosell_agent_config_info import StructsCosellAgentConfigInfo as StructsCosellAgentConfigInfo
+from suger_sdk_python.models.structs_cosell_agent_custom_skill import StructsCosellAgentCustomSkill as StructsCosellAgentCustomSkill
+from suger_sdk_python.models.structs_cosell_agent_integration import StructsCosellAgentIntegration as StructsCosellAgentIntegration
+from suger_sdk_python.models.structs_cosell_agent_knowledge_base import StructsCosellAgentKnowledgeBase as StructsCosellAgentKnowledgeBase
+from suger_sdk_python.models.structs_cosell_agent_mode import StructsCosellAgentMode as StructsCosellAgentMode
+from suger_sdk_python.models.structs_cosell_auto_share_config import StructsCosellAutoShareConfig as StructsCosellAutoShareConfig
+from suger_sdk_python.models.structs_cosell_auto_share_hubspot_list_config import StructsCosellAutoShareHubspotListConfig as StructsCosellAutoShareHubspotListConfig
+from suger_sdk_python.models.structs_cosell_auto_update_account_condition import StructsCosellAutoUpdateAccountCondition as StructsCosellAutoUpdateAccountCondition
+from suger_sdk_python.models.structs_cosell_auto_update_account_config import StructsCosellAutoUpdateAccountConfig as StructsCosellAutoUpdateAccountConfig
+from suger_sdk_python.models.structs_cosell_auto_update_contact_config import StructsCosellAutoUpdateContactConfig as StructsCosellAutoUpdateContactConfig
+from suger_sdk_python.models.structs_cosell_auto_update_opp_condition import StructsCosellAutoUpdateOppCondition as StructsCosellAutoUpdateOppCondition
+from suger_sdk_python.models.structs_cosell_auto_update_opp_config import StructsCosellAutoUpdateOppConfig as StructsCosellAutoUpdateOppConfig
+from suger_sdk_python.models.structs_cosell_config_info import StructsCosellConfigInfo as StructsCosellConfigInfo
+from suger_sdk_python.models.structs_cosell_field_mapping import StructsCosellFieldMapping as StructsCosellFieldMapping
+from suger_sdk_python.models.structs_cosell_filler_config_info import StructsCosellFillerConfigInfo as StructsCosellFillerConfigInfo
+from suger_sdk_python.models.structs_cosell_filler_field_mapping_info import StructsCosellFillerFieldMappingInfo as StructsCosellFillerFieldMappingInfo
+from suger_sdk_python.models.structs_cosell_microsoft_hubspot_config_info import StructsCosellMicrosoftHubspotConfigInfo as StructsCosellMicrosoftHubspotConfigInfo
+from suger_sdk_python.models.structs_cosell_microsoft_salesforce_config_info import StructsCosellMicrosoftSalesforceConfigInfo as StructsCosellMicrosoftSalesforceConfigInfo
+from suger_sdk_python.models.structs_cosell_pair_config_info import StructsCosellPairConfigInfo as StructsCosellPairConfigInfo
+from suger_sdk_python.models.structs_funding_application_field_mapping_config_info import StructsFundingApplicationFieldMappingConfigInfo as StructsFundingApplicationFieldMappingConfigInfo
+from suger_sdk_python.models.structs_funding_application_field_mapping_info import StructsFundingApplicationFieldMappingInfo as StructsFundingApplicationFieldMappingInfo
+from suger_sdk_python.models.structs_funding_application_field_mapping_issue import StructsFundingApplicationFieldMappingIssue as StructsFundingApplicationFieldMappingIssue
+from suger_sdk_python.models.structs_funding_application_field_mapping_preview_context_key import StructsFundingApplicationFieldMappingPreviewContextKey as StructsFundingApplicationFieldMappingPreviewContextKey
+from suger_sdk_python.models.structs_funding_application_field_mapping_preview_request import StructsFundingApplicationFieldMappingPreviewRequest as StructsFundingApplicationFieldMappingPreviewRequest
+from suger_sdk_python.models.structs_funding_application_field_mapping_preview_response import StructsFundingApplicationFieldMappingPreviewResponse as StructsFundingApplicationFieldMappingPreviewResponse
+from suger_sdk_python.models.structs_funding_application_field_mapping_preview_result import StructsFundingApplicationFieldMappingPreviewResult as StructsFundingApplicationFieldMappingPreviewResult
+from suger_sdk_python.models.structs_funding_application_info import StructsFundingApplicationInfo as StructsFundingApplicationInfo
+from suger_sdk_python.models.structs_gcp_marketplace_coterm_alignment import StructsGcpMarketplaceCotermAlignment as StructsGcpMarketplaceCotermAlignment
+from suger_sdk_python.models.structs_gcp_marketplace_payment_recurrence import StructsGcpMarketplacePaymentRecurrence as StructsGcpMarketplacePaymentRecurrence
+from suger_sdk_python.models.structs_gcp_offer_data_source import StructsGcpOfferDataSource as StructsGcpOfferDataSource
+from suger_sdk_python.models.structs_gcp_revenue_payout import StructsGcpRevenuePayout as StructsGcpRevenuePayout
+from suger_sdk_python.models.structs_hub_spot_list_filter import StructsHubSpotListFilter as StructsHubSpotListFilter
+from suger_sdk_python.models.structs_hubspot_list_filter_branch import StructsHubspotListFilterBranch as StructsHubspotListFilterBranch
+from suger_sdk_python.models.structs_hubspot_list_filter_option import StructsHubspotListFilterOption as StructsHubspotListFilterOption
+from suger_sdk_python.models.structs_lead_info import StructsLeadInfo as StructsLeadInfo
+from suger_sdk_python.models.structs_navigation_item_id import StructsNavigationItemID as StructsNavigationItemID
+from suger_sdk_python.models.structs_partner_connection_search_result import StructsPartnerConnectionSearchResult as StructsPartnerConnectionSearchResult
+from suger_sdk_python.models.structs_predict_quality_score_request import StructsPredictQualityScoreRequest as StructsPredictQualityScoreRequest
+from suger_sdk_python.models.structs_predict_quality_score_response import StructsPredictQualityScoreResponse as StructsPredictQualityScoreResponse
+from suger_sdk_python.models.structs_predicted_quality_score_snapshot import StructsPredictedQualityScoreSnapshot as StructsPredictedQualityScoreSnapshot
+from suger_sdk_python.models.structs_quality_score_dimension import StructsQualityScoreDimension as StructsQualityScoreDimension
+from suger_sdk_python.models.structs_quality_score_fix import StructsQualityScoreFix as StructsQualityScoreFix
+from suger_sdk_python.models.structs_quality_score_gate_issue import StructsQualityScoreGateIssue as StructsQualityScoreGateIssue
+from suger_sdk_python.models.structs_quota_unit import StructsQuotaUnit as StructsQuotaUnit
+from suger_sdk_python.models.structs_service_id import StructsServiceID as StructsServiceID
+from suger_sdk_python.models.structs_suger_attribution_role import StructsSugerAttributionRole as StructsSugerAttributionRole
+from suger_sdk_python.models.structs_suger_commission_guardrail_reason import StructsSugerCommissionGuardrailReason as StructsSugerCommissionGuardrailReason
+from suger_sdk_python.models.structs_suger_deal_role import StructsSugerDealRole as StructsSugerDealRole
+from suger_sdk_python.models.structs_suger_revenue_share_model import StructsSugerRevenueShareModel as StructsSugerRevenueShareModel
+from suger_sdk_python.models.structs_support_content_operation import StructsSupportContentOperation as StructsSupportContentOperation
+from suger_sdk_python.models.structs_validate_funding_application_request import StructsValidateFundingApplicationRequest as StructsValidateFundingApplicationRequest
+from suger_sdk_python.models.structs_validate_funding_application_response import StructsValidateFundingApplicationResponse as StructsValidateFundingApplicationResponse
+from suger_sdk_python.models.structs_validate_referral_field_error import StructsValidateReferralFieldError as StructsValidateReferralFieldError
+from suger_sdk_python.models.structs_validate_referral_request import StructsValidateReferralRequest as StructsValidateReferralRequest
+from suger_sdk_python.models.structs_validate_referral_response import StructsValidateReferralResponse as StructsValidateReferralResponse
+from suger_sdk_python.models.suger_address import SugerAddress as SugerAddress
+from suger_sdk_python.models.suger_co_sell_partner_input import SugerCoSellPartnerInput as SugerCoSellPartnerInput
+from suger_sdk_python.models.suger_collaboration_context import SugerCollaborationContext as SugerCollaborationContext
+from suger_sdk_python.models.suger_commission_preview import SugerCommissionPreview as SugerCommissionPreview
+from suger_sdk_python.models.suger_contact import SugerContact as SugerContact
+from suger_sdk_python.models.suger_contacts import SugerContacts as SugerContacts
+from suger_sdk_python.models.suger_cosell_conversation import SugerCosellConversation as SugerCosellConversation
+from suger_sdk_python.models.suger_cosell_conversation_source import SugerCosellConversationSource as SugerCosellConversationSource
+from suger_sdk_python.models.suger_customer_contact import SugerCustomerContact as SugerCustomerContact
+from suger_sdk_python.models.suger_customer_info import SugerCustomerInfo as SugerCustomerInfo
+from suger_sdk_python.models.suger_deal_details import SugerDealDetails as SugerDealDetails
+from suger_sdk_python.models.suger_deal_registration_contact import SugerDealRegistrationContact as SugerDealRegistrationContact
+from suger_sdk_python.models.suger_deal_registration_draft import SugerDealRegistrationDraft as SugerDealRegistrationDraft
+from suger_sdk_python.models.suger_deal_registration_slack_source import SugerDealRegistrationSlackSource as SugerDealRegistrationSlackSource
+from suger_sdk_python.models.suger_deal_registration_source_object import SugerDealRegistrationSourceObject as SugerDealRegistrationSourceObject
+from suger_sdk_python.models.suger_invited_by_info import SugerInvitedByInfo as SugerInvitedByInfo
+from suger_sdk_python.models.suger_on_behalf_confirmation import SugerOnBehalfConfirmation as SugerOnBehalfConfirmation
+from suger_sdk_python.models.suger_on_behalf_confirmation_state import SugerOnBehalfConfirmationState as SugerOnBehalfConfirmationState
+from suger_sdk_python.models.suger_on_behalf_registration import SugerOnBehalfRegistration as SugerOnBehalfRegistration
+from suger_sdk_python.models.suger_opportunity import SugerOpportunity as SugerOpportunity
+from suger_sdk_python.models.suger_partner_action_token import SugerPartnerActionToken as SugerPartnerActionToken
+from suger_sdk_python.models.suger_partner_recipient_mode import SugerPartnerRecipientMode as SugerPartnerRecipientMode
+from suger_sdk_python.models.suger_public_registration import SugerPublicRegistration as SugerPublicRegistration
+from suger_sdk_python.models.suger_registration_source import SugerRegistrationSource as SugerRegistrationSource
+from suger_sdk_python.models.suger_revenue_share_terms import SugerRevenueShareTerms as SugerRevenueShareTerms
+from suger_sdk_python.models.suger_team_member import SugerTeamMember as SugerTeamMember
 from suger_sdk_python.models.support_ticket import SupportTicket as SupportTicket
 from suger_sdk_python.models.support_ticket_attachment import SupportTicketAttachment as SupportTicketAttachment
+from suger_sdk_python.models.support_ticket_attachment_url import SupportTicketAttachmentURL as SupportTicketAttachmentURL
 from suger_sdk_python.models.support_ticket_comment import SupportTicketComment as SupportTicketComment
 from suger_sdk_python.models.support_ticket_comment_detail import SupportTicketCommentDetail as SupportTicketCommentDetail
 from suger_sdk_python.models.support_ticket_frame import SupportTicketFrame as SupportTicketFrame
@@ -1207,17 +1866,63 @@ from suger_sdk_python.models.support_ticket_status import SupportTicketStatus as
 from suger_sdk_python.models.support_ticket_task_type import SupportTicketTaskType as SupportTicketTaskType
 from suger_sdk_python.models.support_ticket_user import SupportTicketUser as SupportTicketUser
 from suger_sdk_python.models.temporal_workflow_attr import TemporalWorkflowAttr as TemporalWorkflowAttr
+from suger_sdk_python.models.third_party_solution import ThirdPartySolution as ThirdPartySolution
+from suger_sdk_python.models.third_party_solution_lookup_response import ThirdPartySolutionLookupResponse as ThirdPartySolutionLookupResponse
 from suger_sdk_python.models.time_unit import TimeUnit as TimeUnit
 from suger_sdk_python.models.track_event import TrackEvent as TrackEvent
 from suger_sdk_python.models.track_event_action_type import TrackEventActionType as TrackEventActionType
 from suger_sdk_python.models.trial_config import TrialConfig as TrialConfig
-from suger_sdk_python.models.trigger_on_demand_enrichment_response import TriggerOnDemandEnrichmentResponse as TriggerOnDemandEnrichmentResponse
+from suger_sdk_python.models.types_ace_opportunity_v2 import TypesAceOpportunityV2 as TypesAceOpportunityV2
+from suger_sdk_python.models.types_benefit_allocation import TypesBenefitAllocation as TypesBenefitAllocation
+from suger_sdk_python.models.types_benefit_application import TypesBenefitApplication as TypesBenefitApplication
+from suger_sdk_python.models.types_customer_contact import TypesCustomerContact as TypesCustomerContact
+from suger_sdk_python.models.types_customer_details import TypesCustomerDetails as TypesCustomerDetails
+from suger_sdk_python.models.types_customer_info import TypesCustomerInfo as TypesCustomerInfo
+from suger_sdk_python.models.types_engagement_invitation import TypesEngagementInvitation as TypesEngagementInvitation
+from suger_sdk_python.models.types_engagement_invitation_payload import TypesEngagementInvitationPayload as TypesEngagementInvitationPayload
+from suger_sdk_python.models.types_entitlement import TypesEntitlement as TypesEntitlement
+from suger_sdk_python.models.types_entitlement_value import TypesEntitlementValue as TypesEntitlementValue
+from suger_sdk_python.models.types_gcp_customer_contact import TypesGCPCustomerContact as TypesGCPCustomerContact
+from suger_sdk_python.models.types_gcp_money import TypesGCPMoney as TypesGCPMoney
+from suger_sdk_python.models.types_gcp_oppo_stage import TypesGCPOppoStage as TypesGCPOppoStage
+from suger_sdk_python.models.types_gcp_oppo_state import TypesGCPOppoState as TypesGCPOppoState
+from suger_sdk_python.models.types_gcp_cosell_address import TypesGcpCosellAddress as TypesGcpCosellAddress
+from suger_sdk_python.models.types_gcp_cosell_date import TypesGcpCosellDate as TypesGcpCosellDate
+from suger_sdk_python.models.types_insights import TypesInsights as TypesInsights
+from suger_sdk_python.models.types_isv_solution_connect_info import TypesIsvSolutionConnectInfo as TypesIsvSolutionConnectInfo
+from suger_sdk_python.models.types_lead_address import TypesLeadAddress as TypesLeadAddress
+from suger_sdk_python.models.types_opportunity import TypesOpportunity as TypesOpportunity
+from suger_sdk_python.models.types_opportunity_info import TypesOpportunityInfo as TypesOpportunityInfo
+from suger_sdk_python.models.types_opportunity_line import TypesOpportunityLine as TypesOpportunityLine
+from suger_sdk_python.models.types_opportunity_team_member import TypesOpportunityTeamMember as TypesOpportunityTeamMember
+from suger_sdk_python.models.types_partner_info import TypesPartnerInfo as TypesPartnerInfo
+from suger_sdk_python.models.types_phone_number import TypesPhoneNumber as TypesPhoneNumber
+from suger_sdk_python.models.types_qualification_info import TypesQualificationInfo as TypesQualificationInfo
+from suger_sdk_python.models.types_rebate_extension import TypesRebateExtension as TypesRebateExtension
+from suger_sdk_python.models.types_receiver_account import TypesReceiverAccount as TypesReceiverAccount
+from suger_sdk_python.models.types_sales_cycle import TypesSalesCycle as TypesSalesCycle
+from suger_sdk_python.models.types_short_code import TypesShortCode as TypesShortCode
+from suger_sdk_python.models.types_usage_allocation import TypesUsageAllocation as TypesUsageAllocation
+from suger_sdk_python.models.types_usage_record import TypesUsageRecord as TypesUsageRecord
+from suger_sdk_python.models.types_usage_record_result import TypesUsageRecordResult as TypesUsageRecordResult
+from suger_sdk_python.models.types_usage_record_result_status import TypesUsageRecordResultStatus as TypesUsageRecordResultStatus
+from suger_sdk_python.models.types_win_loss_info import TypesWinLossInfo as TypesWinLossInfo
+from suger_sdk_python.models.unified_commit import UnifiedCommit as UnifiedCommit
+from suger_sdk_python.models.unified_dimension import UnifiedDimension as UnifiedDimension
+from suger_sdk_python.models.unified_plan import UnifiedPlan as UnifiedPlan
+from suger_sdk_python.models.unified_price_result import UnifiedPriceResult as UnifiedPriceResult
+from suger_sdk_python.models.unified_term import UnifiedTerm as UnifiedTerm
 from suger_sdk_python.models.unique_count_aggregation_result import UniqueCountAggregationResult as UniqueCountAggregationResult
 from suger_sdk_python.models.update_billable_metric_params import UpdateBillableMetricParams as UpdateBillableMetricParams
 from suger_sdk_python.models.update_buyer_params import UpdateBuyerParams as UpdateBuyerParams
+from suger_sdk_python.models.update_contact_tags_request import UpdateContactTagsRequest as UpdateContactTagsRequest
+from suger_sdk_python.models.update_credit_wallet_param import UpdateCreditWalletParam as UpdateCreditWalletParam
 from suger_sdk_python.models.update_entitlement_price_model_params import UpdateEntitlementPriceModelParams as UpdateEntitlementPriceModelParams
-from suger_sdk_python.models.update_invoice_info_request import UpdateInvoiceInfoRequest as UpdateInvoiceInfoRequest
+from suger_sdk_python.models.update_onboarding_info_params import UpdateOnboardingInfoParams as UpdateOnboardingInfoParams
 from suger_sdk_python.models.update_product_params import UpdateProductParams as UpdateProductParams
+from suger_sdk_python.models.update_product_price_request import UpdateProductPriceRequest as UpdateProductPriceRequest
+from suger_sdk_python.models.update_product_price_response import UpdateProductPriceResponse as UpdateProductPriceResponse
+from suger_sdk_python.models.update_product_targeting_request import UpdateProductTargetingRequest as UpdateProductTargetingRequest
 from suger_sdk_python.models.update_support_ticket_request import UpdateSupportTicketRequest as UpdateSupportTicketRequest
 from suger_sdk_python.models.usage_allocation import UsageAllocation as UsageAllocation
 from suger_sdk_python.models.usage_allocation_tag import UsageAllocationTag as UsageAllocationTag
@@ -1229,6 +1934,7 @@ from suger_sdk_python.models.usage_metering_dimension_mapping_value import Usage
 from suger_sdk_python.models.usage_record_aggregated import UsageRecordAggregated as UsageRecordAggregated
 from suger_sdk_python.models.usage_record_group_source import UsageRecordGroupSource as UsageRecordGroupSource
 from suger_sdk_python.models.usage_record_report_status import UsageRecordReportStatus as UsageRecordReportStatus
+from suger_sdk_python.models.user_role import UserRole as UserRole
 from suger_sdk_python.models.value_type import ValueType as ValueType
 from suger_sdk_python.models.work_experience import WorkExperience as WorkExperience
 from suger_sdk_python.models.workload_entitlement import WorkloadEntitlement as WorkloadEntitlement

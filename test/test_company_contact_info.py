@@ -36,12 +36,16 @@ class TestCompanyContactInfo(unittest.TestCase):
         model = CompanyContactInfo()
         if include_optional:
             return CompanyContactInfo(
+                apollo_id = '',
+                is_primary = True,
+                seniority = '',
+                state = '',
                 work_experiences = [
                     suger_sdk_python.models.work_experience.WorkExperience(
                         current = True, 
-                        end_date = '', 
+                        end_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         organization_name = '', 
-                        start_date = '', 
+                        start_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         title = '', )
                     ]
             )

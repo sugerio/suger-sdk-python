@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 
 # **get_operation_v2**
-> Operation get_operation_v2(org_id, operation_id, run_id=run_id, has_children=has_children)
+> Operation get_operation_v2(org_id, operation_id, run_id=run_id, has_children=has_children, include_error_details=include_error_details)
 
 get operation details
 
@@ -51,10 +51,11 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     operation_id = 'operation_id_example' # str | Temporal Workflow ID
     run_id = 'run_id_example' # str | Temporal run ID of the workflow (optional)
     has_children = True # bool | Include data aggregated from all child workflows (1 level), default false (optional)
+    include_error_details = True # bool | Return the failure reason of a Failed, Terminated, TimedOut or Canceled operation in message, default false (optional)
 
     try:
         # get operation details
-        api_response = api_instance.get_operation_v2(org_id, operation_id, run_id=run_id, has_children=has_children)
+        api_response = api_instance.get_operation_v2(org_id, operation_id, run_id=run_id, has_children=has_children, include_error_details=include_error_details)
         print("The response of OperationApi->get_operation_v2:\n")
         pprint(api_response)
     except Exception as e:
@@ -72,6 +73,7 @@ Name | Type | Description  | Notes
  **operation_id** | **str**| Temporal Workflow ID | 
  **run_id** | **str**| Temporal run ID of the workflow | [optional] 
  **has_children** | **bool**| Include data aggregated from all child workflows (1 level), default false | [optional] 
+ **include_error_details** | **bool**| Return the failure reason of a Failed, Terminated, TimedOut or Canceled operation in message, default false | [optional] 
 
 ### Return type
 
@@ -184,7 +186,7 @@ Name | Type | Description  | Notes
 
 list operations with filters
 
-List or search Temporal workflow operations with flexible filter expressions.
+List or search workflow operations with filter expressions.
 
 ### Example
 

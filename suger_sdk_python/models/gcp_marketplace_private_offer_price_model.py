@@ -24,6 +24,7 @@ from suger_sdk_python.models.gcp_marketplace_private_offer_price_model_commitmen
 from suger_sdk_python.models.gcp_marketplace_private_offer_price_model_fixed import GcpMarketplacePrivateOfferPriceModelFixed
 from suger_sdk_python.models.gcp_marketplace_private_offer_price_model_overage import GcpMarketplacePrivateOfferPriceModelOverage
 from suger_sdk_python.models.gcp_marketplace_private_offer_price_model_payg import GcpMarketplacePrivateOfferPriceModelPayg
+from suger_sdk_python.models.gcp_previous_credit_balance_policy import GcpPreviousCreditBalancePolicy
 from suger_sdk_python.models.gcp_price_value import GcpPriceValue
 from typing import Optional, Set
 from typing_extensions import Self
@@ -38,7 +39,7 @@ class GcpMarketplacePrivateOfferPriceModel(BaseModel):
     one_time_credit: Optional[GcpPriceValue] = Field(default=None, description="The one time credit in amount of money", alias="oneTimeCredit")
     overage: Optional[GcpMarketplacePrivateOfferPriceModelOverage] = None
     payg: Optional[GcpMarketplacePrivateOfferPriceModelPayg] = Field(default=None, description="Pay as you go.")
-    previous_credit_balance_policy: Optional[StrictStr] = Field(default=None, description="such as \"PREVIOUS_CREDIT_BALANCE_POLICY_UNSPECIFIED\"", alias="previousCreditBalancePolicy")
+    previous_credit_balance_policy: Optional[GcpPreviousCreditBalancePolicy] = Field(default=None, description="What happens to the unused commitment balance and free credit carried from the prior installment when this one starts.", alias="previousCreditBalancePolicy")
     __properties: ClassVar[List[str]] = ["baseOffer", "commitment", "fixedPrice", "oneTimeCredit", "overage", "payg", "previousCreditBalancePolicy"]
 
     model_config = ConfigDict(

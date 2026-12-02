@@ -18,7 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.billable_dimension import BillableDimension
 from suger_sdk_python.models.commit_dimension import CommitDimension
@@ -29,7 +30,7 @@ class UpdateEntitlementPriceModelParams(BaseModel):
     """
     UpdateEntitlementPriceModelParams
     """ # noqa: E501
-    apply_time: Optional[StrictStr] = Field(default=None, alias="applyTime")
+    apply_time: Optional[datetime] = Field(default=None, alias="applyTime")
     billable_dimensions: Optional[List[BillableDimension]] = Field(default=None, alias="billableDimensions")
     commits: Optional[List[CommitDimension]] = None
     __properties: ClassVar[List[str]] = ["applyTime", "billableDimensions", "commits"]

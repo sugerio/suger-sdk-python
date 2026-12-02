@@ -18,11 +18,13 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.aws_marketplace_cppo_opportunity_negative_targeting import AwsMarketplaceCppoOpportunityNegativeTargeting
 from suger_sdk_python.models.aws_marketplace_cppo_opportunity_positive_targeting import AwsMarketplaceCppoOpportunityPositiveTargeting
 from suger_sdk_python.models.aws_marketplace_cppo_opportunity_rule_type import AwsMarketplaceCppoOpportunityRuleType
+from suger_sdk_python.models.aws_marketplace_reseller_role import AwsMarketplaceResellerRole
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,16 +32,17 @@ class AwsMarketplaceCppoOpportunityRule(BaseModel):
     """
     AwsMarketplaceCppoOpportunityRule
     """ # noqa: E501
-    availability_end_date: Optional[StrictStr] = Field(default=None, alias="AvailabilityEndDate")
+    availability_end_date: Optional[datetime] = Field(default=None, alias="AvailabilityEndDate")
     id: Optional[StrictStr] = Field(default=None, description="Output only.", alias="Id")
     negative_targeting: Optional[AwsMarketplaceCppoOpportunityNegativeTargeting] = Field(default=None, description="Negative targeting defines the criteria which any customer's profile should fulfill to be restricted to access the offer.", alias="NegativeTargeting")
     offers_max_quantity: Optional[StrictInt] = Field(default=None, alias="OffersMaxQuantity")
     positive_targeting: Optional[AwsMarketplaceCppoOpportunityPositiveTargeting] = Field(default=None, description="Positive targeting defines the criteria which any buyer's profile should fulfill in order to be allowed to access the offer.", alias="PositiveTargeting")
     reseller_account_id: Optional[StrictStr] = Field(default=None, alias="ResellerAccountId")
     reseller_legal_name: Optional[StrictStr] = Field(default=None, alias="ResellerLegalName")
+    reseller_role: Optional[AwsMarketplaceResellerRole] = Field(default=None, alias="ResellerRole")
     type: Optional[AwsMarketplaceCppoOpportunityRuleType] = Field(default=None, alias="Type")
     usage: Optional[StrictStr] = Field(default=None, alias="Usage")
-    __properties: ClassVar[List[str]] = ["AvailabilityEndDate", "Id", "NegativeTargeting", "OffersMaxQuantity", "PositiveTargeting", "ResellerAccountId", "ResellerLegalName", "Type", "Usage"]
+    __properties: ClassVar[List[str]] = ["AvailabilityEndDate", "Id", "NegativeTargeting", "OffersMaxQuantity", "PositiveTargeting", "ResellerAccountId", "ResellerLegalName", "ResellerRole", "Type", "Usage"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -105,6 +108,7 @@ class AwsMarketplaceCppoOpportunityRule(BaseModel):
             "PositiveTargeting": AwsMarketplaceCppoOpportunityPositiveTargeting.from_dict(obj["PositiveTargeting"]) if obj.get("PositiveTargeting") is not None else None,
             "ResellerAccountId": obj.get("ResellerAccountId"),
             "ResellerLegalName": obj.get("ResellerLegalName"),
+            "ResellerRole": obj.get("ResellerRole"),
             "Type": obj.get("Type"),
             "Usage": obj.get("Usage")
         })

@@ -27,10 +27,143 @@ class TestCosellApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
-    def test_org_org_id_cosell_partner_aws_search_partner_post(self) -> None:
-        """Test case for org_org_id_cosell_partner_aws_search_partner_post
+    def test_accept_lead(self) -> None:
+        """Test case for accept_lead
 
-        Search partner connections
+        Accept a co-sell lead invitation
+        """
+        pass
+
+    def test_azure_invite_partner_collaboration(self) -> None:
+        """Test case for azure_invite_partner_collaboration
+
+        Invite a partner to collaborate on an Azure referral (Azure only)
+        """
+        pass
+
+    def test_azure_microsoft_solution_lookup(self) -> None:
+        """Test case for azure_microsoft_solution_lookup
+
+        Search Microsoft first-party products for an Azure co-sell
+        """
+        pass
+
+    def test_azure_third_party_solution_lookup(self) -> None:
+        """Test case for azure_third_party_solution_lookup
+
+        Search third-party solutions for an Azure co-sell
+        """
+        pass
+
+    def test_batch_create_cosell_referrals(self) -> None:
+        """Test case for batch_create_cosell_referrals
+
+        Batch create co-sell referrals
+        """
+        pass
+
+    def test_batch_preview_cosell_referrals(self) -> None:
+        """Test case for batch_preview_cosell_referrals
+
+        Preview co-sell referrals mapped from CRM records
+        """
+        pass
+
+    def test_create_cosell_referral(self) -> None:
+        """Test case for create_cosell_referral
+
+        Create a co-sell referral (outbound)
+        """
+        pass
+
+    def test_get_cosell_dashboard(self) -> None:
+        """Test case for get_cosell_dashboard
+
+        Get co-sell dashboard / insights
+        """
+        pass
+
+    def test_get_cosell_referral(self) -> None:
+        """Test case for get_cosell_referral
+
+        Get a co-sell referral by ID
+        """
+        pass
+
+    def test_get_lead(self) -> None:
+        """Test case for get_lead
+
+        Get a co-sell lead by ID
+        """
+        pass
+
+    def test_get_partner_contacts(self) -> None:
+        """Test case for get_partner_contacts
+
+        List known partner contacts for a buyer company
+        """
+        pass
+
+    def test_get_referral_funding_recommendation(self) -> None:
+        """Test case for get_referral_funding_recommendation
+
+        Get a referral's AWS funding recommendation
+        """
+        pass
+
+    def test_list_cosell_referrals(self) -> None:
+        """Test case for list_cosell_referrals
+
+        List co-sell referrals (inbound + outbound)
+        """
+        pass
+
+    def test_list_leads(self) -> None:
+        """Test case for list_leads
+
+        List co-sell leads
+        """
+        pass
+
+    def test_predict_referral_quality_score(self) -> None:
+        """Test case for predict_referral_quality_score
+
+        predict AWS opportunity quality score
+        """
+        pass
+
+    def test_propose_cosell_referral_update(self) -> None:
+        """Test case for propose_cosell_referral_update
+
+        propose an AWS referral update for a person to approve
+        """
+        pass
+
+    def test_search_partner_connections(self) -> None:
+        """Test case for search_partner_connections
+
+        Search AWS connected partners by name
+        """
+        pass
+
+    def test_sync_single_referral(self) -> None:
+        """Test case for sync_single_referral
+
+        Sync a single co-sell referral with the partner / CRM
+        """
+        pass
+
+    def test_update_cosell_referral(self) -> None:
+        """Test case for update_cosell_referral
+
+        Update a co-sell referral (incl. status / stage transitions)
+        """
+        pass
+
+    def test_validate_referral(self) -> None:
+        """Test case for validate_referral
+
+        Dry-run validate a co-sell referral against partner schema
         """
         pass
 

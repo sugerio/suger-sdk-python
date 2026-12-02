@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Suger API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -20,7 +19,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictInt, StrictStr
 from typing import Optional
 from typing_extensions import Annotated
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_auditing_event import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent
+from suger_sdk_python.models.crud_list_base_response_auditing_event import CrudListBaseResponseAuditingEvent
 
 from suger_sdk_python.api_client import ApiClient, RequestSerialized
 from suger_sdk_python.api_response import ApiResponse
@@ -60,10 +59,10 @@ class AuditingApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent:
+    ) -> CrudListBaseResponseAuditingEvent:
         """query auditing events
 
-        Query auditing events with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query auditing events with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -110,7 +109,7 @@ class AuditingApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent",
+            '200': "CrudListBaseResponseAuditingEvent",
             '400': "str",
             '500': "str",
         }
@@ -145,10 +144,10 @@ class AuditingApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent]:
+    ) -> ApiResponse[CrudListBaseResponseAuditingEvent]:
         """query auditing events
 
-        Query auditing events with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query auditing events with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -195,7 +194,7 @@ class AuditingApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent",
+            '200': "CrudListBaseResponseAuditingEvent",
             '400': "str",
             '500': "str",
         }
@@ -233,7 +232,7 @@ class AuditingApi:
     ) -> RESTResponseType:
         """query auditing events
 
-        Query auditing events with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query auditing events with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -280,7 +279,7 @@ class AuditingApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent",
+            '200': "CrudListBaseResponseAuditingEvent",
             '400': "str",
             '500': "str",
         }

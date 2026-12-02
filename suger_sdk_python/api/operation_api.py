@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Suger API
 
@@ -11,6 +9,7 @@
 
     Do not edit the class manually.
 """  # noqa: E501
+
 
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -50,6 +49,7 @@ class OperationApi:
         operation_id: Annotated[StrictStr, Field(description="Temporal Workflow ID")],
         run_id: Annotated[Optional[StrictStr], Field(description="Temporal run ID of the workflow")] = None,
         has_children: Annotated[Optional[StrictBool], Field(description="Include data aggregated from all child workflows (1 level), default false")] = None,
+        include_error_details: Annotated[Optional[StrictBool], Field(description="Return the failure reason of a Failed, Terminated, TimedOut or Canceled operation in message, default false")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -75,6 +75,8 @@ class OperationApi:
         :type run_id: str
         :param has_children: Include data aggregated from all child workflows (1 level), default false
         :type has_children: bool
+        :param include_error_details: Return the failure reason of a Failed, Terminated, TimedOut or Canceled operation in message, default false
+        :type include_error_details: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -102,6 +104,7 @@ class OperationApi:
             operation_id=operation_id,
             run_id=run_id,
             has_children=has_children,
+            include_error_details=include_error_details,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -131,6 +134,7 @@ class OperationApi:
         operation_id: Annotated[StrictStr, Field(description="Temporal Workflow ID")],
         run_id: Annotated[Optional[StrictStr], Field(description="Temporal run ID of the workflow")] = None,
         has_children: Annotated[Optional[StrictBool], Field(description="Include data aggregated from all child workflows (1 level), default false")] = None,
+        include_error_details: Annotated[Optional[StrictBool], Field(description="Return the failure reason of a Failed, Terminated, TimedOut or Canceled operation in message, default false")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -156,6 +160,8 @@ class OperationApi:
         :type run_id: str
         :param has_children: Include data aggregated from all child workflows (1 level), default false
         :type has_children: bool
+        :param include_error_details: Return the failure reason of a Failed, Terminated, TimedOut or Canceled operation in message, default false
+        :type include_error_details: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -183,6 +189,7 @@ class OperationApi:
             operation_id=operation_id,
             run_id=run_id,
             has_children=has_children,
+            include_error_details=include_error_details,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -212,6 +219,7 @@ class OperationApi:
         operation_id: Annotated[StrictStr, Field(description="Temporal Workflow ID")],
         run_id: Annotated[Optional[StrictStr], Field(description="Temporal run ID of the workflow")] = None,
         has_children: Annotated[Optional[StrictBool], Field(description="Include data aggregated from all child workflows (1 level), default false")] = None,
+        include_error_details: Annotated[Optional[StrictBool], Field(description="Return the failure reason of a Failed, Terminated, TimedOut or Canceled operation in message, default false")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -237,6 +245,8 @@ class OperationApi:
         :type run_id: str
         :param has_children: Include data aggregated from all child workflows (1 level), default false
         :type has_children: bool
+        :param include_error_details: Return the failure reason of a Failed, Terminated, TimedOut or Canceled operation in message, default false
+        :type include_error_details: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -264,6 +274,7 @@ class OperationApi:
             operation_id=operation_id,
             run_id=run_id,
             has_children=has_children,
+            include_error_details=include_error_details,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -288,6 +299,7 @@ class OperationApi:
         operation_id,
         run_id,
         has_children,
+        include_error_details,
         _request_auth,
         _content_type,
         _headers,
@@ -321,6 +333,10 @@ class OperationApi:
         if has_children is not None:
             
             _query_params.append(('hasChildren', has_children))
+            
+        if include_error_details is not None:
+            
+            _query_params.append(('includeErrorDetails', include_error_details))
             
         # process the header parameters
         # process the form parameters
@@ -661,7 +677,7 @@ class OperationApi:
     ) -> ListOperationsResponse:
         """list operations with filters
 
-        List or search Temporal workflow operations with flexible filter expressions.
+        List or search workflow operations with filter expressions.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -734,7 +750,7 @@ class OperationApi:
     ) -> ApiResponse[ListOperationsResponse]:
         """list operations with filters
 
-        List or search Temporal workflow operations with flexible filter expressions.
+        List or search workflow operations with filter expressions.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -807,7 +823,7 @@ class OperationApi:
     ) -> RESTResponseType:
         """list operations with filters
 
-        List or search Temporal workflow operations with flexible filter expressions.
+        List or search workflow operations with filter expressions.
 
         :param org_id: Organization ID (required)
         :type org_id: str

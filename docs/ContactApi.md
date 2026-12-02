@@ -440,7 +440,7 @@ Name | Type | Description  | Notes
 
 list contacts
 
-List all contacts under the given organization. If contactIds parameter is provided, return only those specific contacts.
+List all contacts under the given organization. If contactIds parameter is provided, return only those specific contacts. Results come back in no particular order and this operation takes no sort parameter, so it cannot answer "top N by ..." questions; QueryContacts covers ordering, numeric comparisons, and the co-sell metric fields such as open pipeline.
 
 ### Example
 
@@ -476,7 +476,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     org_id = 'org_id_example' # str | Organization ID
     contact_ids = 'contact_ids_example' # str | Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs (optional)
     email_domain = 'email_domain_example' # str | Email domain to filter contacts (optional)
-    keyword = 'keyword_example' # str | the keyword string to search contacts by name or email (uses ORM for better performance) (optional)
+    keyword = 'keyword_example' # str | keyword to search contacts by name or email (optional)
     limit = 56 # int | List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided) (optional)
     offset = 56 # int | List pagination offset, default 0 (ignored when contactIds is provided) (optional)
 
@@ -499,7 +499,7 @@ Name | Type | Description  | Notes
  **org_id** | **str**| Organization ID | 
  **contact_ids** | **str**| Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs | [optional] 
  **email_domain** | **str**| Email domain to filter contacts | [optional] 
- **keyword** | **str**| the keyword string to search contacts by name or email (uses ORM for better performance) | [optional] 
+ **keyword** | **str**| keyword to search contacts by name or email | [optional] 
  **limit** | **int**| List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided) | [optional] 
  **offset** | **int**| List pagination offset, default 0 (ignored when contactIds is provided) | [optional] 
 
@@ -527,11 +527,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **query_contacts**
-> GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact query_contacts(org_id, page_size=page_size, page_number=page_number, q=q, s=s)
+> CrudListBaseResponseOrmIdentityContact query_contacts(org_id, page_size=page_size, page_number=page_number, qs=qs, q=q, ss=ss, s=s)
 
 query contacts
 
-Query contacts with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+Query contacts with filtering, sorting, and pagination using the CRUD query language. Use it to rank or narrow contacts by a stored value, such as the top 10 AWS sales reps by open pipeline. Filtering and sorting are applied across the whole result set before pagination, so page 1 holds the global top N. Filters go in q, with qs=json selecting a tree of {"operator","field","value"} nodes combined by and/or; operators include =, !=, >, >=, <, <=, between, in, like, ilike, contains, exists and is_null. Sorts go in s, with ss=json selecting [{"field":"...","direction":"DESC","type":"numeric","nullsLast":true}]. Set type=numeric when ordering by a number, so 1000000 orders above 72000, and nullsLast=true so contacts with no value for that field collect at the end in both directions. Set type=numeric only on a field that holds numbers: a numeric sort over text values is rejected with an invalid-input-syntax error, so order text fields with the default type=text. Cloud partner reps carry co-sell metrics under info.cosellPartnerMetrics: accountCount, inboundReferralCount, outboundReferralCount, closedWonCount, closedLostCount, successRate (win rate from 0 to 100), lastActiveTime, managedDomains, industries, plus pipeline and closedWonAmount. Those last two are objects keyed by currency, so address one currency per query, as in info.cosellPartnerMetrics.pipeline.USD; a contact whose pipeline is held in another currency will not match. A cloud partner rep is identified by the tags array, which carries "partner" together with one of "aws", "azure" or "gcp". The console's Cloud Contacts view narrows further to reps holding a cloud-provider email address, so include that clause to reproduce the same set of rows it shows. Worked example for the top 10 AWS reps by open pipeline: qs=json, q={"operator":"and","args":[{"operator":"contains","field":"tags","value":"partner"},{"operator":"contains","field":"tags","value":"aws"},{"operator":"ilike","field":"email_address","value":"@amazon."}]}, ss=json, s=[{"field":"info.cosellPartnerMetrics.pipeline.USD","direction":"DESC","type":"numeric","nullsLast":true}], page_size=10. ListContacts looks contacts up by keyword, email domain, or explicit IDs and returns them without ordering; ordering and the metric fields described above are available on this operation.
 
 ### Example
 
@@ -539,7 +539,7 @@ Query contacts with advanced filtering, sorting, and pagination using CRUD query
 
 ```python
 import suger_sdk_python
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_identity_contact import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact
+from suger_sdk_python.models.crud_list_base_response_orm_identity_contact import CrudListBaseResponseOrmIdentityContact
 from suger_sdk_python.rest import ApiException
 from pprint import pprint
 
@@ -567,12 +567,14 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     org_id = 'org_id_example' # str | Organization ID
     page_size = 56 # int | Number of items per page (default 20, max 1000) (optional)
     page_number = 56 # int | Page number (default 1) (optional)
-    q = 'q_example' # str | LISP-style filter expression (e.g., '(= name \\ (optional)
-    s = 's_example' # str | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name') (optional)
+    qs = 'qs_example' # str | Query style: 'json' or 'lisp' (default 'lisp') (optional)
+    q = 'q_example' # str | Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. (optional)
+    ss = 'ss_example' # str | Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express. (optional)
+    s = 's_example' # str | Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example. (optional)
 
     try:
         # query contacts
-        api_response = api_instance.query_contacts(org_id, page_size=page_size, page_number=page_number, q=q, s=s)
+        api_response = api_instance.query_contacts(org_id, page_size=page_size, page_number=page_number, qs=qs, q=q, ss=ss, s=s)
         print("The response of ContactApi->query_contacts:\n")
         pprint(api_response)
     except Exception as e:
@@ -589,12 +591,14 @@ Name | Type | Description  | Notes
  **org_id** | **str**| Organization ID | 
  **page_size** | **int**| Number of items per page (default 20, max 1000) | [optional] 
  **page_number** | **int**| Page number (default 1) | [optional] 
- **q** | **str**| LISP-style filter expression (e.g., &#39;(&#x3D; name \\ | [optional] 
- **s** | **str**| Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,name:asc&#39; or &#39;-creation_time,name&#39;) | [optional] 
+ **qs** | **str**| Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;) | [optional] 
+ **q** | **str**| Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. | [optional] 
+ **ss** | **str**| Sort style: &#39;json&#39; or &#39;simple&#39; (default &#39;simple&#39;). Use &#39;json&#39; to set type&#x3D;numeric and nullsLast, which the &#39;simple&#39; style cannot express. | [optional] 
+ **s** | **str**| Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation&#39;s description for a worked example. | [optional] 
 
 ### Return type
 
-[**GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact**](GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact.md)
+[**CrudListBaseResponseOrmIdentityContact**](CrudListBaseResponseOrmIdentityContact.md)
 
 ### Authorization
 
@@ -881,7 +885,7 @@ Update the tags for a contact. Tags must be alphabetic strings, max 10 character
 
 ```python
 import suger_sdk_python
-from suger_sdk_python.models.service_marketplace_service_api_update_contact_tags_request import ServiceMarketplaceServiceApiUpdateContactTagsRequest
+from suger_sdk_python.models.update_contact_tags_request import UpdateContactTagsRequest
 from suger_sdk_python.rest import ApiException
 from pprint import pprint
 
@@ -908,7 +912,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     api_instance = suger_sdk_python.ContactApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
     contact_id = 'contact_id_example' # str | Contact ID
-    data = suger_sdk_python.ServiceMarketplaceServiceApiUpdateContactTagsRequest() # ServiceMarketplaceServiceApiUpdateContactTagsRequest | Request Body
+    data = suger_sdk_python.UpdateContactTagsRequest() # UpdateContactTagsRequest | Request Body
 
     try:
         # update contact tags
@@ -928,7 +932,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**| Organization ID | 
  **contact_id** | **str**| Contact ID | 
- **data** | [**ServiceMarketplaceServiceApiUpdateContactTagsRequest**](ServiceMarketplaceServiceApiUpdateContactTagsRequest.md)| Request Body | 
+ **data** | [**UpdateContactTagsRequest**](UpdateContactTagsRequest.md)| Request Body | 
 
 ### Return type
 

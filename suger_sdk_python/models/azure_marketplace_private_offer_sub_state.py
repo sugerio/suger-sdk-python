@@ -30,6 +30,9 @@ class AzureMarketplacePrivateOfferSubState(str, Enum):
     AzureMarketplacePrivateOfferSubState_pendingAcceptance = 'pendingAcceptance'
     AzureMarketplacePrivateOfferSubState_accepted = 'accepted'
     AzureMarketplacePrivateOfferSubState_pendingPartnerAction = 'pendingPartnerAction'
+    AzureMarketplacePrivateOfferSubState_pendingPurchase = 'pendingPurchase'
+    AzureMarketplacePrivateOfferSubState_purchased = 'purchased'
+    AzureMarketplacePrivateOfferSubState_purchaseIncomplete = 'purchaseIncomplete'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from suger_sdk_python.models.snowflake_provider_usage_charge import SnowflakeProviderUsageCharge
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,9 +31,10 @@ class SnowflakeMarketplacePricingPlanUsageDetails(BaseModel):
     free_unit_kind: Optional[StrictStr] = None
     free_units: Optional[Union[StrictFloat, StrictInt]] = None
     max_fee: Optional[Union[StrictFloat, StrictInt]] = None
+    provider_usage_charges: Optional[List[SnowflakeProviderUsageCharge]] = Field(default=None, description="ProviderUsageCharges is the catalog of billable event types for a Connected App listing, reported via SYSTEM$CREATE_MARKETPLACE_CHARGE. Authored by the provider on the listing pricing plan; Suger reads it (it is never written back).")
     usage_unit_kind: Optional[StrictStr] = None
     usage_unit_price: Optional[Union[StrictFloat, StrictInt]] = None
-    __properties: ClassVar[List[str]] = ["free_unit_kind", "free_units", "max_fee", "usage_unit_kind", "usage_unit_price"]
+    __properties: ClassVar[List[str]] = ["free_unit_kind", "free_units", "max_fee", "provider_usage_charges", "usage_unit_kind", "usage_unit_price"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -73,6 +75,13 @@ class SnowflakeMarketplacePricingPlanUsageDetails(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in provider_usage_charges (list)
+        _items = []
+        if self.provider_usage_charges:
+            for _item_provider_usage_charges in self.provider_usage_charges:
+                if _item_provider_usage_charges:
+                    _items.append(_item_provider_usage_charges.to_dict())
+            _dict['provider_usage_charges'] = _items
         return _dict
 
     @classmethod
@@ -88,6 +97,7 @@ class SnowflakeMarketplacePricingPlanUsageDetails(BaseModel):
             "free_unit_kind": obj.get("free_unit_kind"),
             "free_units": obj.get("free_units"),
             "max_fee": obj.get("max_fee"),
+            "provider_usage_charges": [SnowflakeProviderUsageCharge.from_dict(_item) for _item in obj["provider_usage_charges"]] if obj.get("provider_usage_charges") is not None else None,
             "usage_unit_kind": obj.get("usage_unit_kind"),
             "usage_unit_price": obj.get("usage_unit_price")
         })

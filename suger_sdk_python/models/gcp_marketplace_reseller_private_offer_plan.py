@@ -33,6 +33,7 @@ from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_install
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_margin import GcpMarketplaceResellerPrivateOfferPlanMargin
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_metainfo import GcpMarketplaceResellerPrivateOfferPlanMetainfo
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_price_model_template import GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplate
+from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_replacement_metadata import GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_reuse_policy import GcpMarketplaceResellerPrivateOfferPlanReusePolicy
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_state import GcpMarketplaceResellerPrivateOfferPlanState
 from suger_sdk_python.models.gcp_marketplace_reseller_private_offer_plan_state_transition import GcpMarketplaceResellerPrivateOfferPlanStateTransition
@@ -62,7 +63,7 @@ class GcpMarketplaceResellerPrivateOfferPlan(BaseModel):
     payment_schedule: Optional[PaymentScheduleType] = Field(default=None, alias="paymentSchedule")
     price_model_template: Optional[GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplate] = Field(default=None, description="Nill if this reseller private offer plan has installmentTimelineTemplate (payment installments).", alias="priceModelTemplate")
     product_info: Optional[GcpMarketplaceProductInfo] = Field(default=None, alias="productInfo")
-    replacement_metadata: Optional[Dict[str, Any]] = Field(default=None, alias="replacementMetadata")
+    replacement_metadata: Optional[GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata] = Field(default=None, alias="replacementMetadata")
     resell_offer_template: Optional[StrictStr] = Field(default=None, description="in format of \"resellOfferTemplates/{resellOfferTemplateId}\"", alias="resellOfferTemplate")
     reseller_info: Optional[GcpMarketplaceResellerInfo] = Field(default=None, alias="resellerInfo")
     reuse_policy: Optional[GcpMarketplaceResellerPrivateOfferPlanReusePolicy] = Field(default=None, alias="reusePolicy")
@@ -148,6 +149,9 @@ class GcpMarketplaceResellerPrivateOfferPlan(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of product_info
         if self.product_info:
             _dict['productInfo'] = self.product_info.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of replacement_metadata
+        if self.replacement_metadata:
+            _dict['replacementMetadata'] = self.replacement_metadata.to_dict()
         # override the default output from pydantic by calling `to_dict()` of reseller_info
         if self.reseller_info:
             _dict['resellerInfo'] = self.reseller_info.to_dict()
@@ -190,7 +194,7 @@ class GcpMarketplaceResellerPrivateOfferPlan(BaseModel):
             "paymentSchedule": obj.get("paymentSchedule"),
             "priceModelTemplate": GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplate.from_dict(obj["priceModelTemplate"]) if obj.get("priceModelTemplate") is not None else None,
             "productInfo": GcpMarketplaceProductInfo.from_dict(obj["productInfo"]) if obj.get("productInfo") is not None else None,
-            "replacementMetadata": obj.get("replacementMetadata"),
+            "replacementMetadata": GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata.from_dict(obj["replacementMetadata"]) if obj.get("replacementMetadata") is not None else None,
             "resellOfferTemplate": obj.get("resellOfferTemplate"),
             "resellerInfo": GcpMarketplaceResellerInfo.from_dict(obj["resellerInfo"]) if obj.get("resellerInfo") is not None else None,
             "reusePolicy": obj.get("reusePolicy"),

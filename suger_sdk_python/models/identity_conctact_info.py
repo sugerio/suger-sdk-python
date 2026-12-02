@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.company_contact import CompanyContact
+from suger_sdk_python.models.cosell_partner_contact_metrics import CosellPartnerContactMetrics
 from suger_sdk_python.models.partner import Partner
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,12 +32,16 @@ class IdentityConctactInfo(BaseModel):
     """ # noqa: E501
     company_location: Optional[StrictStr] = Field(default=None, alias="companyLocation")
     company_name: Optional[StrictStr] = Field(default=None, alias="companyName")
+    cosell_partner_metrics: Optional[CosellPartnerContactMetrics] = Field(default=None, description="CosellPartnerMetrics holds computed metrics for partner contacts (AWS PDMs, Azure PMs, GCP contacts). Only populated for contacts with tags containing \"partner\".", alias="cosellPartnerMetrics")
     enriched_contact_info: Optional[CompanyContact] = Field(default=None, description="Enriched contact information from enrichment service", alias="enrichedContactInfo")
     last_modified_by: Optional[StrictStr] = Field(default=None, alias="lastModifiedBy")
     partner: Optional[Partner] = None
     phone_number: Optional[StrictStr] = Field(default=None, alias="phoneNumber")
     role: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["companyLocation", "companyName", "enrichedContactInfo", "lastModifiedBy", "partner", "phoneNumber", "role"]
+    salesforce_account_ids: Optional[List[StrictStr]] = Field(default=None, description="SalesforceAccountIDs and SalesforceOpportunityIDs are the Salesforce Accounts and Opportunities this contact was added to from that record's contact panel, which then lists them. Each CRM's records go under keys of their own.", alias="salesforceAccountIds")
+    salesforce_opportunity_ids: Optional[List[StrictStr]] = Field(default=None, alias="salesforceOpportunityIds")
+    sources: Optional[List[StrictStr]] = Field(default=None, description="Sources records how Suger learned of this contact (ContactSource* values). It is an append-only set: writers add a value only when absent through AddContactSource, a targeted jsonb_set on this key, and never replace or remove values. Unrelated to CosellPartnerMetrics.Source, which is a co-sell field.")
+    __properties: ClassVar[List[str]] = ["companyLocation", "companyName", "cosellPartnerMetrics", "enrichedContactInfo", "lastModifiedBy", "partner", "phoneNumber", "role", "salesforceAccountIds", "salesforceOpportunityIds", "sources"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -77,6 +82,9 @@ class IdentityConctactInfo(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of cosell_partner_metrics
+        if self.cosell_partner_metrics:
+            _dict['cosellPartnerMetrics'] = self.cosell_partner_metrics.to_dict()
         # override the default output from pydantic by calling `to_dict()` of enriched_contact_info
         if self.enriched_contact_info:
             _dict['enrichedContactInfo'] = self.enriched_contact_info.to_dict()
@@ -94,11 +102,15 @@ class IdentityConctactInfo(BaseModel):
         _obj = cls.model_validate({
             "companyLocation": obj.get("companyLocation"),
             "companyName": obj.get("companyName"),
+            "cosellPartnerMetrics": CosellPartnerContactMetrics.from_dict(obj["cosellPartnerMetrics"]) if obj.get("cosellPartnerMetrics") is not None else None,
             "enrichedContactInfo": CompanyContact.from_dict(obj["enrichedContactInfo"]) if obj.get("enrichedContactInfo") is not None else None,
             "lastModifiedBy": obj.get("lastModifiedBy"),
             "partner": obj.get("partner"),
             "phoneNumber": obj.get("phoneNumber"),
-            "role": obj.get("role")
+            "role": obj.get("role"),
+            "salesforceAccountIds": obj.get("salesforceAccountIds"),
+            "salesforceOpportunityIds": obj.get("salesforceOpportunityIds"),
+            "sources": obj.get("sources")
         })
         return _obj
 

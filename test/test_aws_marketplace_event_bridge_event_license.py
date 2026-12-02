@@ -36,7 +36,7 @@ class TestAwsMarketplaceEventBridgeEventLicense(unittest.TestCase):
         model = AwsMarketplaceEventBridgeEventLicense()
         if include_optional:
             return AwsMarketplaceEventBridgeEventLicense(
-                id = ''
+                arn = ''
             )
         else:
             return AwsMarketplaceEventBridgeEventLicense(

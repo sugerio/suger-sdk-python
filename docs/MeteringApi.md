@@ -784,7 +784,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_usage_record_groups**
-> ListUsageRecordGroupsResponse list_usage_record_groups(org_id, partner=partner, buyer_id=buyer_id, entitlement_id=entitlement_id, status=status, source=source, meta_info=meta_info, start_date=start_date, end_date=end_date, limit=limit, offset=offset)
+> ListUsageRecordGroupsResponse list_usage_record_groups(org_id, partner=partner, buyer_id=buyer_id, entitlement_id=entitlement_id, status=status, source=source, ids=ids, meta_info=meta_info, start_date=start_date, end_date=end_date, limit=limit, offset=offset)
 
 list usageRecordGroups
 
@@ -827,6 +827,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     entitlement_id = 'entitlement_id_example' # str | filter by entitlement ID, default no filter by entitlementId if not provided (optional)
     status = 'status_example' # str | The status of the usage record group, default no filter by status if not provided (optional)
     source = 'source_example' # str | The source of the usage record group, default no filter by source if not provided (optional)
+    ids = 'ids_example' # str | comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID (optional)
     meta_info = 'meta_info_example' # str | metaInfo filter (optional)
     start_date = 'start_date_example' # str | start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate (optional)
     end_date = 'end_date_example' # str | end date (UTC) in YYYY-MM-DD format, default is today (optional)
@@ -835,7 +836,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
 
     try:
         # list usageRecordGroups
-        api_response = api_instance.list_usage_record_groups(org_id, partner=partner, buyer_id=buyer_id, entitlement_id=entitlement_id, status=status, source=source, meta_info=meta_info, start_date=start_date, end_date=end_date, limit=limit, offset=offset)
+        api_response = api_instance.list_usage_record_groups(org_id, partner=partner, buyer_id=buyer_id, entitlement_id=entitlement_id, status=status, source=source, ids=ids, meta_info=meta_info, start_date=start_date, end_date=end_date, limit=limit, offset=offset)
         print("The response of MeteringApi->list_usage_record_groups:\n")
         pprint(api_response)
     except Exception as e:
@@ -855,6 +856,7 @@ Name | Type | Description  | Notes
  **entitlement_id** | **str**| filter by entitlement ID, default no filter by entitlementId if not provided | [optional] 
  **status** | **str**| The status of the usage record group, default no filter by status if not provided | [optional] 
  **source** | **str**| The source of the usage record group, default no filter by source if not provided | [optional] 
+ **ids** | **str**| comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID | [optional] 
  **meta_info** | **str**| metaInfo filter | [optional] 
  **start_date** | **str**| start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate | [optional] 
  **end_date** | **str**| end date (UTC) in YYYY-MM-DD format, default is today | [optional] 
@@ -984,7 +986,7 @@ Name | Type | Description  | Notes
 
 report usageRecordGroup
 
-It is recommended to provide the ID in the request body CreateUsageRecordGroupParams, so the report can be deduplicated. All duplicate report will return error code 409.
+Provide the ID in the request body CreateUsageRecordGroupParams so the report can be deduplicated. A report whose ID was already reported for the same entitlement in the last 15 days returns error code 409.
 
 ### Example
 
@@ -1061,6 +1063,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | OK |  -  |
 **400** | all the quantity of usage records are zero |  -  |
+**409** | usage record group already reported in the last 15 days |  -  |
 **500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1070,7 +1073,7 @@ Name | Type | Description  | Notes
 
 retry usageRecordGroup
 
-Retry the given UsageRecordGroup by setting from status "REPORT_FAILED" to "CREATED", and it will be ready for the next hourly report. Only usageRecordGroup with status "REPORT_FAILED" can be retried.
+Retry the given UsageRecordGroup by setting from status "REPORT_FAILED" to "CREATED", and it will be ready for the next hourly report. Only usageRecordGroup with status "REPORT_FAILED" that the next hourly report can still pick up (created in the last 13 days 22 hours, or 4 hours for Snowflake) can be retried. For an older one, report the usage again with a new usageRecordGroup ID.
 
 ### Example
 

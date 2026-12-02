@@ -18,13 +18,17 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_billing_aws_billing_event import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_billing_azure_cma_revenue import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_billing_gcp_charge_usage import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage
+from suger_sdk_python.models.aws_marketplace_net_payment_term import AwsMarketplaceNetPaymentTerm
+from suger_sdk_python.models.lib_billing_aws_billing_event import LibBillingAwsBillingEvent
+from suger_sdk_python.models.lib_billing_azure_cma_revenue import LibBillingAzureCmaRevenue
+from suger_sdk_python.models.lib_billing_gcp_charge_usage import LibBillingGcpChargeUsage
 from suger_sdk_python.models.revenue_billing_model import RevenueBillingModel
 from suger_sdk_python.models.revenue_channel import RevenueChannel
+from suger_sdk_python.models.revenue_record_tax_receipt import RevenueRecordTaxReceipt
+from suger_sdk_python.models.structs_gcp_revenue_payout import StructsGcpRevenuePayout
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -32,26 +36,56 @@ class RevenueRecordInfo(BaseModel):
     """
     RevenueRecordInfo
     """ # noqa: E501
-    aws_revenue_records: Optional[List[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent]] = Field(default=None, description="For raw revenue records in AWS Marketplace", alias="awsRevenueRecords")
-    azure_revenue_records: Optional[List[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue]] = Field(default=None, description="For raw revenue records in Azure Marketplace", alias="azureRevenueRecords")
+    aws_listing_fee_tax_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="AwsListingFeeTaxAmount is the net VAT AWS charges the seller on its listing fee. It is stored separately from ChannelFeeAmount and added only when a tax-inclusive marketplace charge is needed.", alias="awsListingFeeTaxAmount")
+    aws_net_payment_term: Optional[AwsMarketplaceNetPaymentTerm] = Field(default=None, description="AwsNetPaymentTerm is the buyer term for purchase records and the maximum for resale authorizations. Downstream offers store only their buyer term; revenue stores only the accepted buyer term, while the linked authorization retains its maximum.", alias="awsNetPaymentTerm")
+    aws_original_invoice_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="AWS original seller invoice including seller tax, before credits; nil means unavailable.", alias="awsOriginalInvoiceAmount")
+    aws_revenue_records: Optional[List[LibBillingAwsBillingEvent]] = Field(default=None, description="For raw revenue records in AWS Marketplace", alias="awsRevenueRecords")
+    azure_revenue_records: Optional[List[LibBillingAzureCmaRevenue]] = Field(default=None, description="For raw revenue records in Azure Marketplace", alias="azureRevenueRecords")
     bank_trace_id: Optional[StrictStr] = Field(default=None, description="The bank trace ID of the revenue record if applicable", alias="bankTraceId")
     billing_model: Optional[RevenueBillingModel] = Field(default=None, description="The billing model of the revenue record if applicable The value is one of the following: - SubscriptionBased: The revenue record is from a subscription or recurring commitment. - UsageBased: The revenue record is from a usage-based metering.", alias="billingModel")
+    cancellation_effective_date: Optional[StrictStr] = Field(default=None, description="CancellationEffectiveDate is the date a subscription was actually terminated (ISO 8601 date or date-time string). Used by the analytics waterfall churn rule (F30) to distinguish records that were active at a measurement date but later canceled — those still count toward starting ARR and contribute to churn. Empty string means no explicit cancellation date; downstream code falls back to recognition_trigger_date when payment_status=CANCELED.", alias="cancellationEffectiveDate")
     channel: Optional[RevenueChannel] = Field(default=None, description="The channel of revenue record.")
     chargebee_invoice_id: Optional[StrictStr] = Field(default=None, description="The Chargebee invoice ID for this revenue record if synced to Chargebee", alias="chargebeeInvoiceId")
     chargebee_payment_transaction_id: Optional[StrictStr] = Field(default=None, description="The Chargebee payment transaction ID for this revenue record if a payment was recorded in Chargebee", alias="chargebeePaymentTransactionId")
     chargebee_refund_transaction_id: Optional[StrictStr] = Field(default=None, description="The Chargebee refund transaction ID for this revenue record if a refund was recorded in Chargebee", alias="chargebeeRefundTransactionId")
+    create_notification_digest_id: Optional[StrictStr] = Field(default=None, description="Stable audited identity for the CREATE digest batch. It survives activity retries so a successful enqueue followed by an acknowledgement failure is deduplicated on replay.", alias="createNotificationDigestId")
+    create_notification_digest_pending: Optional[StrictBool] = Field(default=None, description="Whether this record still needs to be included in the human-channel CREATE digest after its invoice projection has completed successfully.", alias="createNotificationDigestPending")
+    create_notification_pending: Optional[StrictBool] = Field(default=None, description="Whether the per-record CREATE notification still needs to be delivered. Persisting this with the revenue row makes notification delivery retryable after a partially-completed sync.", alias="createNotificationPending")
     credit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The credit amount used in the revenue record.", alias="creditAmount")
+    crm_deal_name: Optional[StrictStr] = Field(default=None, description="Human-readable CRM deal/opportunity name for unbilled queue display.", alias="crmDealName")
+    crm_opportunity_id: Optional[StrictStr] = Field(default=None, description="Native CRM opportunity/deal identifier used for idempotent booking upsert and later cancellation/invoice matching.", alias="crmOpportunityId")
+    crm_partner: Optional[StrictStr] = Field(default=None, description="CRM source that produced a booking-stage revenue record. V1 CRM inbound stores booking facts here because billing.revenue_record remains the canonical lifecycle record and no separate CRM booking table exists.", alias="crmPartner")
+    crm_stage: Optional[StrictStr] = Field(default=None, description="Native CRM stage at the time Suger last polled the deal.", alias="crmStage")
+    deal_not_invoiced_alerted_at: Optional[StrictStr] = Field(default=None, description="DealNotInvoicedAlertedAt is the RFC3339 timestamp of the last fired DEAL_NOT_INVOICED alert for this record (D07 durable dedup). Prevents the alert from re-firing daily for the same long-unbilled deal — the alert fires once, then suppressed until manually cleared.", alias="dealNotInvoicedAlertedAt")
     disbursement_billing_event_id: Optional[StrictStr] = Field(default=None, description="The disbursement ID of the revenue record if applicable", alias="disbursementBillingEventId")
     disbursement_notification_sent: Optional[StrictBool] = Field(default=None, description="Whether the disbursement notification has been sent to the seller/ISV.", alias="disbursementNotificationSent")
+    disbursement_reference_number: Optional[StrictStr] = Field(default=None, description="The disbursement reference number generated by AWS upon creating each disbursement request. It can be used to correlate seller bank-provided deposit notifications and reports to invoices in AWS Marketplace reports.", alias="disbursementReferenceNumber")
+    dismiss_reason: Optional[StrictStr] = Field(default=None, description="DismissReason is the free-text reason recorded on manual dismiss (D03).", alias="dismissReason")
+    dismissed_by: Optional[StrictStr] = Field(default=None, description="DismissedBy is the user ID that performed the manual dismiss (D03 audit).", alias="dismissedBy")
+    dismissed_from_queue_at: Optional[StrictStr] = Field(default=None, description="DismissedFromQueueAt is the RFC3339 timestamp at which a CRM booking record was manually removed from the unbilled queue (D03). Only valid for direct/Stripe deals with no linked marketplace offer in ACCEPTED state; the dismiss handler rejects marketplace-accepted deals because those can only exit via auto-removal on entitlement provisioning (F27).", alias="dismissedFromQueueAt")
     earning_id: Optional[StrictStr] = Field(default=None, description="The earning ID of the revenue record if applicable", alias="earningId")
-    gcp_revenue_records: Optional[List[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage]] = Field(default=None, description="For raw revenue records in GCP Marketplace", alias="gcpRevenueRecords")
+    gcp_abandoned_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="gcpAbandonedAmount")
+    gcp_fee_base: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="gcpFeeBase")
+    gcp_fee_source: Optional[StrictStr] = Field(default=None, alias="gcpFeeSource")
+    gcp_payouts: Optional[List[StructsGcpRevenuePayout]] = Field(default=None, alias="gcpPayouts")
+    gcp_released_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="gcpReleasedAmount")
+    gcp_revenue_records: Optional[List[LibBillingGcpChargeUsage]] = Field(default=None, description="For raw revenue records in GCP Marketplace", alias="gcpRevenueRecords")
+    gcp_withheld_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="GCP payout adjustments are separate from the marketplace fee and do not create new invoices.", alias="gcpWithheldAmount")
     id_source: Optional[StrictStr] = Field(default=None, description="Source of the revenue record ID.", alias="idSource")
     invoice_id: Optional[StrictStr] = Field(default=None, description="The invoice ID of the revenue record if applicable", alias="invoiceId")
     payment_id: Optional[StrictStr] = Field(default=None, description="The payment  ID of the revenue record if applicable", alias="paymentId")
+    prepay_credit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The prepay credit amount drawn down on this revenue record. Applicable only to GCP Marketplace. Sourced from the \"Prepay Credits\" column of the GCP Charges and Usage V2 report.", alias="prepayCreditAmount")
+    queue_auto_removed_at: Optional[StrictStr] = Field(default=None, description="QueueAutoRemovedAt is the RFC3339 timestamp at which the unbilled queue reconciliation removed a marketplace CRM booking because its linked offer was provisioned into an active entitlement (F27 auto-removal). Distinct from DismissedFromQueueAt so the audit trail differentiates manual finance action from automatic system reconciliation.", alias="queueAutoRemovedAt")
+    related_entitlement_ids: Optional[List[StrictStr]] = Field(default=None, description="RelatedEntitlementIDs is populated on aggregated invoice projections when one provider invoice contains revenue relationships for multiple contracts.", alias="relatedEntitlementIDs")
     reseller_id: Optional[StrictStr] = Field(default=None, description="The reseller ID of the revenue record if applicable", alias="resellerId")
     reseller_name: Optional[StrictStr] = Field(default=None, description="The reseller name of the revenue record if application", alias="resellerName")
     resource: Optional[StrictStr] = Field(default=None, description="Resource name for the revenue record. Applicable only to GCP Marketplace.")
-    __properties: ClassVar[List[str]] = ["awsRevenueRecords", "azureRevenueRecords", "bankTraceId", "billingModel", "channel", "chargebeeInvoiceId", "chargebeePaymentTransactionId", "chargebeeRefundTransactionId", "creditAmount", "disbursementBillingEventId", "disbursementNotificationSent", "earningId", "gcpRevenueRecords", "idSource", "invoiceId", "paymentId", "resellerId", "resellerName", "resource"]
+    stripe_amount_paid: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="stripeAmountPaid")
+    stripe_amount_remaining: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Stripe's authoritative remaining invoice balance; nil identifies historical snapshots without this evidence.", alias="stripeAmountRemaining")
+    tax: Optional[RevenueRecordTaxReceipt] = Field(default=None, description="Tax is the receipt the tax audit stamps onto info->'tax' after a successful provider write-back (PE-11062 T134). It is a RECEIPT only — tax matching stays list-transactions-driven and never reads it.  The AI service owns writing it, out of band; no provider mapper here ever populates this field. TWO revenue-record upsert paths in pkg/rds_db/billing_revenue_record.go can otherwise overwrite it, and each preserves it a DIFFERENT, deliberate way — do not \"simplify\" one to match the other:   - CreateOrUpdateBillingRevenueRecord needs no Go-side carry: it routes     through the UpdateRevenueRecordInfo query, whose own UPDATE preserves     the whole info->'tax' subtree atomically (PE-11062 T140/D28) — a     Go-side read-modify-write here WOULD reintroduce a race (a read that     goes stale before this transaction's later write).   - CreateOrUpdateBillingRevenueRecordWithProjection writes a raw     `info = EXCLUDED.info` upsert with no such SQL-side preservation, so it     DOES carry `persistedInfo.Tax` forward in Go — safely, because it reads     the existing row under `SELECT ... FOR UPDATE` in the same transaction,     which closes the race the other path avoids by not reading at all     (PE-11062 review-pr Round 3 — this path was missed when T140/D28 landed     and silently wiped the receipt on the next ordinary revenue sync).  The JSON tags below are snake_case, unlike the rest of this struct. That is deliberate and load-bearing: the AI service writes those exact keys (services/ai/src/tax/store.ts), so renaming them silently orphans every receipt already in the column.")
+    usage_period_end_date: Optional[datetime] = Field(default=None, description="The end of the usage period covered by this revenue record, if applicable.", alias="usagePeriodEndDate")
+    usage_period_start_date: Optional[datetime] = Field(default=None, description="The start of the usage period covered by this revenue record, if applicable.", alias="usagePeriodStartDate")
+    __properties: ClassVar[List[str]] = ["awsListingFeeTaxAmount", "awsNetPaymentTerm", "awsOriginalInvoiceAmount", "awsRevenueRecords", "azureRevenueRecords", "bankTraceId", "billingModel", "cancellationEffectiveDate", "channel", "chargebeeInvoiceId", "chargebeePaymentTransactionId", "chargebeeRefundTransactionId", "createNotificationDigestId", "createNotificationDigestPending", "createNotificationPending", "creditAmount", "crmDealName", "crmOpportunityId", "crmPartner", "crmStage", "dealNotInvoicedAlertedAt", "disbursementBillingEventId", "disbursementNotificationSent", "disbursementReferenceNumber", "dismissReason", "dismissedBy", "dismissedFromQueueAt", "earningId", "gcpAbandonedAmount", "gcpFeeBase", "gcpFeeSource", "gcpPayouts", "gcpReleasedAmount", "gcpRevenueRecords", "gcpWithheldAmount", "idSource", "invoiceId", "paymentId", "prepayCreditAmount", "queueAutoRemovedAt", "relatedEntitlementIDs", "resellerId", "resellerName", "resource", "stripeAmountPaid", "stripeAmountRemaining", "tax", "usagePeriodEndDate", "usagePeriodStartDate"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -106,6 +140,13 @@ class RevenueRecordInfo(BaseModel):
                 if _item_azure_revenue_records:
                     _items.append(_item_azure_revenue_records.to_dict())
             _dict['azureRevenueRecords'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in gcp_payouts (list)
+        _items = []
+        if self.gcp_payouts:
+            for _item_gcp_payouts in self.gcp_payouts:
+                if _item_gcp_payouts:
+                    _items.append(_item_gcp_payouts.to_dict())
+            _dict['gcpPayouts'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in gcp_revenue_records (list)
         _items = []
         if self.gcp_revenue_records:
@@ -113,6 +154,19 @@ class RevenueRecordInfo(BaseModel):
                 if _item_gcp_revenue_records:
                     _items.append(_item_gcp_revenue_records.to_dict())
             _dict['gcpRevenueRecords'] = _items
+        # override the default output from pydantic by calling `to_dict()` of tax
+        if self.tax:
+            _dict['tax'] = self.tax.to_dict()
+        # set to None if aws_net_payment_term (nullable) is None
+        # and model_fields_set contains the field
+        if self.aws_net_payment_term is None and "aws_net_payment_term" in self.model_fields_set:
+            _dict['awsNetPaymentTerm'] = None
+
+        # set to None if aws_original_invoice_amount (nullable) is None
+        # and model_fields_set contains the field
+        if self.aws_original_invoice_amount is None and "aws_original_invoice_amount" in self.model_fields_set:
+            _dict['awsOriginalInvoiceAmount'] = None
+
         return _dict
 
     @classmethod
@@ -125,25 +179,55 @@ class RevenueRecordInfo(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "awsRevenueRecords": [GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent.from_dict(_item) for _item in obj["awsRevenueRecords"]] if obj.get("awsRevenueRecords") is not None else None,
-            "azureRevenueRecords": [GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue.from_dict(_item) for _item in obj["azureRevenueRecords"]] if obj.get("azureRevenueRecords") is not None else None,
+            "awsListingFeeTaxAmount": obj.get("awsListingFeeTaxAmount"),
+            "awsNetPaymentTerm": obj.get("awsNetPaymentTerm"),
+            "awsOriginalInvoiceAmount": obj.get("awsOriginalInvoiceAmount"),
+            "awsRevenueRecords": [LibBillingAwsBillingEvent.from_dict(_item) for _item in obj["awsRevenueRecords"]] if obj.get("awsRevenueRecords") is not None else None,
+            "azureRevenueRecords": [LibBillingAzureCmaRevenue.from_dict(_item) for _item in obj["azureRevenueRecords"]] if obj.get("azureRevenueRecords") is not None else None,
             "bankTraceId": obj.get("bankTraceId"),
             "billingModel": obj.get("billingModel"),
+            "cancellationEffectiveDate": obj.get("cancellationEffectiveDate"),
             "channel": obj.get("channel"),
             "chargebeeInvoiceId": obj.get("chargebeeInvoiceId"),
             "chargebeePaymentTransactionId": obj.get("chargebeePaymentTransactionId"),
             "chargebeeRefundTransactionId": obj.get("chargebeeRefundTransactionId"),
+            "createNotificationDigestId": obj.get("createNotificationDigestId"),
+            "createNotificationDigestPending": obj.get("createNotificationDigestPending"),
+            "createNotificationPending": obj.get("createNotificationPending"),
             "creditAmount": obj.get("creditAmount"),
+            "crmDealName": obj.get("crmDealName"),
+            "crmOpportunityId": obj.get("crmOpportunityId"),
+            "crmPartner": obj.get("crmPartner"),
+            "crmStage": obj.get("crmStage"),
+            "dealNotInvoicedAlertedAt": obj.get("dealNotInvoicedAlertedAt"),
             "disbursementBillingEventId": obj.get("disbursementBillingEventId"),
             "disbursementNotificationSent": obj.get("disbursementNotificationSent"),
+            "disbursementReferenceNumber": obj.get("disbursementReferenceNumber"),
+            "dismissReason": obj.get("dismissReason"),
+            "dismissedBy": obj.get("dismissedBy"),
+            "dismissedFromQueueAt": obj.get("dismissedFromQueueAt"),
             "earningId": obj.get("earningId"),
-            "gcpRevenueRecords": [GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage.from_dict(_item) for _item in obj["gcpRevenueRecords"]] if obj.get("gcpRevenueRecords") is not None else None,
+            "gcpAbandonedAmount": obj.get("gcpAbandonedAmount"),
+            "gcpFeeBase": obj.get("gcpFeeBase"),
+            "gcpFeeSource": obj.get("gcpFeeSource"),
+            "gcpPayouts": [StructsGcpRevenuePayout.from_dict(_item) for _item in obj["gcpPayouts"]] if obj.get("gcpPayouts") is not None else None,
+            "gcpReleasedAmount": obj.get("gcpReleasedAmount"),
+            "gcpRevenueRecords": [LibBillingGcpChargeUsage.from_dict(_item) for _item in obj["gcpRevenueRecords"]] if obj.get("gcpRevenueRecords") is not None else None,
+            "gcpWithheldAmount": obj.get("gcpWithheldAmount"),
             "idSource": obj.get("idSource"),
             "invoiceId": obj.get("invoiceId"),
             "paymentId": obj.get("paymentId"),
+            "prepayCreditAmount": obj.get("prepayCreditAmount"),
+            "queueAutoRemovedAt": obj.get("queueAutoRemovedAt"),
+            "relatedEntitlementIDs": obj.get("relatedEntitlementIDs"),
             "resellerId": obj.get("resellerId"),
             "resellerName": obj.get("resellerName"),
-            "resource": obj.get("resource")
+            "resource": obj.get("resource"),
+            "stripeAmountPaid": obj.get("stripeAmountPaid"),
+            "stripeAmountRemaining": obj.get("stripeAmountRemaining"),
+            "tax": RevenueRecordTaxReceipt.from_dict(obj["tax"]) if obj.get("tax") is not None else None,
+            "usagePeriodEndDate": obj.get("usagePeriodEndDate"),
+            "usagePeriodStartDate": obj.get("usagePeriodStartDate")
         })
         return _obj
 

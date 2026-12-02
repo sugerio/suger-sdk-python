@@ -78,17 +78,26 @@ class TestAuditingEvent(unittest.TestCase):
                 aws_marketplace_event_bridge_event = suger_sdk_python.models.aws_marketplace_event_bridge_event.AwsMarketplaceEventBridgeEvent(
                     account = '', 
                     detail = suger_sdk_python.models.aws_marketplace_event_bridge_event_detail.AwsMarketplaceEventBridgeEventDetail(
+                        change_set_id = '', 
+                        change_set_name = '', 
+                        end_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         acceptor = suger_sdk_python.models.aws_marketplace_event_bridge_event_account.AwsMarketplaceEventBridgeEventAccount(
                             account_id = '', 
                             name = '', ), 
                         agreement = suger_sdk_python.models.aws_marketplace_event_bridge_event_agreement.AwsMarketplaceEventBridgeEventAgreement(
                             acceptance_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                            auto_renewal_enabled = True, 
+                            days_before_end_time = 56, 
                             end_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                             id = '', 
                             intent = '', 
+                            previous_agreement_id = '', 
                             start_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                             status = '', ), 
                         catalog = '', 
+                        end_time_behavior = suger_sdk_python.models.aws_marketplace_event_bridge_end_time_behavior.AwsMarketplaceEventBridgeEndTimeBehavior(
+                            reason_code = '', 
+                            type = '', ), 
                         event_category = '', 
                         event_id = '', 
                         event_name = '', 
@@ -96,7 +105,7 @@ class TestAuditingEvent(unittest.TestCase):
                         event_type = '', 
                         event_version = '', 
                         license = suger_sdk_python.models.aws_marketplace_event_bridge_event_license.AwsMarketplaceEventBridgeEventLicense(
-                            id = '', ), 
+                            arn = '', ), 
                         management_event = True, 
                         manufacturer = suger_sdk_python.models.manufacturer.manufacturer(), 
                         offer = suger_sdk_python.models.aws_marketplace_event_bridge_event_offer.AwsMarketplaceEventBridgeEventOffer(
@@ -112,6 +121,13 @@ class TestAuditingEvent(unittest.TestCase):
                         proposer = suger_sdk_python.models.aws_marketplace_event_bridge_event_account.AwsMarketplaceEventBridgeEventAccount(
                             account_id = '', 
                             name = '', ), 
+                        renewal_summary = suger_sdk_python.models.aws_marketplace_event_bridge_event_renewal_summary.AwsMarketplaceEventBridgeEventRenewalSummary(
+                            currency = '', 
+                            lockout_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                            lockout_reached = True, 
+                            renewal_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                            tcv = '', 
+                            termsfinalized_timestamp = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ), 
                         request_id = '', 
                         request_parameters = suger_sdk_python.models.request_parameters.requestParameters(), 
                         resale_authorization = suger_sdk_python.models.aws_marketplace_event_bridge_event_resale_authorization.AwsMarketplaceEventBridgeEventResaleAuthorization(
@@ -141,7 +157,7 @@ class TestAuditingEvent(unittest.TestCase):
                     purchase_token = '', 
                     quantity = 56, 
                     status = 'Succeeded', 
-                    subscription = {"fulfillmentId":"fulfillmentId","quantity":1,"allowedCustomerOperations":["Read","Read"],"created":"2000-01-23T04:56:07.000+00:00","purchaser":{"firstName":"firstName","lastName":"lastName","licenseType":"licenseType","sellerId":"sellerId","puid":"puid","customerId":"customerId","tenantId":"tenantId","billingAccountId":"billingAccountId","emailId":"emailId","objectId":"objectId"},"isFreeTrial":true,"sessionId":"sessionId","saasSubscriptionStatus":"NotStarted","publisherId":"publisherId","beneficiary":{"firstName":"firstName","lastName":"lastName","licenseType":"licenseType","sellerId":"sellerId","puid":"puid","customerId":"customerId","tenantId":"tenantId","billingAccountId":"billingAccountId","emailId":"emailId","objectId":"objectId"},"isTest":true,"name":"name","autoRenew":true,"offerId":"offerId","planId":"planId","storeFront":"storeFront","term":{"endDate":"2000-01-23T04:56:07.000+00:00","chargeDuration":"chargeDuration","startDate":"2000-01-23T04:56:07.000+00:00","termUnit":"termUnit"},"id":"id","lastModified":"lastModified","sandboxType":"None","sessionMode":"None"}, 
+                    subscription = {"fulfillmentId":"fulfillmentId","quantity":4,"allowedCustomerOperations":["Read","Read"],"created":"2000-01-23T04:56:07.000+00:00","purchaser":{"firstName":"firstName","lastName":"lastName","licenseType":"licenseType","sellerId":"sellerId","puid":"puid","customerId":"customerId","tenantId":"tenantId","billingAccountId":"billingAccountId","emailId":"emailId","objectId":"objectId"},"isFreeTrial":true,"sessionId":"sessionId","saasSubscriptionStatus":"NotStarted","publisherId":"publisherId","beneficiary":{"firstName":"firstName","lastName":"lastName","licenseType":"licenseType","sellerId":"sellerId","puid":"puid","customerId":"customerId","tenantId":"tenantId","billingAccountId":"billingAccountId","emailId":"emailId","objectId":"objectId"},"isTest":true,"name":"name","autoRenew":true,"offerId":"offerId","planId":"planId","storeFront":"storeFront","term":{"endDate":"2000-01-23T04:56:07.000+00:00","chargeDuration":"chargeDuration","startDate":"2000-01-23T04:56:07.000+00:00","termUnit":"termUnit"},"id":"id","lastModified":"lastModified","sandboxType":"None","sessionMode":"None"}, 
                     subscription_id = '', 
                     suger_organization_id = '', 
                     time_stamp = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),
@@ -175,7 +191,7 @@ class TestAuditingEvent(unittest.TestCase):
                                 ''
                                 ], 
                             user_identity = '', ), ), 
-                    entitlement = {"newPendingOffer":"newPendingOffer","offerEffectiveTime":"2000-01-23T04:56:07.000+00:00","newPlan":"newPlan","offer":"offer","inputProperties":[6,6],"provider":"provider","offerEndTime":"2000-01-23T04:56:07.000+00:00","offerDuration":"offerDuration","consumers":[{"project":"project"},{"project":"project"}],"newOfferEndTime":"newOfferEndTime","subscriptionEndTime":"2000-01-23T04:56:07.000+00:00","id":"id","state":"{}","usageReportingId":"usageReportingId","plan":"plan","messageToUser":"messageToUser","product":"product","updateTime":"2000-01-23T04:56:07.000+00:00","newOfferDuration":"newOfferDuration","quoteExternalName":"quoteExternalName","createTime":"2000-01-23T04:56:07.000+00:00","newPendingPlan":"newPendingPlan","name":"name","newPendingOfferDuration":"newPendingOfferDuration","account":"account","productExternalName":"productExternalName","newOfferStartTime":"newOfferStartTime"}, 
+                    entitlement = {"newPendingOffer":"newPendingOffer","offerEffectiveTime":"2000-01-23T04:56:07.000+00:00","newPlan":"newPlan","offer":"offer","inputProperties":[8,8],"provider":"provider","offerEndTime":"2000-01-23T04:56:07.000+00:00","offerDuration":"offerDuration","consumers":[{"project":"project"},{"project":"project"}],"newOfferEndTime":"2000-01-23T04:56:07.000+00:00","subscriptionEndTime":"2000-01-23T04:56:07.000+00:00","id":"id","state":"{}","usageReportingId":"usageReportingId","plan":"plan","messageToUser":"messageToUser","product":"product","updateTime":"2000-01-23T04:56:07.000+00:00","newOfferDuration":"newOfferDuration","quoteExternalName":"quoteExternalName","createTime":"2000-01-23T04:56:07.000+00:00","newPendingPlan":"newPendingPlan","name":"name","newPendingOfferDuration":"newPendingOfferDuration","account":"account","productExternalName":"productExternalName","newOfferStartTime":"2000-01-23T04:56:07.000+00:00"}, 
                     event_id = '', 
                     event_type = 'ACCOUNT_ACTIVE', 
                     provider_id = '', 

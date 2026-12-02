@@ -37,6 +37,8 @@ class TemporalWorkflowAttr(str, Enum):
     WorkflowAttrParentWorkflowID = 'ParentWorkflowId'
     WorkflowAttrParentRunID = 'ParentRunId'
     WorkflowAttrExecutionStatus = 'ExecutionStatus'
+    WorkflowAttrStartTime = 'StartTime'
+    WorkflowAttrWorkflowType = 'WorkflowType'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

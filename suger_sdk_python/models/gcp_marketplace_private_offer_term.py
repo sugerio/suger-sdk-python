@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.gcp_marketplace_offer_start_policy import GcpMarketplaceOfferStartPolicy
 from suger_sdk_python.models.gcp_period_duration import GcpPeriodDuration
@@ -32,10 +32,11 @@ class GcpMarketplacePrivateOfferTerm(BaseModel):
     """ # noqa: E501
     enable_scheduled_start_times: Optional[StrictBool] = Field(default=None, alias="enableScheduledStartTimes")
     end_time: Optional[datetime] = Field(default=None, alias="endTime")
+    payment_recurrence: Optional[StrictStr] = Field(default=None, alias="paymentRecurrence")
     start_policy: Optional[GcpMarketplaceOfferStartPolicy] = Field(default=None, alias="startPolicy")
     start_time: Optional[datetime] = Field(default=None, alias="startTime")
     term_duration: Optional[GcpPeriodDuration] = Field(default=None, alias="termDuration")
-    __properties: ClassVar[List[str]] = ["enableScheduledStartTimes", "endTime", "startPolicy", "startTime", "termDuration"]
+    __properties: ClassVar[List[str]] = ["enableScheduledStartTimes", "endTime", "paymentRecurrence", "startPolicy", "startTime", "termDuration"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,6 +94,7 @@ class GcpMarketplacePrivateOfferTerm(BaseModel):
         _obj = cls.model_validate({
             "enableScheduledStartTimes": obj.get("enableScheduledStartTimes"),
             "endTime": obj.get("endTime"),
+            "paymentRecurrence": obj.get("paymentRecurrence"),
             "startPolicy": obj.get("startPolicy"),
             "startTime": obj.get("startTime"),
             "termDuration": GcpPeriodDuration.from_dict(obj["termDuration"]) if obj.get("termDuration") is not None else None

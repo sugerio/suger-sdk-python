@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Suger API
 
@@ -12,15 +10,18 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictInt, StrictStr
+from pydantic import Field, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_workload_offer import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer
+from suger_sdk_python.models.crud_list_base_response_orm_workload_offer import CrudListBaseResponseOrmWorkloadOffer
+from suger_sdk_python.models.update_product_price_request import UpdateProductPriceRequest
+from suger_sdk_python.models.update_product_price_response import UpdateProductPriceResponse
 from suger_sdk_python.models.workload_meta_info import WorkloadMetaInfo
 from suger_sdk_python.models.workload_offer import WorkloadOffer
 
@@ -332,6 +333,7 @@ class OfferApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         data: Annotated[WorkloadOffer, Field(description="Offer to create")],
+        view: Annotated[Optional[StrictStr], Field(description="Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the created offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -353,6 +355,8 @@ class OfferApi:
         :type org_id: str
         :param data: Offer to create (required)
         :type data: WorkloadOffer
+        :param view: Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the created offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -378,6 +382,7 @@ class OfferApi:
         _param = self._create_offer_serialize(
             org_id=org_id,
             data=data,
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -406,6 +411,7 @@ class OfferApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         data: Annotated[WorkloadOffer, Field(description="Offer to create")],
+        view: Annotated[Optional[StrictStr], Field(description="Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the created offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -427,6 +433,8 @@ class OfferApi:
         :type org_id: str
         :param data: Offer to create (required)
         :type data: WorkloadOffer
+        :param view: Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the created offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -452,6 +460,7 @@ class OfferApi:
         _param = self._create_offer_serialize(
             org_id=org_id,
             data=data,
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -480,6 +489,7 @@ class OfferApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         data: Annotated[WorkloadOffer, Field(description="Offer to create")],
+        view: Annotated[Optional[StrictStr], Field(description="Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the created offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -501,6 +511,8 @@ class OfferApi:
         :type org_id: str
         :param data: Offer to create (required)
         :type data: WorkloadOffer
+        :param view: Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the created offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -526,6 +538,7 @@ class OfferApi:
         _param = self._create_offer_serialize(
             org_id=org_id,
             data=data,
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -549,6 +562,7 @@ class OfferApi:
         self,
         org_id,
         data,
+        view,
         _request_auth,
         _content_type,
         _headers,
@@ -573,6 +587,10 @@ class OfferApi:
         if org_id is not None:
             _path_params['orgId'] = org_id
         # process the query parameters
+        if view is not None:
+            
+            _query_params.append(('view', view))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -630,6 +648,8 @@ class OfferApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         data: Annotated[WorkloadOffer, Field(description="the draft offer to create")],
+        contacts: Annotated[Optional[StrictStr], Field(description="How to merge offer.ContactIds with the existing offer's contacts. REPLACE (default): the submitted list is the source of truth — contacts not in the body are dropped. UNION: merge the submitted contacts with what is already on the offer. Use UNION for partial updates that should not clobber contacts the user added separately.")] = None,
+        view: Annotated[Optional[StrictStr], Field(description="Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the saved draft offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -651,6 +671,10 @@ class OfferApi:
         :type org_id: str
         :param data: the draft offer to create (required)
         :type data: WorkloadOffer
+        :param contacts: How to merge offer.ContactIds with the existing offer's contacts. REPLACE (default): the submitted list is the source of truth — contacts not in the body are dropped. UNION: merge the submitted contacts with what is already on the offer. Use UNION for partial updates that should not clobber contacts the user added separately.
+        :type contacts: str
+        :param view: Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the saved draft offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -676,6 +700,8 @@ class OfferApi:
         _param = self._create_or_update_draft_offer_serialize(
             org_id=org_id,
             data=data,
+            contacts=contacts,
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -704,6 +730,8 @@ class OfferApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         data: Annotated[WorkloadOffer, Field(description="the draft offer to create")],
+        contacts: Annotated[Optional[StrictStr], Field(description="How to merge offer.ContactIds with the existing offer's contacts. REPLACE (default): the submitted list is the source of truth — contacts not in the body are dropped. UNION: merge the submitted contacts with what is already on the offer. Use UNION for partial updates that should not clobber contacts the user added separately.")] = None,
+        view: Annotated[Optional[StrictStr], Field(description="Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the saved draft offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -725,6 +753,10 @@ class OfferApi:
         :type org_id: str
         :param data: the draft offer to create (required)
         :type data: WorkloadOffer
+        :param contacts: How to merge offer.ContactIds with the existing offer's contacts. REPLACE (default): the submitted list is the source of truth — contacts not in the body are dropped. UNION: merge the submitted contacts with what is already on the offer. Use UNION for partial updates that should not clobber contacts the user added separately.
+        :type contacts: str
+        :param view: Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the saved draft offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -750,6 +782,8 @@ class OfferApi:
         _param = self._create_or_update_draft_offer_serialize(
             org_id=org_id,
             data=data,
+            contacts=contacts,
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -778,6 +812,8 @@ class OfferApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         data: Annotated[WorkloadOffer, Field(description="the draft offer to create")],
+        contacts: Annotated[Optional[StrictStr], Field(description="How to merge offer.ContactIds with the existing offer's contacts. REPLACE (default): the submitted list is the source of truth — contacts not in the body are dropped. UNION: merge the submitted contacts with what is already on the offer. Use UNION for partial updates that should not clobber contacts the user added separately.")] = None,
+        view: Annotated[Optional[StrictStr], Field(description="Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the saved draft offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -799,6 +835,10 @@ class OfferApi:
         :type org_id: str
         :param data: the draft offer to create (required)
         :type data: WorkloadOffer
+        :param contacts: How to merge offer.ContactIds with the existing offer's contacts. REPLACE (default): the submitted list is the source of truth — contacts not in the body are dropped. UNION: merge the submitted contacts with what is already on the offer. Use UNION for partial updates that should not clobber contacts the user added separately.
+        :type contacts: str
+        :param view: Response format: 'id' or 'full' (default: full). 'id' returns an object holding only the saved draft offer's id field, for callers that read nothing else; a full response repeats the whole stored offer, which can be several MB for an offer on an aggregator-shaped product.
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -824,6 +864,8 @@ class OfferApi:
         _param = self._create_or_update_draft_offer_serialize(
             org_id=org_id,
             data=data,
+            contacts=contacts,
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -847,6 +889,8 @@ class OfferApi:
         self,
         org_id,
         data,
+        contacts,
+        view,
         _request_auth,
         _content_type,
         _headers,
@@ -871,6 +915,14 @@ class OfferApi:
         if org_id is not None:
             _path_params['orgId'] = org_id
         # process the query parameters
+        if contacts is not None:
+            
+            _query_params.append(('contacts', contacts))
+            
+        if view is not None:
+            
+            _query_params.append(('view', view))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -1229,7 +1281,7 @@ class OfferApi:
     ) -> WorkloadOffer:
         """extend offer expiry date
 
-        Only the offer with status = \"PENDING_ACCEPTANCE\", \"EXPIRED\" or \"ACCEPTED\" is allowed to extend expiry date.
+        Only the offer with status = \"PENDING_ACCEPTANCE\", \"EXPIRED\", \"ACCEPTED\" or \"UPDATE_FAILED\" is allowed to extend expiry date.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1307,7 +1359,7 @@ class OfferApi:
     ) -> ApiResponse[WorkloadOffer]:
         """extend offer expiry date
 
-        Only the offer with status = \"PENDING_ACCEPTANCE\", \"EXPIRED\" or \"ACCEPTED\" is allowed to extend expiry date.
+        Only the offer with status = \"PENDING_ACCEPTANCE\", \"EXPIRED\", \"ACCEPTED\" or \"UPDATE_FAILED\" is allowed to extend expiry date.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1385,7 +1437,7 @@ class OfferApi:
     ) -> RESTResponseType:
         """extend offer expiry date
 
-        Only the offer with status = \"PENDING_ACCEPTANCE\", \"EXPIRED\" or \"ACCEPTED\" is allowed to extend expiry date.
+        Only the offer with status = \"PENDING_ACCEPTANCE\", \"EXPIRED\", \"ACCEPTED\" or \"UPDATE_FAILED\" is allowed to extend expiry date.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2389,10 +2441,313 @@ class OfferApi:
 
 
     @validate_call
+    def get_offer_pdf(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        offer_id: Annotated[StrictStr, Field(description="Offer ID")],
+        format: Annotated[Optional[StrictStr], Field(description="response format in JSON or string")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> str:
+        """get offer PDF
+
+        Render the offer's current terms (parties, dates, pricing, payment terms, marketplace details) as a shareable PDF and return a download link. The EULA is not included. Available for every offer type and status, so a draft or pending offer can be reviewed by someone without a marketplace account. An unchanged offer's PDF is reused for up to 5 minutes.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param offer_id: Offer ID (required)
+        :type offer_id: str
+        :param format: response format in JSON or string
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_offer_pdf_serialize(
+            org_id=org_id,
+            offer_id=offer_id,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "str",
+            '400': "str",
+            '405': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_offer_pdf_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        offer_id: Annotated[StrictStr, Field(description="Offer ID")],
+        format: Annotated[Optional[StrictStr], Field(description="response format in JSON or string")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[str]:
+        """get offer PDF
+
+        Render the offer's current terms (parties, dates, pricing, payment terms, marketplace details) as a shareable PDF and return a download link. The EULA is not included. Available for every offer type and status, so a draft or pending offer can be reviewed by someone without a marketplace account. An unchanged offer's PDF is reused for up to 5 minutes.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param offer_id: Offer ID (required)
+        :type offer_id: str
+        :param format: response format in JSON or string
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_offer_pdf_serialize(
+            org_id=org_id,
+            offer_id=offer_id,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "str",
+            '400': "str",
+            '405': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_offer_pdf_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        offer_id: Annotated[StrictStr, Field(description="Offer ID")],
+        format: Annotated[Optional[StrictStr], Field(description="response format in JSON or string")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """get offer PDF
+
+        Render the offer's current terms (parties, dates, pricing, payment terms, marketplace details) as a shareable PDF and return a download link. The EULA is not included. Available for every offer type and status, so a draft or pending offer can be reviewed by someone without a marketplace account. An unchanged offer's PDF is reused for up to 5 minutes.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param offer_id: Offer ID (required)
+        :type offer_id: str
+        :param format: response format in JSON or string
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_offer_pdf_serialize(
+            org_id=org_id,
+            offer_id=offer_id,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "str",
+            '400': "str",
+            '405': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_offer_pdf_serialize(
+        self,
+        org_id,
+        offer_id,
+        format,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if offer_id is not None:
+            _path_params['offerId'] = offer_id
+        # process the query parameters
+        if format is not None:
+            
+            _query_params.append(('format', format))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/org/{orgId}/offer/{offerId}/pdf',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_offer_reseller_eula(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         offer_id: Annotated[StrictStr, Field(description="Offer ID")],
+        format: Annotated[Optional[StrictStr], Field(description="response format in JSON or string")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2408,12 +2763,14 @@ class OfferApi:
     ) -> str:
         """get offer reseller EULA
 
-        Get the Reseller EULA file of the given offer ID.
+        Get the Reseller EULA file of the given offer ID. Answers a JSON object {\"resellerEulaUrl\": \"...\"} when format=JSON, and a bare URL string otherwise.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param offer_id: Offer ID (required)
         :type offer_id: str
+        :param format: response format in JSON or string
+        :type format: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2439,6 +2796,7 @@ class OfferApi:
         _param = self._get_offer_reseller_eula_serialize(
             org_id=org_id,
             offer_id=offer_id,
+            format=format,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2467,6 +2825,7 @@ class OfferApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         offer_id: Annotated[StrictStr, Field(description="Offer ID")],
+        format: Annotated[Optional[StrictStr], Field(description="response format in JSON or string")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2482,12 +2841,14 @@ class OfferApi:
     ) -> ApiResponse[str]:
         """get offer reseller EULA
 
-        Get the Reseller EULA file of the given offer ID.
+        Get the Reseller EULA file of the given offer ID. Answers a JSON object {\"resellerEulaUrl\": \"...\"} when format=JSON, and a bare URL string otherwise.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param offer_id: Offer ID (required)
         :type offer_id: str
+        :param format: response format in JSON or string
+        :type format: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2513,6 +2874,7 @@ class OfferApi:
         _param = self._get_offer_reseller_eula_serialize(
             org_id=org_id,
             offer_id=offer_id,
+            format=format,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2541,6 +2903,7 @@ class OfferApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         offer_id: Annotated[StrictStr, Field(description="Offer ID")],
+        format: Annotated[Optional[StrictStr], Field(description="response format in JSON or string")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2556,12 +2919,14 @@ class OfferApi:
     ) -> RESTResponseType:
         """get offer reseller EULA
 
-        Get the Reseller EULA file of the given offer ID.
+        Get the Reseller EULA file of the given offer ID. Answers a JSON object {\"resellerEulaUrl\": \"...\"} when format=JSON, and a bare URL string otherwise.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param offer_id: Offer ID (required)
         :type offer_id: str
+        :param format: response format in JSON or string
+        :type format: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2587,6 +2952,7 @@ class OfferApi:
         _param = self._get_offer_reseller_eula_serialize(
             org_id=org_id,
             offer_id=offer_id,
+            format=format,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2610,6 +2976,7 @@ class OfferApi:
         self,
         org_id,
         offer_id,
+        format,
         _request_auth,
         _content_type,
         _headers,
@@ -2636,6 +3003,10 @@ class OfferApi:
         if offer_id is not None:
             _path_params['offerId'] = offer_id
         # process the query parameters
+        if format is not None:
+            
+            _query_params.append(('format', format))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -2684,7 +3055,11 @@ class OfferApi:
         buyer_id: Annotated[Optional[StrictStr], Field(description="filter by buyerId")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspot Deal ID")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforce Opportunity ID")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         contact_id: Annotated[Optional[StrictStr], Field(description="filter by contactId")] = None,
+        channel_type: Annotated[Optional[StrictStr], Field(description="filter by channelType (DIRECT, RESALE)")] = None,
+        pricing_type: Annotated[Optional[StrictStr], Field(description="filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)")] = None,
+        product_type: Annotated[Optional[StrictStr], Field(description="filter by productType (AMI, SAAS, CONTAINER, etc.)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
         _request_timeout: Union[
@@ -2702,7 +3077,7 @@ class OfferApi:
     ) -> List[WorkloadOffer]:
         """list offers
 
-        List offers under the given organization with pagination and optional filter.
+        List offers under the given organization with pagination and optional filter. NOTE: limit defaults to 1000 — always pass one. Use QueryOffers when you need to select fields, sort, or read fewer than a page: this endpoint returns whole records in no particular order.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2720,8 +3095,16 @@ class OfferApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforce Opportunity ID
         :type salesforce_opportunity_id: str
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param contact_id: filter by contactId
         :type contact_id: str
+        :param channel_type: filter by channelType (DIRECT, RESALE)
+        :type channel_type: str
+        :param pricing_type: filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)
+        :type pricing_type: str
+        :param product_type: filter by productType (AMI, SAAS, CONTAINER, etc.)
+        :type product_type: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
@@ -2757,7 +3140,11 @@ class OfferApi:
             buyer_id=buyer_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             contact_id=contact_id,
+            channel_type=channel_type,
+            pricing_type=pricing_type,
+            product_type=product_type,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -2794,7 +3181,11 @@ class OfferApi:
         buyer_id: Annotated[Optional[StrictStr], Field(description="filter by buyerId")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspot Deal ID")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforce Opportunity ID")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         contact_id: Annotated[Optional[StrictStr], Field(description="filter by contactId")] = None,
+        channel_type: Annotated[Optional[StrictStr], Field(description="filter by channelType (DIRECT, RESALE)")] = None,
+        pricing_type: Annotated[Optional[StrictStr], Field(description="filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)")] = None,
+        product_type: Annotated[Optional[StrictStr], Field(description="filter by productType (AMI, SAAS, CONTAINER, etc.)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
         _request_timeout: Union[
@@ -2812,7 +3203,7 @@ class OfferApi:
     ) -> ApiResponse[List[WorkloadOffer]]:
         """list offers
 
-        List offers under the given organization with pagination and optional filter.
+        List offers under the given organization with pagination and optional filter. NOTE: limit defaults to 1000 — always pass one. Use QueryOffers when you need to select fields, sort, or read fewer than a page: this endpoint returns whole records in no particular order.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2830,8 +3221,16 @@ class OfferApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforce Opportunity ID
         :type salesforce_opportunity_id: str
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param contact_id: filter by contactId
         :type contact_id: str
+        :param channel_type: filter by channelType (DIRECT, RESALE)
+        :type channel_type: str
+        :param pricing_type: filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)
+        :type pricing_type: str
+        :param product_type: filter by productType (AMI, SAAS, CONTAINER, etc.)
+        :type product_type: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
@@ -2867,7 +3266,11 @@ class OfferApi:
             buyer_id=buyer_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             contact_id=contact_id,
+            channel_type=channel_type,
+            pricing_type=pricing_type,
+            product_type=product_type,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -2904,7 +3307,11 @@ class OfferApi:
         buyer_id: Annotated[Optional[StrictStr], Field(description="filter by buyerId")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspot Deal ID")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforce Opportunity ID")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         contact_id: Annotated[Optional[StrictStr], Field(description="filter by contactId")] = None,
+        channel_type: Annotated[Optional[StrictStr], Field(description="filter by channelType (DIRECT, RESALE)")] = None,
+        pricing_type: Annotated[Optional[StrictStr], Field(description="filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)")] = None,
+        product_type: Annotated[Optional[StrictStr], Field(description="filter by productType (AMI, SAAS, CONTAINER, etc.)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
         _request_timeout: Union[
@@ -2922,7 +3329,7 @@ class OfferApi:
     ) -> RESTResponseType:
         """list offers
 
-        List offers under the given organization with pagination and optional filter.
+        List offers under the given organization with pagination and optional filter. NOTE: limit defaults to 1000 — always pass one. Use QueryOffers when you need to select fields, sort, or read fewer than a page: this endpoint returns whole records in no particular order.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2940,8 +3347,16 @@ class OfferApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforce Opportunity ID
         :type salesforce_opportunity_id: str
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param contact_id: filter by contactId
         :type contact_id: str
+        :param channel_type: filter by channelType (DIRECT, RESALE)
+        :type channel_type: str
+        :param pricing_type: filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)
+        :type pricing_type: str
+        :param product_type: filter by productType (AMI, SAAS, CONTAINER, etc.)
+        :type product_type: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
@@ -2977,7 +3392,11 @@ class OfferApi:
             buyer_id=buyer_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             contact_id=contact_id,
+            channel_type=channel_type,
+            pricing_type=pricing_type,
+            product_type=product_type,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -3009,7 +3428,11 @@ class OfferApi:
         buyer_id,
         hubspot_deal_id,
         salesforce_opportunity_id,
+        dynamics365_opportunity_id,
         contact_id,
+        channel_type,
+        pricing_type,
+        product_type,
         limit,
         offset,
         _request_auth,
@@ -3064,9 +3487,25 @@ class OfferApi:
             
             _query_params.append(('salesforceOpportunityId', salesforce_opportunity_id))
             
+        if dynamics365_opportunity_id is not None:
+            
+            _query_params.append(('dynamics365OpportunityId', dynamics365_opportunity_id))
+            
         if contact_id is not None:
             
             _query_params.append(('contactId', contact_id))
+            
+        if channel_type is not None:
+            
+            _query_params.append(('channelType', channel_type))
+            
+        if pricing_type is not None:
+            
+            _query_params.append(('pricingType', pricing_type))
+            
+        if product_type is not None:
+            
+            _query_params.append(('productType', product_type))
             
         if limit is not None:
             
@@ -3119,8 +3558,10 @@ class OfferApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
+        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=256)]], Field(description="Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3133,10 +3574,10 @@ class OfferApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer:
+    ) -> CrudListBaseResponseOrmWorkloadOffer:
         """query offers
 
-        Query offers with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query offers with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3144,10 +3585,14 @@ class OfferApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
+        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').
+        :type fields: str
         :param q: LISP-style filter expression (e.g., '(= status \\
         :type q: str
         :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
         :type s: str
+        :param search: Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3174,8 +3619,10 @@ class OfferApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
+            fields=fields,
             q=q,
             s=s,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3183,7 +3630,7 @@ class OfferApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer",
+            '200': "CrudListBaseResponseOrmWorkloadOffer",
             '400': "str",
             '500': "str",
         }
@@ -3204,8 +3651,10 @@ class OfferApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
+        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=256)]], Field(description="Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3218,10 +3667,10 @@ class OfferApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer]:
+    ) -> ApiResponse[CrudListBaseResponseOrmWorkloadOffer]:
         """query offers
 
-        Query offers with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query offers with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3229,10 +3678,14 @@ class OfferApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
+        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').
+        :type fields: str
         :param q: LISP-style filter expression (e.g., '(= status \\
         :type q: str
         :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
         :type s: str
+        :param search: Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3259,8 +3712,10 @@ class OfferApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
+            fields=fields,
             q=q,
             s=s,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3268,7 +3723,7 @@ class OfferApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer",
+            '200': "CrudListBaseResponseOrmWorkloadOffer",
             '400': "str",
             '500': "str",
         }
@@ -3289,8 +3744,10 @@ class OfferApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
+        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=256)]], Field(description="Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3306,7 +3763,7 @@ class OfferApi:
     ) -> RESTResponseType:
         """query offers
 
-        Query offers with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+        Query offers with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3314,10 +3771,14 @@ class OfferApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
+        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').
+        :type fields: str
         :param q: LISP-style filter expression (e.g., '(= status \\
         :type q: str
         :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
         :type s: str
+        :param search: Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3344,8 +3805,10 @@ class OfferApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
+            fields=fields,
             q=q,
             s=s,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3353,7 +3816,7 @@ class OfferApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer",
+            '200': "CrudListBaseResponseOrmWorkloadOffer",
             '400': "str",
             '500': "str",
         }
@@ -3369,8 +3832,10 @@ class OfferApi:
         org_id,
         page_size,
         page_number,
+        fields,
         q,
         s,
+        search,
         _request_auth,
         _content_type,
         _headers,
@@ -3403,6 +3868,10 @@ class OfferApi:
             
             _query_params.append(('page_number', page_number))
             
+        if fields is not None:
+            
+            _query_params.append(('fields', fields))
+            
         if q is not None:
             
             _query_params.append(('q', q))
@@ -3410,6 +3879,10 @@ class OfferApi:
         if s is not None:
             
             _query_params.append(('s', s))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
             
         # process the header parameters
         # process the form parameters
@@ -3780,8 +4253,9 @@ class OfferApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> str:
-        """sync offer from its partner. Such as AWS marketplace, Azure marketplace or GCP marketplace.
+        """Sync Offer
 
+        Sync the given offer from its partner. Such as AWS marketplace, Azure marketplace or GCP marketplace.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3853,8 +4327,9 @@ class OfferApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[str]:
-        """sync offer from its partner. Such as AWS marketplace, Azure marketplace or GCP marketplace.
+        """Sync Offer
 
+        Sync the given offer from its partner. Such as AWS marketplace, Azure marketplace or GCP marketplace.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3926,8 +4401,9 @@ class OfferApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """sync offer from its partner. Such as AWS marketplace, Azure marketplace or GCP marketplace.
+        """Sync Offer
 
+        Sync the given offer from its partner. Such as AWS marketplace, Azure marketplace or GCP marketplace.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -4342,6 +4818,316 @@ class OfferApi:
         return self.api_client.param_serialize(
             method='PATCH',
             resource_path='/org/{orgId}/offer/{offerId}/metaInfo',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def update_offer_price(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        offer_id: Annotated[StrictStr, Field(description="Offer ID")],
+        data: Annotated[UpdateProductPriceRequest, Field(description="the unified pricing changes")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> UpdateProductPriceResponse:
+        """Update offer pricing (unified format)
+
+        Add new usage dimensions or update existing dimension rates (at negotiated rates) on a released AWS private offer. AWS validates whether modifying an existing dimension is permitted. A new dimension must already exist on the product's public offer.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param offer_id: Offer ID (required)
+        :type offer_id: str
+        :param data: the unified pricing changes (required)
+        :type data: UpdateProductPriceRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_offer_price_serialize(
+            org_id=org_id,
+            offer_id=offer_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UpdateProductPriceResponse",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def update_offer_price_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        offer_id: Annotated[StrictStr, Field(description="Offer ID")],
+        data: Annotated[UpdateProductPriceRequest, Field(description="the unified pricing changes")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[UpdateProductPriceResponse]:
+        """Update offer pricing (unified format)
+
+        Add new usage dimensions or update existing dimension rates (at negotiated rates) on a released AWS private offer. AWS validates whether modifying an existing dimension is permitted. A new dimension must already exist on the product's public offer.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param offer_id: Offer ID (required)
+        :type offer_id: str
+        :param data: the unified pricing changes (required)
+        :type data: UpdateProductPriceRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_offer_price_serialize(
+            org_id=org_id,
+            offer_id=offer_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UpdateProductPriceResponse",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def update_offer_price_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        offer_id: Annotated[StrictStr, Field(description="Offer ID")],
+        data: Annotated[UpdateProductPriceRequest, Field(description="the unified pricing changes")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Update offer pricing (unified format)
+
+        Add new usage dimensions or update existing dimension rates (at negotiated rates) on a released AWS private offer. AWS validates whether modifying an existing dimension is permitted. A new dimension must already exist on the product's public offer.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param offer_id: Offer ID (required)
+        :type offer_id: str
+        :param data: the unified pricing changes (required)
+        :type data: UpdateProductPriceRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_offer_price_serialize(
+            org_id=org_id,
+            offer_id=offer_id,
+            data=data,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UpdateProductPriceResponse",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _update_offer_price_serialize(
+        self,
+        org_id,
+        offer_id,
+        data,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if offer_id is not None:
+            _path_params['offerId'] = offer_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if data is not None:
+            _body_params = data
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PATCH',
+            resource_path='/org/{orgId}/offer/{offerId}/price',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

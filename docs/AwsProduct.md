@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **repositories** | [**List[AwsProductRepository]**](AwsProductRepository.md) |  | [optional] 
 **signature_verification_keys** | [**List[AwsProductSignatureVerificationKey]**](AwsProductSignatureVerificationKey.md) |  | [optional] 
 **support_information** | [**AwsProductSupportInformation**](AwsProductSupportInformation.md) |  | [optional] 
+**targeting** | [**AwsProductTargeting**](AwsProductTargeting.md) | Targeting is the allowlist of a Limited-visibility product: the buyer AWS accounts that can view and subscribe to it before it goes Public. Read from DescribeEntity; written with UpdateTargeting. | [optional] 
 **versions** | [**List[AwsProductVersion]**](AwsProductVersion.md) |  | [optional] 
 **data_feed_product_id** | **str** | The product Id in AWS Marketplace Data Feed Service. | [optional] 
 **listing_id** | **str** | The listing ID in AWS Marketplace. | [optional] 

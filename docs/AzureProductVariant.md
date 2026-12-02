@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **reference_variant_id** | **str** |  | [optional] 
 **resource_type** | **str** |  | [optional] 
 **state** | **str** |  | [optional] 
+**sub_type** | [**AzureProductVariantSubType**](AzureProductVariantSubType.md) |  | [optional] 
 
 ## Example
 

@@ -28,6 +28,7 @@ class GcpPeriodDurationUnit(str, Enum):
     allowed enum values
     """
     GcpPeriodDurationUnit_MONTHLY_PERIOD = 'MONTHLY_PERIOD'
+    GcpPeriodDurationUnit_QUARTERLY_PERIOD = 'QUARTERLY_PERIOD'
     GcpPeriodDurationUnit_YEARLY_PERIOD = 'YEARLY_PERIOD'
 
     @classmethod

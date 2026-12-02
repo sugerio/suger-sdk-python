@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **display_quantity** | **int** | such as 1 | [optional] 
 **metric_id** | **str** | such as \&quot;Starter_storage\&quot; | [optional] 
 **price_tiers** | [**List[GcpPriceTier]**](GcpPriceTier.md) |  | [optional] 
+**sku_id** | **str** | SkuID is the short id of the usage SKU this fee was priced from (\&quot;6433-8887-7596\&quot;). Written only by the Commerce Producer API sync; absent on gcp-chrome-scraped plans. | [optional] 
 
 ## Example
 

@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.aws_marketplace_cppo_discount_type import AwsMarketplaceCppoDiscountType
@@ -34,7 +35,7 @@ class AwsMarketplaceCppoOpportunity(BaseModel):
     """
     AwsMarketplaceCppoOpportunity
     """ # noqa: E501
-    created_date: Optional[StrictStr] = Field(default=None, alias="CreatedDate")
+    created_date: Optional[datetime] = Field(default=None, alias="CreatedDate")
     description: Optional[StrictStr] = Field(default=None, alias="Description")
     dimensions: Optional[List[AwsProductDimension]] = Field(default=None, alias="Dimensions")
     manufacturer_account_id: Optional[StrictStr] = Field(default=None, alias="ManufacturerAccountId")
@@ -48,11 +49,12 @@ class AwsMarketplaceCppoOpportunity(BaseModel):
     status: Optional[StrictStr] = Field(default=None, alias="Status")
     terms: Optional[List[AwsMarketplaceCppoOpportunityTerm]] = Field(default=None, alias="Terms")
     discount_type: Optional[AwsMarketplaceCppoDiscountType] = Field(default=None, description="The following fields are not from aws catalog API, only used for cppo_out offer create. They shouldn't be read in other places because they will absent when fetch opportunity from aws catalog API.", alias="discountType")
-    maximum_agreement_start_date: Optional[StrictStr] = Field(default=None, description="Use this field to modify and control the product agreement duration.", alias="maximumAgreementStartDate")
+    maximum_agreement_start_date: Optional[datetime] = Field(default=None, description="Use this field to modify and control the product agreement duration.", alias="maximumAgreementStartDate")
     opportunity_duration_type: Optional[AwsMarketplaceCppoDurationType] = Field(default=None, alias="opportunityDurationType")
     opportunity_id: Optional[StrictStr] = Field(default=None, alias="opportunityId")
     partner_id: Optional[StrictStr] = Field(default=None, alias="partnerId")
-    __properties: ClassVar[List[str]] = ["CreatedDate", "Description", "Dimensions", "ManufacturerAccountId", "ManufacturerLegalName", "Name", "OfferDetails", "PreExistingBuyerAgreement", "ProductId", "ProductName", "Rules", "Status", "Terms", "discountType", "maximumAgreementStartDate", "opportunityDurationType", "opportunityId", "partnerId"]
+    reseller_role: Optional[StrictStr] = Field(default=None, description="The role of the reseller that receives the authorization: ChannelPartner or Distributor. Defaults to ChannelPartner when omitted. ChannelPartner: the channel partner uses the authorization to create CPPOs for buyers. Distributor: for AWS Brazil 2P only. partnerId must be AWS Brazil (664418980131), which creates the offer for the buyer. AWS Brazil accepts no other role. A Distributor authorization requires a SaaS product, opportunityDurationType ONE_TIME, one buyerAwsAccountIds entry, currency USD, eulaType CUSTOM, and the BR entry of metaInfo.awsCppoAcknowledgments with both acknowledgments true. Unsupported fields, such as info.awsNetPaymentTerm, are removed on create.", alias="resellerRole")
+    __properties: ClassVar[List[str]] = ["CreatedDate", "Description", "Dimensions", "ManufacturerAccountId", "ManufacturerLegalName", "Name", "OfferDetails", "PreExistingBuyerAgreement", "ProductId", "ProductName", "Rules", "Status", "Terms", "discountType", "maximumAgreementStartDate", "opportunityDurationType", "opportunityId", "partnerId", "resellerRole"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -62,6 +64,16 @@ class AwsMarketplaceCppoOpportunity(BaseModel):
 
         if value not in set(['Active', 'Restricted', 'Complete']):
             raise ValueError("must be one of enum values ('Active', 'Restricted', 'Complete')")
+        return value
+
+    @field_validator('reseller_role')
+    def reseller_role_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['ChannelPartner', 'Distributor']):
+            raise ValueError("must be one of enum values ('ChannelPartner', 'Distributor')")
         return value
 
     model_config = ConfigDict(
@@ -159,7 +171,8 @@ class AwsMarketplaceCppoOpportunity(BaseModel):
             "maximumAgreementStartDate": obj.get("maximumAgreementStartDate"),
             "opportunityDurationType": obj.get("opportunityDurationType"),
             "opportunityId": obj.get("opportunityId"),
-            "partnerId": obj.get("partnerId")
+            "partnerId": obj.get("partnerId"),
+            "resellerRole": obj.get("resellerRole")
         })
         return _obj
 

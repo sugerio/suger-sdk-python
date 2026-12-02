@@ -21,6 +21,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from suger_sdk_python.models.aws_end_time_behavior import AwsEndTimeBehavior
 from suger_sdk_python.models.aws_marketplace_agreement_status import AwsMarketplaceAgreementStatus
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,6 +35,10 @@ class AwsMarketplaceAgreementV2(BaseModel):
     agreement_type: Optional[StrictStr] = Field(default=None, alias="agreementType")
     buyer_account_id: Optional[StrictStr] = Field(default=None, description="The AWS Account Id of the buyer in AWS Marketplace", alias="buyerAccountId")
     end_time: Optional[datetime] = Field(default=None, alias="endTime")
+    end_time_behavior: Optional[AwsEndTimeBehavior] = Field(default=None, description="Renewal end-of-term behavior for pre-authorized auto-renewal (PAR), read from DescribeAgreement. Present only while ACTIVE with an end time; nil for terminal/perpetual.", alias="endTimeBehavior")
+    free_trial_end_time: Optional[datetime] = Field(default=None, description="When the agreement's free trial ends, from the AWS Agreement API (SearchAgreements FreeTrialEndTime / DescribeAgreement FreeTrialSummary.TrialEndTime). nil when the agreement has no trial, or when it was built from an EventBridge event. For a legacy trial it equals EndTime.", alias="freeTrialEndTime")
+    initial_agreement_id: Optional[StrictStr] = Field(default=None, description="Root of the agreement provenance chain (DescribeAgreement.InitialAgreementId). Present on every agreement incl. terminal ones; equals the agreement's own id for standalone agreements, or the chain root for renewals. The single stored renewal-chain grouping key — predecessor and cycle \"N of M\" are DERIVED at read time from this + StartTime ordering (data-model Entity 3).", alias="initialAgreementId")
+    license_arn: Optional[StrictStr] = Field(default=None, description="AWS License Manager license ARN associated with this agreement (Concurrent Agreement support).", alias="licenseArn")
     offer_id: Optional[StrictStr] = Field(default=None, description="AWS Marketplace Offer Id", alias="offerId")
     offer_set_id: Optional[StrictStr] = Field(default=None, description="AWS Marketplace OfferSet Id, available for agreements originated from an offer associated with an offerSet.", alias="offerSetId")
     product_id: Optional[StrictStr] = Field(default=None, description="AWS Marketplace Product Id", alias="productId")
@@ -41,7 +46,7 @@ class AwsMarketplaceAgreementV2(BaseModel):
     seller_account_id: Optional[StrictStr] = Field(default=None, description="The AWS Account Id of the seller in AWS Marketplace", alias="sellerAccountId")
     start_time: Optional[datetime] = Field(default=None, alias="startTime")
     status: Optional[AwsMarketplaceAgreementStatus] = None
-    __properties: ClassVar[List[str]] = ["acceptanceTime", "agreementId", "agreementType", "buyerAccountId", "endTime", "offerId", "offerSetId", "productId", "productType", "sellerAccountId", "startTime", "status"]
+    __properties: ClassVar[List[str]] = ["acceptanceTime", "agreementId", "agreementType", "buyerAccountId", "endTime", "endTimeBehavior", "freeTrialEndTime", "initialAgreementId", "licenseArn", "offerId", "offerSetId", "productId", "productType", "sellerAccountId", "startTime", "status"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,6 +87,9 @@ class AwsMarketplaceAgreementV2(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of end_time_behavior
+        if self.end_time_behavior:
+            _dict['endTimeBehavior'] = self.end_time_behavior.to_dict()
         return _dict
 
     @classmethod
@@ -99,6 +107,10 @@ class AwsMarketplaceAgreementV2(BaseModel):
             "agreementType": obj.get("agreementType"),
             "buyerAccountId": obj.get("buyerAccountId"),
             "endTime": obj.get("endTime"),
+            "endTimeBehavior": AwsEndTimeBehavior.from_dict(obj["endTimeBehavior"]) if obj.get("endTimeBehavior") is not None else None,
+            "freeTrialEndTime": obj.get("freeTrialEndTime"),
+            "initialAgreementId": obj.get("initialAgreementId"),
+            "licenseArn": obj.get("licenseArn"),
             "offerId": obj.get("offerId"),
             "offerSetId": obj.get("offerSetId"),
             "productId": obj.get("productId"),

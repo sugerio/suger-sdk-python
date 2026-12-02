@@ -37,9 +37,12 @@ class TestAwsMarketplaceEventBridgeEventAgreement(unittest.TestCase):
         if include_optional:
             return AwsMarketplaceEventBridgeEventAgreement(
                 acceptance_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                auto_renewal_enabled = True,
+                days_before_end_time = 56,
                 end_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 id = '',
                 intent = '',
+                previous_agreement_id = '',
                 start_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 status = ''
             )

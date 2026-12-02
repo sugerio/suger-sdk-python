@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **discount** | [**GcpMarketplacePrivateOfferPriceModelDiscount**](GcpMarketplacePrivateOfferPriceModelDiscount.md) |  | [optional] 
-**sku_discounts** | **List[object]** | TODO: need to define the type | [optional] 
+**sku_discounts** | [**List[GcpPrivateOfferSkuDiscount]**](GcpPrivateOfferSkuDiscount.md) |  | [optional] 
 
 ## Example
 

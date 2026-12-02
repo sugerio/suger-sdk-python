@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Suger API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -20,7 +19,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr
 from typing import List
 from typing_extensions import Annotated
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_legacy_rds_db_lib_identity_api_client import GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient
+from suger_sdk_python.models.lib_identity_api_client import LibIdentityApiClient
 
 from suger_sdk_python.api_client import ApiClient, RequestSerialized
 from suger_sdk_python.api_response import ApiResponse
@@ -57,7 +56,7 @@ class APIApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient:
+    ) -> LibIdentityApiClient:
         """get api client
 
         Get the API client by ID.
@@ -98,7 +97,7 @@ class APIApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient",
+            '200': "LibIdentityApiClient",
             '400': "str",
             '500': "str",
         }
@@ -130,7 +129,7 @@ class APIApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient]:
+    ) -> ApiResponse[LibIdentityApiClient]:
         """get api client
 
         Get the API client by ID.
@@ -171,7 +170,7 @@ class APIApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient",
+            '200': "LibIdentityApiClient",
             '400': "str",
             '500': "str",
         }
@@ -244,7 +243,7 @@ class APIApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient",
+            '200': "LibIdentityApiClient",
             '400': "str",
             '500': "str",
         }
@@ -338,7 +337,7 @@ class APIApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> List[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient]:
+    ) -> List[LibIdentityApiClient]:
         """list api clients
 
         List all API clients in the given organization.
@@ -376,7 +375,7 @@ class APIApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient]",
+            '200': "List[LibIdentityApiClient]",
             '400': "str",
             '500': "str",
         }
@@ -407,7 +406,7 @@ class APIApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[List[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient]]:
+    ) -> ApiResponse[List[LibIdentityApiClient]]:
         """list api clients
 
         List all API clients in the given organization.
@@ -445,7 +444,7 @@ class APIApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient]",
+            '200': "List[LibIdentityApiClient]",
             '400': "str",
             '500': "str",
         }
@@ -514,7 +513,7 @@ class APIApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient]",
+            '200': "List[LibIdentityApiClient]",
             '400': "str",
             '500': "str",
         }

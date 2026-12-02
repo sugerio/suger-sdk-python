@@ -5,9 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**change_set_id** | **str** | The ID of the change set the event announces. | [optional] 
+**change_set_name** | **str** | The name the submitter gave the change set. | [optional] 
+**end_time** | **datetime** | When the change set finished. | [optional] 
 **acceptor** | [**AwsMarketplaceEventBridgeEventAccount**](AwsMarketplaceEventBridgeEventAccount.md) |  | [optional] 
 **agreement** | [**AwsMarketplaceEventBridgeEventAgreement**](AwsMarketplaceEventBridgeEventAgreement.md) |  | [optional] 
 **catalog** | **str** |  | [optional] 
+**end_time_behavior** | [**AwsMarketplaceEventBridgeEndTimeBehavior**](AwsMarketplaceEventBridgeEndTimeBehavior.md) |  | [optional] 
 **event_category** | **str** |  | [optional] 
 **event_id** | **str** |  | [optional] 
 **event_name** | **str** |  | [optional] 
@@ -20,6 +24,7 @@ Name | Type | Description | Notes
 **offer** | [**AwsMarketplaceEventBridgeEventOffer**](AwsMarketplaceEventBridgeEventOffer.md) |  | [optional] 
 **product** | [**AwsMarketplaceEventBridgeEventProduct**](AwsMarketplaceEventBridgeEventProduct.md) |  | [optional] 
 **proposer** | [**AwsMarketplaceEventBridgeEventAccount**](AwsMarketplaceEventBridgeEventAccount.md) |  | [optional] 
+**renewal_summary** | [**AwsMarketplaceEventBridgeEventRenewalSummary**](AwsMarketplaceEventBridgeEventRenewalSummary.md) |  | [optional] 
 **request_id** | **str** |  | [optional] 
 **request_parameters** | **object** |  | [optional] 
 **resale_authorization** | [**AwsMarketplaceEventBridgeEventResaleAuthorization**](AwsMarketplaceEventBridgeEventResaleAuthorization.md) |  | [optional] 

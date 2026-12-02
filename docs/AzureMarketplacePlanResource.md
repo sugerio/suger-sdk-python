@@ -5,9 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**container_technical_configuration** | [**AzureMarketplaceContainerPlanTechnicalConfiguration**](AzureMarketplaceContainerPlanTechnicalConfiguration.md) |  | [optional] 
 **plan** | [**AzureMarketplacePlan**](AzureMarketplacePlan.md) |  | [optional] 
 **plan_listing** | [**AzureMarketplacePlanListing**](AzureMarketplacePlanListing.md) |  | [optional] 
 **price_and_availability_plan** | [**AzureMarketplacePriceAndAvailabilityPlan**](AzureMarketplacePriceAndAvailabilityPlan.md) |  | [optional] 
+**vm_technical_configuration** | [**AzureMarketplaceVMPlanTechnicalConfiguration**](AzureMarketplaceVMPlanTechnicalConfiguration.md) |  | [optional] 
 
 ## Example
 

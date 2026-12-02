@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
@@ -28,7 +29,7 @@ class AzureMarketplaceMeteringUsageEvent(BaseModel):
     AzureMarketplaceMeteringUsageEvent
     """ # noqa: E501
     dimension: Optional[StrictStr] = Field(default=None, description="Dimension identifier")
-    effective_start_time: Optional[StrictStr] = Field(default=None, description="Time in UTC when the usage event occurred", alias="effectiveStartTime")
+    effective_start_time: Optional[datetime] = Field(default=None, description="Time in UTC when the usage event occurred", alias="effectiveStartTime")
     plan_id: Optional[StrictStr] = Field(default=None, description="Plan associated with the purchased offer", alias="planId")
     quantity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of units consumed")
     resource_id: Optional[StrictStr] = Field(default=None, description="subscriptionId property value for SaaS offer subscriptions; resourceUsageId property on the managed application resource for managed application offers. For managed applications, only use one of resourceId or resourceUri.", alias="resourceId")

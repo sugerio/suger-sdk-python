@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.snowflake_marketplace_plan_installment_schedule import SnowflakeMarketplacePlanInstallmentSchedule
 from typing import Optional, Set
@@ -28,10 +28,11 @@ class SnowflakeMarketplaceOfferPaymentTerms(BaseModel):
     """
     SnowflakeMarketplaceOfferPaymentTerms
     """ # noqa: E501
-    allowed_payment_methods: Optional[List[StrictStr]] = Field(default=None, description="Allowed payment methods. Accepted values are CREDIT_CARD, INSTALLMENT.")
+    allowed_payment_methods: Optional[List[StrictStr]] = Field(default=None, description="Allowed payment methods. Accepted values are CREDIT_CARD, INVOICE.")
     installment_schedule: Optional[SnowflakeMarketplacePlanInstallmentSchedule] = Field(default=None, description="The installment schedule for the offer.")
-    payment_type: Optional[StrictStr] = Field(default=None, description="The pricing plan payment types. Accepted values are INVOICE, CREDIT_CARD, INSTALLMENT.")
-    __properties: ClassVar[List[str]] = ["allowed_payment_methods", "installment_schedule", "payment_type"]
+    net_payment_terms_days: Optional[StrictInt] = Field(default=None, description="Net payment terms in days. Accepted values are 30, 60, 90. Omit for \"Due on receipt\".")
+    payment_type: Optional[StrictStr] = Field(default=None, description="The payment type. Accepted values are FULL, UPFRONT, INSTALLMENT.")
+    __properties: ClassVar[List[str]] = ["allowed_payment_methods", "installment_schedule", "net_payment_terms_days", "payment_type"]
 
     @field_validator('payment_type')
     def payment_type_validate_enum(cls, value):
@@ -39,8 +40,8 @@ class SnowflakeMarketplaceOfferPaymentTerms(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['INVOICE', 'CREDIT_CARD', 'INSTALLMENT']):
-            raise ValueError("must be one of enum values ('INVOICE', 'CREDIT_CARD', 'INSTALLMENT')")
+        if value not in set(['FULL', 'UPFRONT', 'INSTALLMENT']):
+            raise ValueError("must be one of enum values ('FULL', 'UPFRONT', 'INSTALLMENT')")
         return value
 
     model_config = ConfigDict(
@@ -99,6 +100,7 @@ class SnowflakeMarketplaceOfferPaymentTerms(BaseModel):
         _obj = cls.model_validate({
             "allowed_payment_methods": obj.get("allowed_payment_methods"),
             "installment_schedule": SnowflakeMarketplacePlanInstallmentSchedule.from_dict(obj["installment_schedule"]) if obj.get("installment_schedule") is not None else None,
+            "net_payment_terms_days": obj.get("net_payment_terms_days"),
             "payment_type": obj.get("payment_type")
         })
         return _obj

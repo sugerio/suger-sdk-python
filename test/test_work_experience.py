@@ -37,9 +37,9 @@ class TestWorkExperience(unittest.TestCase):
         if include_optional:
             return WorkExperience(
                 current = True,
-                end_date = '',
+                end_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 organization_name = '',
-                start_date = '',
+                start_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 title = ''
             )
         else:

@@ -33,6 +33,14 @@ class MeteringUsageRecordGroupMetaInfo(BaseModel):
     """ # noqa: E501
     skip_validation: Optional[StrictBool] = Field(default=None, description="If it is true, the validation of the usage record group is skipped.", alias="SkipValidation")
     billable_records: Optional[List[MeteringUsageRecord]] = Field(default=None, description="for usage metering API v2", alias="billableRecords")
+    chargebee_credit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The credit this record granted, as a Chargebee currency amount, added to the entitlement term's credit as-is. Set only on credit markers.", alias="chargebeeCreditAmount")
+    chargebee_credit_granted: Optional[StrictBool] = Field(default=None, description="Whether the credit in ChargebeeCreditAmount was actually granted on the entitlement term. The marker is written before the grant, so a record carrying an amount with this false is an interrupted grant that the next sync completes rather than leaving the buyer over-billed.", alias="chargebeeCreditGranted")
+    chargebee_cumulative_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The running total accounted for so far for the window, major units. Settlement lowers it to the net invoiced figure, so it is not what the live step diffs against.", alias="chargebeeCumulativeAmount")
+    chargebee_gross_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gross Chargebee figure this record was built from, major units. The live counter is gross and never moves when a discount or a void lowers the cumulative, so the live step diffs against this to tell real new usage from an accounting adjustment.", alias="chargebeeGrossAmount")
+    chargebee_invoice_id: Optional[StrictStr] = Field(default=None, description="The Chargebee invoice this record settled. Empty on records the hourly step wrote, which read the usage counter before any invoice existed.", alias="chargebeeInvoiceID")
+    chargebee_metered_item_price_id: Optional[StrictStr] = Field(default=None, description="The Chargebee metered addon item price the usage belongs to.", alias="chargebeeMeteredItemPriceID")
+    chargebee_subscription_id: Optional[StrictStr] = Field(default=None, description="The Chargebee subscription the usage belongs to. Set on records with source CHARGEBEE.", alias="chargebeeSubscriptionID")
+    chargebee_usage_date_from: Optional[StrictInt] = Field(default=None, description="The start of the Chargebee billing window as unix seconds, matched as an integer.", alias="chargebeeUsageDateFrom")
     erp_invoice_id: Optional[StrictStr] = Field(default=None, description="ERP invoice ID for tracking usage against external ERP service.", alias="erpInvoiceID")
     lago_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The lago amount (in dollars) of the customer. This field keeps the largest of the monthly amount. So it can only be updated when the invoice month increases.", alias="lagoAmount")
     lago_subscription_id: Optional[StrictStr] = Field(default=None, description="The lago subscription ID of the customer.", alias="lagoSubscriptionID")
@@ -43,7 +51,12 @@ class MeteringUsageRecordGroupMetaInfo(BaseModel):
     metronome_invoice_id: Optional[StrictStr] = Field(default=None, description="The metronome invoice ID of the customer.", alias="metronomeInvoiceID")
     metronome_monthly_invoice_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The metronome monthly invoice amount (in dollars) of the customer. This field keeps the largest amount of the invoice month. So it can only be updated when the invoice month increases.", alias="metronomeMonthlyInvoiceAmount")
     metronome_monthly_invoice_amount_adjusted: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The metronome monthly invoice amount (in dollars) of the customer, which is adjusted by the seller. This field is populated only when the invoice amount is decreased by the seller via credit granting.", alias="metronomeMonthlyInvoiceAmountAdjusted")
+    orb_invoice_credit_back: Optional[StrictBool] = Field(default=None, description="Whether the void orb invoice has been credited back.", alias="orbInvoiceCreditBack")
+    orb_invoice_credit_back_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The credited-back amount (in dollars) for a voided orb invoice.", alias="orbInvoiceCreditBackAmount")
+    orb_invoice_id: Optional[StrictStr] = Field(default=None, description="The orb invoice ID of the customer.", alias="orbInvoiceID")
+    orb_subscription_ids: Optional[List[StrictStr]] = Field(default=None, description="The Orb subscriptions whose usage this record holds. Set on records with source ORB.", alias="orbSubscriptionIDs")
     origin_records: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="The original records reported by the customer before convertion. If no dimension mapping is applied, this field is the same as the records field.", alias="originRecords")
+    report_error_message: Optional[StrictStr] = Field(default=None, description="The marketplace error from the hourly report that last failed for this group. Set when the group becomes REPORT_FAILED and cleared on the next status change.", alias="reportErrorMessage")
     source: Optional[UsageRecordGroupSource] = Field(default=None, description="The source of the usage record group. Can be from Suger API or other third party services, such as Metronome.")
     stripe_invoice_id: Optional[StrictStr] = Field(default=None, alias="stripeInvoiceID")
     stripe_period_end_time: Optional[datetime] = Field(default=None, description="The stripe period end time of the summary or invoice. UTC time in format \"YYYY-MM-DDTHH:MM:SSZ\".", alias="stripePeriodEndTime")
@@ -53,7 +66,7 @@ class MeteringUsageRecordGroupMetaInfo(BaseModel):
     stripe_usage_record_summary_total_usage: Optional[StrictInt] = Field(default=None, alias="stripeUsageRecordSummaryTotalUsage")
     timestamp: Optional[datetime] = Field(default=None, description="The timestamp (UTC)) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used.")
     usage_allocations: Optional[Dict[str, List[UsageAllocation]]] = Field(default=None, description="usage allocation information, dimension key -> UsageAllocation array. Only supported for AWS marketplace usage metering at this moment.", alias="usageAllocations")
-    __properties: ClassVar[List[str]] = ["SkipValidation", "billableRecords", "erpInvoiceID", "lagoAmount", "lagoSubscriptionID", "lagoUsageStartTime", "metronomeDailyCostAmount", "metronomeInvoiceCreditBack", "metronomeInvoiceCreditBackAmount", "metronomeInvoiceID", "metronomeMonthlyInvoiceAmount", "metronomeMonthlyInvoiceAmountAdjusted", "originRecords", "source", "stripeInvoiceID", "stripePeriodEndTime", "stripePeriodStartTime", "stripeSubscriptionItemID", "stripeUsageRecordSummaryID", "stripeUsageRecordSummaryTotalUsage", "timestamp", "usageAllocations"]
+    __properties: ClassVar[List[str]] = ["SkipValidation", "billableRecords", "chargebeeCreditAmount", "chargebeeCreditGranted", "chargebeeCumulativeAmount", "chargebeeGrossAmount", "chargebeeInvoiceID", "chargebeeMeteredItemPriceID", "chargebeeSubscriptionID", "chargebeeUsageDateFrom", "erpInvoiceID", "lagoAmount", "lagoSubscriptionID", "lagoUsageStartTime", "metronomeDailyCostAmount", "metronomeInvoiceCreditBack", "metronomeInvoiceCreditBackAmount", "metronomeInvoiceID", "metronomeMonthlyInvoiceAmount", "metronomeMonthlyInvoiceAmountAdjusted", "orbInvoiceCreditBack", "orbInvoiceCreditBackAmount", "orbInvoiceID", "orbSubscriptionIDs", "originRecords", "reportErrorMessage", "source", "stripeInvoiceID", "stripePeriodEndTime", "stripePeriodStartTime", "stripeSubscriptionItemID", "stripeUsageRecordSummaryID", "stripeUsageRecordSummaryTotalUsage", "timestamp", "usageAllocations"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -124,6 +137,14 @@ class MeteringUsageRecordGroupMetaInfo(BaseModel):
         _obj = cls.model_validate({
             "SkipValidation": obj.get("SkipValidation"),
             "billableRecords": [MeteringUsageRecord.from_dict(_item) for _item in obj["billableRecords"]] if obj.get("billableRecords") is not None else None,
+            "chargebeeCreditAmount": obj.get("chargebeeCreditAmount"),
+            "chargebeeCreditGranted": obj.get("chargebeeCreditGranted"),
+            "chargebeeCumulativeAmount": obj.get("chargebeeCumulativeAmount"),
+            "chargebeeGrossAmount": obj.get("chargebeeGrossAmount"),
+            "chargebeeInvoiceID": obj.get("chargebeeInvoiceID"),
+            "chargebeeMeteredItemPriceID": obj.get("chargebeeMeteredItemPriceID"),
+            "chargebeeSubscriptionID": obj.get("chargebeeSubscriptionID"),
+            "chargebeeUsageDateFrom": obj.get("chargebeeUsageDateFrom"),
             "erpInvoiceID": obj.get("erpInvoiceID"),
             "lagoAmount": obj.get("lagoAmount"),
             "lagoSubscriptionID": obj.get("lagoSubscriptionID"),
@@ -134,7 +155,12 @@ class MeteringUsageRecordGroupMetaInfo(BaseModel):
             "metronomeInvoiceID": obj.get("metronomeInvoiceID"),
             "metronomeMonthlyInvoiceAmount": obj.get("metronomeMonthlyInvoiceAmount"),
             "metronomeMonthlyInvoiceAmountAdjusted": obj.get("metronomeMonthlyInvoiceAmountAdjusted"),
+            "orbInvoiceCreditBack": obj.get("orbInvoiceCreditBack"),
+            "orbInvoiceCreditBackAmount": obj.get("orbInvoiceCreditBackAmount"),
+            "orbInvoiceID": obj.get("orbInvoiceID"),
+            "orbSubscriptionIDs": obj.get("orbSubscriptionIDs"),
             "originRecords": obj.get("originRecords"),
+            "reportErrorMessage": obj.get("reportErrorMessage"),
             "source": obj.get("source"),
             "stripeInvoiceID": obj.get("stripeInvoiceID"),
             "stripePeriodEndTime": obj.get("stripePeriodEndTime"),

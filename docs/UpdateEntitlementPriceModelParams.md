@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**apply_time** | **str** |  | [optional] 
+**apply_time** | **datetime** |  | [optional] 
 **billable_dimensions** | [**List[BillableDimension]**](BillableDimension.md) |  | [optional] 
 **commits** | [**List[CommitDimension]**](CommitDimension.md) |  | [optional] 
 

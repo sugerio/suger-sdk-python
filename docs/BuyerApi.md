@@ -187,7 +187,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_credit_wallet**
-> BillingWallet create_credit_wallet(org_id, buyer_id)
+> BillingWallet create_credit_wallet(org_id, buyer_id, request)
 
 create credit wallet
 
@@ -200,6 +200,7 @@ create a new credit wallet for the buyer.
 ```python
 import suger_sdk_python
 from suger_sdk_python.models.billing_wallet import BillingWallet
+from suger_sdk_python.models.create_credit_wallet_param import CreateCreditWalletParam
 from suger_sdk_python.rest import ApiException
 from pprint import pprint
 
@@ -226,10 +227,11 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     api_instance = suger_sdk_python.BuyerApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
     buyer_id = 'buyer_id_example' # str | Buyer ID
+    request = suger_sdk_python.CreateCreditWalletParam() # CreateCreditWalletParam | Request body
 
     try:
         # create credit wallet
-        api_response = api_instance.create_credit_wallet(org_id, buyer_id)
+        api_response = api_instance.create_credit_wallet(org_id, buyer_id, request)
         print("The response of BuyerApi->create_credit_wallet:\n")
         pprint(api_response)
     except Exception as e:
@@ -245,6 +247,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**| Organization ID | 
  **buyer_id** | **str**| Buyer ID | 
+ **request** | [**CreateCreditWalletParam**](CreateCreditWalletParam.md)| Request body | 
 
 ### Return type
 
@@ -256,7 +259,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -525,7 +528,7 @@ Name | Type | Description  | Notes
 
 list buyers
 
-list buyers by the given organization with pagination and optional filters.
+List buyers under the given organization with pagination and optional filters. NOTE: limit defaults to 1000 — always pass one. Use QueryBuyers when you need to select fields, sort, or read fewer than a page.
 
 ### Example
 
@@ -611,11 +614,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **query_buyers**
-> GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer query_buyers(org_id, page_size=page_size, page_number=page_number, q=q, s=s)
+> CrudListBaseResponseOrmIdentityBuyer query_buyers(org_id, page_size=page_size, page_number=page_number, q=q, s=s)
 
 query buyers
 
-Query buyers with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+Query buyers with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
 
 ### Example
 
@@ -623,7 +626,7 @@ Query buyers with advanced filtering, sorting, and pagination using CRUD query l
 
 ```python
 import suger_sdk_python
-from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_crud_list_base_response_github_com_sugerio_marketplace_service_pkg_orm_identity_buyer import GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer
+from suger_sdk_python.models.crud_list_base_response_orm_identity_buyer import CrudListBaseResponseOrmIdentityBuyer
 from suger_sdk_python.rest import ApiException
 from pprint import pprint
 
@@ -678,7 +681,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer**](GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer.md)
+[**CrudListBaseResponseOrmIdentityBuyer**](CrudListBaseResponseOrmIdentityBuyer.md)
 
 ### Authorization
 
@@ -870,7 +873,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_credit_wallet**
-> BillingWallet update_credit_wallet(org_id, buyer_id, wallet_id)
+> BillingWallet update_credit_wallet(org_id, buyer_id, wallet_id, request)
 
 update credit wallet
 
@@ -883,6 +886,7 @@ update startTime or expireTime of the wallet.
 ```python
 import suger_sdk_python
 from suger_sdk_python.models.billing_wallet import BillingWallet
+from suger_sdk_python.models.update_credit_wallet_param import UpdateCreditWalletParam
 from suger_sdk_python.rest import ApiException
 from pprint import pprint
 
@@ -910,10 +914,11 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     org_id = 'org_id_example' # str | Organization ID
     buyer_id = 'buyer_id_example' # str | Buyer ID
     wallet_id = 'wallet_id_example' # str | Wallet ID
+    request = suger_sdk_python.UpdateCreditWalletParam() # UpdateCreditWalletParam | Request body
 
     try:
         # update credit wallet
-        api_response = api_instance.update_credit_wallet(org_id, buyer_id, wallet_id)
+        api_response = api_instance.update_credit_wallet(org_id, buyer_id, wallet_id, request)
         print("The response of BuyerApi->update_credit_wallet:\n")
         pprint(api_response)
     except Exception as e:
@@ -930,6 +935,7 @@ Name | Type | Description  | Notes
  **org_id** | **str**| Organization ID | 
  **buyer_id** | **str**| Buyer ID | 
  **wallet_id** | **str**| Wallet ID | 
+ **request** | [**UpdateCreditWalletParam**](UpdateCreditWalletParam.md)| Request body | 
 
 ### Return type
 
@@ -941,7 +947,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

@@ -5,7 +5,11 @@
 
 * `TimeUnit_DAY` (value: `'DAY'`)
 
+* `TimeUnit_WEEK` (value: `'WEEK'`)
+
 * `TimeUnit_MONTH` (value: `'MONTH'`)
+
+* `TimeUnit_QUARTER` (value: `'QUARTER'`)
 
 * `TimeUnit_YEAR` (value: `'YEAR'`)
 

@@ -27,8 +27,8 @@ class AwsMarketplaceEventBridgeEventLicense(BaseModel):
     """
     AwsMarketplaceEventBridgeEventLicense
     """ # noqa: E501
-    id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id"]
+    arn: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["arn"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,7 +81,7 @@ class AwsMarketplaceEventBridgeEventLicense(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": obj.get("id")
+            "arn": obj.get("arn")
         })
         return _obj
 

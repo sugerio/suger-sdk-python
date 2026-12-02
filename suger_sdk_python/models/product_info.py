@@ -30,6 +30,8 @@ from suger_sdk_python.models.commit_dimension import CommitDimension
 from suger_sdk_python.models.eula_type import EulaType
 from suger_sdk_python.models.gcp_marketplace_product import GcpMarketplaceProduct
 from suger_sdk_python.models.metering_dimension import MeteringDimension
+from suger_sdk_python.models.oracle_marketplace_product import OracleMarketplaceProduct
+from suger_sdk_python.models.pending_submission import PendingSubmission
 from suger_sdk_python.models.snowflake_marketplace_product import SnowflakeMarketplaceProduct
 from suger_sdk_python.models.stripe_product import StripeProduct
 from typing import Optional, Set
@@ -57,11 +59,13 @@ class ProductInfo(BaseModel):
     eula_type: Optional[EulaType] = Field(default=None, description="The public offer's EULA type.", alias="eulaType")
     eula_url: Optional[StrictStr] = Field(default=None, description="The public offer's EULA URL.", alias="eulaUrl")
     gcp_product: Optional[GcpMarketplaceProduct] = Field(default=None, alias="gcpProduct")
+    oracle_product: Optional[OracleMarketplaceProduct] = Field(default=None, alias="oracleProduct")
+    pending_submission: Optional[PendingSubmission] = Field(default=None, description="PendingSubmission reflects whether the product currently has an in-review or staged-but-not-live pricing/listing update. Azure sync persists this; full AWS SaaS GetProduct reads enrich it from open publish change sets without persisting it. Nil when no pending update is found or the optional lookup fails; omission does not establish publication or completion.", alias="pendingSubmission")
     refund_cancellation_policy: Optional[StrictStr] = Field(default=None, alias="refundCancellationPolicy")
     seller_notes: Optional[StrictStr] = Field(default=None, alias="sellerNotes")
     snowflake_product: Optional[SnowflakeMarketplaceProduct] = Field(default=None, alias="snowflakeProduct")
     stripe_product: Optional[StripeProduct] = Field(default=None, alias="stripeProduct")
-    __properties: ClassVar[List[str]] = ["alibabaProduct", "attributes", "awsAmiProduct", "awsContainerProduct", "awsMachineLearningProduct", "awsProfessionalServicesProduct", "awsPurchaseConstraints", "awsSaasProduct", "awsSnsSubscriptions", "azureProduct", "azureProductResource", "commits", "companyID", "currency", "dimensions", "eulaType", "eulaUrl", "gcpProduct", "refundCancellationPolicy", "sellerNotes", "snowflakeProduct", "stripeProduct"]
+    __properties: ClassVar[List[str]] = ["alibabaProduct", "attributes", "awsAmiProduct", "awsContainerProduct", "awsMachineLearningProduct", "awsProfessionalServicesProduct", "awsPurchaseConstraints", "awsSaasProduct", "awsSnsSubscriptions", "azureProduct", "azureProductResource", "commits", "companyID", "currency", "dimensions", "eulaType", "eulaUrl", "gcpProduct", "oracleProduct", "pendingSubmission", "refundCancellationPolicy", "sellerNotes", "snowflakeProduct", "stripeProduct"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -153,6 +157,12 @@ class ProductInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of gcp_product
         if self.gcp_product:
             _dict['gcpProduct'] = self.gcp_product.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of oracle_product
+        if self.oracle_product:
+            _dict['oracleProduct'] = self.oracle_product.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of pending_submission
+        if self.pending_submission:
+            _dict['pendingSubmission'] = self.pending_submission.to_dict()
         # override the default output from pydantic by calling `to_dict()` of snowflake_product
         if self.snowflake_product:
             _dict['snowflakeProduct'] = self.snowflake_product.to_dict()
@@ -189,6 +199,8 @@ class ProductInfo(BaseModel):
             "eulaType": obj.get("eulaType"),
             "eulaUrl": obj.get("eulaUrl"),
             "gcpProduct": GcpMarketplaceProduct.from_dict(obj["gcpProduct"]) if obj.get("gcpProduct") is not None else None,
+            "oracleProduct": OracleMarketplaceProduct.from_dict(obj["oracleProduct"]) if obj.get("oracleProduct") is not None else None,
+            "pendingSubmission": PendingSubmission.from_dict(obj["pendingSubmission"]) if obj.get("pendingSubmission") is not None else None,
             "refundCancellationPolicy": obj.get("refundCancellationPolicy"),
             "sellerNotes": obj.get("sellerNotes"),
             "snowflakeProduct": SnowflakeMarketplaceProduct.from_dict(obj["snowflakeProduct"]) if obj.get("snowflakeProduct") is not None else None,

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **one_time_credit** | [**GcpPriceValue**](GcpPriceValue.md) | The one time credit in amount of money | [optional] 
 **overage** | [**GcpMarketplacePrivateOfferPriceModelOverage**](GcpMarketplacePrivateOfferPriceModelOverage.md) |  | [optional] 
 **payg** | [**GcpMarketplacePrivateOfferPriceModelPayg**](GcpMarketplacePrivateOfferPriceModelPayg.md) | Pay as you go. | [optional] 
-**previous_credit_balance_policy** | **str** | such as \&quot;PREVIOUS_CREDIT_BALANCE_POLICY_UNSPECIFIED\&quot; | [optional] 
+**previous_credit_balance_policy** | [**GcpPreviousCreditBalancePolicy**](GcpPreviousCreditBalancePolicy.md) | What happens to the unused commitment balance and free credit carried from the prior installment when this one starts. | [optional] 
 
 ## Example
 

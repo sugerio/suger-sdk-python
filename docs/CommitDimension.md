@@ -6,6 +6,7 @@ The commit dimension. There may be one or more commit dimensions defined in sing
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**buyer_quantity_configurable** | **bool** | Whether the buyer must choose the quantity when accepting the offer. | [optional] 
 **category** | **str** |  | [optional] 
 **description** | **str** |  | [optional] 
 **is_user_created** | **bool** | Whether this commit dimension is newly created by user, when creating AWS Marketplace Contract private offer. | [optional] 
@@ -17,7 +18,7 @@ Name | Type | Description | Notes
 **quantity** | **int** | The quantity of this commit. | [optional] 
 **rate** | **float** | The commit amount. For GCP, it is monthly commitment. | [optional] 
 **term** | **str** | The term of the commit amount. It is used for front-end display only. | [optional] 
-**term_end_time** | **str** | The end time of the commit term. | [optional] 
+**term_end_time** | **datetime** | The end time of the commit term. | [optional] 
 **time_unit** | [**TimeUnit**](TimeUnit.md) | The term unit for the commit amount. | [optional] 
 **type** | [**CommitDimensionType**](CommitDimensionType.md) | The type of the commit dimension. Applicable only to Azure Marketplace. | [optional] 
 **types** | **List[str]** | These indicate whether the dimension covers metering, entitlement, or support for external metering | [optional] 

@@ -34,6 +34,7 @@ class EntitlementTermType(str, Enum):
     EntitlementTermTypeQuantityChange = 'QuantityChange'
     EntitlementTermTypeSignup = 'Signup'
     EntitlementTermTypeDivideCommit = 'DivideCommit'
+    EntitlementTermTypeFreeTrialConverted = 'FreeTrialConverted'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

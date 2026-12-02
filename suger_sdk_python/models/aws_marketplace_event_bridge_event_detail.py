@@ -18,13 +18,16 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from suger_sdk_python.models.aws_marketplace_event_bridge_end_time_behavior import AwsMarketplaceEventBridgeEndTimeBehavior
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_account import AwsMarketplaceEventBridgeEventAccount
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_agreement import AwsMarketplaceEventBridgeEventAgreement
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_license import AwsMarketplaceEventBridgeEventLicense
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_offer import AwsMarketplaceEventBridgeEventOffer
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_product import AwsMarketplaceEventBridgeEventProduct
+from suger_sdk_python.models.aws_marketplace_event_bridge_event_renewal_summary import AwsMarketplaceEventBridgeEventRenewalSummary
 from suger_sdk_python.models.aws_marketplace_event_bridge_event_resale_authorization import AwsMarketplaceEventBridgeEventResaleAuthorization
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,9 +36,13 @@ class AwsMarketplaceEventBridgeEventDetail(BaseModel):
     """
     AwsMarketplaceEventBridgeEventDetail
     """ # noqa: E501
+    change_set_id: Optional[StrictStr] = Field(default=None, description="The ID of the change set the event announces.", alias="ChangeSetId")
+    change_set_name: Optional[StrictStr] = Field(default=None, description="The name the submitter gave the change set.", alias="ChangeSetName")
+    end_time: Optional[datetime] = Field(default=None, description="When the change set finished.", alias="EndTime")
     acceptor: Optional[AwsMarketplaceEventBridgeEventAccount] = None
     agreement: Optional[AwsMarketplaceEventBridgeEventAgreement] = None
     catalog: Optional[StrictStr] = None
+    end_time_behavior: Optional[AwsMarketplaceEventBridgeEndTimeBehavior] = Field(default=None, alias="endTimeBehavior")
     event_category: Optional[StrictStr] = Field(default=None, alias="eventCategory")
     event_id: Optional[StrictStr] = Field(default=None, alias="eventID")
     event_name: Optional[StrictStr] = Field(default=None, alias="eventName")
@@ -48,13 +55,14 @@ class AwsMarketplaceEventBridgeEventDetail(BaseModel):
     offer: Optional[AwsMarketplaceEventBridgeEventOffer] = None
     product: Optional[AwsMarketplaceEventBridgeEventProduct] = None
     proposer: Optional[AwsMarketplaceEventBridgeEventAccount] = None
+    renewal_summary: Optional[AwsMarketplaceEventBridgeEventRenewalSummary] = Field(default=None, alias="renewalSummary")
     request_id: Optional[StrictStr] = Field(default=None, alias="requestID")
     request_parameters: Optional[Dict[str, Any]] = Field(default=None, alias="requestParameters")
     resale_authorization: Optional[AwsMarketplaceEventBridgeEventResaleAuthorization] = Field(default=None, alias="resaleAuthorization")
     response_elements: Optional[Dict[str, Any]] = Field(default=None, alias="responseElements")
     seller_of_record: Optional[AwsMarketplaceEventBridgeEventAccount] = Field(default=None, description="For private offer created by a channel partner, this is the channel partner's AWS Account Id. For private offer created by a seller/ISV, this is the seller/ISV's AWS Account Id.", alias="sellerOfRecord")
     targeted_buyer_account_ids: Optional[List[StrictStr]] = Field(default=None, alias="targetedBuyerAccountIds")
-    __properties: ClassVar[List[str]] = ["acceptor", "agreement", "catalog", "eventCategory", "eventID", "eventName", "eventSource", "eventType", "eventVersion", "license", "managementEvent", "manufacturer", "offer", "product", "proposer", "requestID", "requestParameters", "resaleAuthorization", "responseElements", "sellerOfRecord", "targetedBuyerAccountIds"]
+    __properties: ClassVar[List[str]] = ["ChangeSetId", "ChangeSetName", "EndTime", "acceptor", "agreement", "catalog", "endTimeBehavior", "eventCategory", "eventID", "eventName", "eventSource", "eventType", "eventVersion", "license", "managementEvent", "manufacturer", "offer", "product", "proposer", "renewalSummary", "requestID", "requestParameters", "resaleAuthorization", "responseElements", "sellerOfRecord", "targetedBuyerAccountIds"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,6 +109,9 @@ class AwsMarketplaceEventBridgeEventDetail(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of agreement
         if self.agreement:
             _dict['agreement'] = self.agreement.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of end_time_behavior
+        if self.end_time_behavior:
+            _dict['endTimeBehavior'] = self.end_time_behavior.to_dict()
         # override the default output from pydantic by calling `to_dict()` of license
         if self.license:
             _dict['license'] = self.license.to_dict()
@@ -116,6 +127,9 @@ class AwsMarketplaceEventBridgeEventDetail(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of proposer
         if self.proposer:
             _dict['proposer'] = self.proposer.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of renewal_summary
+        if self.renewal_summary:
+            _dict['renewalSummary'] = self.renewal_summary.to_dict()
         # override the default output from pydantic by calling `to_dict()` of resale_authorization
         if self.resale_authorization:
             _dict['resaleAuthorization'] = self.resale_authorization.to_dict()
@@ -134,9 +148,13 @@ class AwsMarketplaceEventBridgeEventDetail(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "ChangeSetId": obj.get("ChangeSetId"),
+            "ChangeSetName": obj.get("ChangeSetName"),
+            "EndTime": obj.get("EndTime"),
             "acceptor": AwsMarketplaceEventBridgeEventAccount.from_dict(obj["acceptor"]) if obj.get("acceptor") is not None else None,
             "agreement": AwsMarketplaceEventBridgeEventAgreement.from_dict(obj["agreement"]) if obj.get("agreement") is not None else None,
             "catalog": obj.get("catalog"),
+            "endTimeBehavior": AwsMarketplaceEventBridgeEndTimeBehavior.from_dict(obj["endTimeBehavior"]) if obj.get("endTimeBehavior") is not None else None,
             "eventCategory": obj.get("eventCategory"),
             "eventID": obj.get("eventID"),
             "eventName": obj.get("eventName"),
@@ -149,6 +167,7 @@ class AwsMarketplaceEventBridgeEventDetail(BaseModel):
             "offer": AwsMarketplaceEventBridgeEventOffer.from_dict(obj["offer"]) if obj.get("offer") is not None else None,
             "product": AwsMarketplaceEventBridgeEventProduct.from_dict(obj["product"]) if obj.get("product") is not None else None,
             "proposer": AwsMarketplaceEventBridgeEventAccount.from_dict(obj["proposer"]) if obj.get("proposer") is not None else None,
+            "renewalSummary": AwsMarketplaceEventBridgeEventRenewalSummary.from_dict(obj["renewalSummary"]) if obj.get("renewalSummary") is not None else None,
             "requestID": obj.get("requestID"),
             "requestParameters": obj.get("requestParameters"),
             "resaleAuthorization": AwsMarketplaceEventBridgeEventResaleAuthorization.from_dict(obj["resaleAuthorization"]) if obj.get("resaleAuthorization") is not None else None,

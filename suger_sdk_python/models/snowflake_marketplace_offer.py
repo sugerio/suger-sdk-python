@@ -18,11 +18,14 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from suger_sdk_python.models.snowflake_marketplace_offer_attachment import SnowflakeMarketplaceOfferAttachment
 from suger_sdk_python.models.snowflake_marketplace_offer_payment_terms import SnowflakeMarketplaceOfferPaymentTerms
 from suger_sdk_python.models.snowflake_marketplace_offer_pricing_plan_details import SnowflakeMarketplaceOfferPricingPlanDetails
 from suger_sdk_python.models.snowflake_marketplace_offer_terms_of_service import SnowflakeMarketplaceOfferTermsOfService
+from suger_sdk_python.models.snowflake_provider_usage_charge import SnowflakeProviderUsageCharge
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,32 +33,34 @@ class SnowflakeMarketplaceOffer(BaseModel):
     """
     SnowflakeMarketplaceOffer
     """ # noqa: E501
-    access_end_time: Optional[StrictStr] = None
+    access_end_time: Optional[datetime] = None
     access_start_date_preference: Optional[StrictStr] = None
-    access_start_time: Optional[StrictStr] = None
+    access_start_time: Optional[datetime] = None
     additional_information: Optional[StrictStr] = None
+    attachments: Optional[List[SnowflakeMarketplaceOfferAttachment]] = Field(default=None, description="Attachments are the PDF files the consumer can download while viewing the private offer (offer manifest `attachments`). Snowflake allows up to 5 per offer, 5 MB each; they are uploaded to the listing stage under offers/<offer_name>/attachments/.")
     comment: Optional[StrictStr] = None
     contract_duration_months: Optional[StrictInt] = None
     contract_type: Optional[StrictStr] = None
     contract_value: Optional[StrictStr] = None
     discount: Optional[Union[StrictFloat, StrictInt]] = None
     display_name: Optional[StrictStr] = None
-    expiration_time: Optional[StrictStr] = None
+    expiration_time: Optional[datetime] = None
     invoice_start_date_preference: Optional[StrictStr] = Field(default=None, description="invoice start date preference: FIRST_DAY_NEXT_MONTH, OFFER_ACCEPTED_DATE")
-    invoice_start_time: Optional[StrictStr] = None
+    invoice_start_time: Optional[datetime] = None
     is_default: Optional[StrictBool] = None
     name: Optional[StrictStr] = None
     payment_terms: Optional[SnowflakeMarketplaceOfferPaymentTerms] = None
     pricing_plan_details: Optional[SnowflakeMarketplaceOfferPricingPlanDetails] = Field(default=None, description="The overrides for the one time offer. It doesn't have pricing plan name")
     pricing_plan_name: Optional[StrictStr] = None
+    provider_usage_charges: Optional[List[SnowflakeProviderUsageCharge]] = Field(default=None, description="ProviderUsageCharges is the Connected App billable-event catalog, snapshotted from the referenced pricing plan at offer build time so the metering reporter can map usage dimensions to event names. Not part of the offer manifest.")
     sales_motion: Optional[StrictStr] = None
     state: Optional[StrictStr] = None
-    state_updated_on: Optional[StrictStr] = None
+    state_updated_on: Optional[datetime] = None
     target_consumer: Optional[StrictStr] = None
     terms_of_service: Optional[SnowflakeMarketplaceOfferTermsOfService] = Field(default=None, description="terms of service: {\"type\":\"DEFAULT\"}")
-    updated_on: Optional[StrictStr] = None
+    updated_on: Optional[datetime] = None
     version: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["access_end_time", "access_start_date_preference", "access_start_time", "additional_information", "comment", "contract_duration_months", "contract_type", "contract_value", "discount", "display_name", "expiration_time", "invoice_start_date_preference", "invoice_start_time", "is_default", "name", "payment_terms", "pricing_plan_details", "pricing_plan_name", "sales_motion", "state", "state_updated_on", "target_consumer", "terms_of_service", "updated_on", "version"]
+    __properties: ClassVar[List[str]] = ["access_end_time", "access_start_date_preference", "access_start_time", "additional_information", "attachments", "comment", "contract_duration_months", "contract_type", "contract_value", "discount", "display_name", "expiration_time", "invoice_start_date_preference", "invoice_start_time", "is_default", "name", "payment_terms", "pricing_plan_details", "pricing_plan_name", "provider_usage_charges", "sales_motion", "state", "state_updated_on", "target_consumer", "terms_of_service", "updated_on", "version"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -96,12 +101,26 @@ class SnowflakeMarketplaceOffer(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in attachments (list)
+        _items = []
+        if self.attachments:
+            for _item_attachments in self.attachments:
+                if _item_attachments:
+                    _items.append(_item_attachments.to_dict())
+            _dict['attachments'] = _items
         # override the default output from pydantic by calling `to_dict()` of payment_terms
         if self.payment_terms:
             _dict['payment_terms'] = self.payment_terms.to_dict()
         # override the default output from pydantic by calling `to_dict()` of pricing_plan_details
         if self.pricing_plan_details:
             _dict['pricing_plan_details'] = self.pricing_plan_details.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in provider_usage_charges (list)
+        _items = []
+        if self.provider_usage_charges:
+            for _item_provider_usage_charges in self.provider_usage_charges:
+                if _item_provider_usage_charges:
+                    _items.append(_item_provider_usage_charges.to_dict())
+            _dict['provider_usage_charges'] = _items
         # override the default output from pydantic by calling `to_dict()` of terms_of_service
         if self.terms_of_service:
             _dict['terms_of_service'] = self.terms_of_service.to_dict()
@@ -121,6 +140,7 @@ class SnowflakeMarketplaceOffer(BaseModel):
             "access_start_date_preference": obj.get("access_start_date_preference"),
             "access_start_time": obj.get("access_start_time"),
             "additional_information": obj.get("additional_information"),
+            "attachments": [SnowflakeMarketplaceOfferAttachment.from_dict(_item) for _item in obj["attachments"]] if obj.get("attachments") is not None else None,
             "comment": obj.get("comment"),
             "contract_duration_months": obj.get("contract_duration_months"),
             "contract_type": obj.get("contract_type"),
@@ -135,6 +155,7 @@ class SnowflakeMarketplaceOffer(BaseModel):
             "payment_terms": SnowflakeMarketplaceOfferPaymentTerms.from_dict(obj["payment_terms"]) if obj.get("payment_terms") is not None else None,
             "pricing_plan_details": SnowflakeMarketplaceOfferPricingPlanDetails.from_dict(obj["pricing_plan_details"]) if obj.get("pricing_plan_details") is not None else None,
             "pricing_plan_name": obj.get("pricing_plan_name"),
+            "provider_usage_charges": [SnowflakeProviderUsageCharge.from_dict(_item) for _item in obj["provider_usage_charges"]] if obj.get("provider_usage_charges") is not None else None,
             "sales_motion": obj.get("sales_motion"),
             "state": obj.get("state"),
             "state_updated_on": obj.get("state_updated_on"),

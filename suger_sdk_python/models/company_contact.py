@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.company_contact_info import CompanyContactInfo
@@ -33,7 +34,7 @@ class CompanyContact(BaseModel):
     company_domain: Optional[StrictStr] = Field(default=None, alias="companyDomain")
     company_name: Optional[StrictStr] = Field(default=None, description="Company information", alias="companyName")
     country: Optional[StrictStr] = Field(default=None, description="Location information")
-    creation_time: Optional[StrictStr] = Field(default=None, description="Timestamps", alias="creationTime")
+    creation_time: Optional[datetime] = Field(default=None, description="Timestamps", alias="creationTime")
     email: Optional[StrictStr] = Field(default=None, description="Contact information")
     first_name: Optional[StrictStr] = Field(default=None, alias="firstName")
     id: Optional[StrictStr] = Field(default=None, description="Core identification fields")
@@ -41,7 +42,7 @@ class CompanyContact(BaseModel):
     job_function: Optional[StrictStr] = Field(default=None, alias="jobFunction")
     job_title: Optional[StrictStr] = Field(default=None, description="Professional information", alias="jobTitle")
     last_name: Optional[StrictStr] = Field(default=None, alias="lastName")
-    last_update_time: Optional[StrictStr] = Field(default=None, alias="lastUpdateTime")
+    last_update_time: Optional[datetime] = Field(default=None, alias="lastUpdateTime")
     linked_in: Optional[StrictStr] = Field(default=None, alias="linkedIn")
     name: Optional[StrictStr] = None
     phone: Optional[StrictStr] = None

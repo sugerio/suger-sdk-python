@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from suger_sdk_python.models.aws_marketplace_catalog_regional_price import AwsMarketplaceCatalogRegionalPrice
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -32,8 +33,9 @@ class AwsMarketplaceCatalogPricingTermRateCardItem(BaseModel):
     display_name: Optional[StrictStr] = Field(default=None, description="These fields are used for aws discovery API result.", alias="DisplayName")
     price: Optional[StrictStr] = Field(default=None, alias="Price")
     quantity: Optional[StrictStr] = Field(default=None, alias="Quantity")
+    regional_prices: Optional[List[AwsMarketplaceCatalogRegionalPrice]] = Field(default=None, description="RegionalPrices overrides Price for specific regions. AWS charges Price in every region unless a region appears here, in which case that region is charged the override. Omitted by AWS when the dimension is priced the same in all regions.", alias="RegionalPrices")
     unit: Optional[StrictStr] = Field(default=None, alias="Unit")
-    __properties: ClassVar[List[str]] = ["Description", "DimensionKey", "DisplayName", "Price", "Quantity", "Unit"]
+    __properties: ClassVar[List[str]] = ["Description", "DimensionKey", "DisplayName", "Price", "Quantity", "RegionalPrices", "Unit"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,6 +76,13 @@ class AwsMarketplaceCatalogPricingTermRateCardItem(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in regional_prices (list)
+        _items = []
+        if self.regional_prices:
+            for _item_regional_prices in self.regional_prices:
+                if _item_regional_prices:
+                    _items.append(_item_regional_prices.to_dict())
+            _dict['RegionalPrices'] = _items
         return _dict
 
     @classmethod
@@ -91,6 +100,7 @@ class AwsMarketplaceCatalogPricingTermRateCardItem(BaseModel):
             "DisplayName": obj.get("DisplayName"),
             "Price": obj.get("Price"),
             "Quantity": obj.get("Quantity"),
+            "RegionalPrices": [AwsMarketplaceCatalogRegionalPrice.from_dict(_item) for _item in obj["RegionalPrices"]] if obj.get("RegionalPrices") is not None else None,
             "Unit": obj.get("Unit")
         })
         return _obj

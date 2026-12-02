@@ -37,9 +37,9 @@ class TestApprovalInfo(unittest.TestCase):
         if include_optional:
             return ApprovalInfo(
                 approval_status = 'Submitted',
-                decision_date = '',
+                decision_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 message = '',
-                request_date = ''
+                request_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else:
             return ApprovalInfo(

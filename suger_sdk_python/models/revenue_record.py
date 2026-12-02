@@ -30,8 +30,12 @@ class RevenueRecord(BaseModel):
     RevenueRecord
     """ # noqa: E501
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The revenue amount for the revenue report")
+    aws_tax_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="AwsTaxAmount is buyer tax collected and remitted by AWS. AWS classifies an AWS_TAX_SHARE row as buyer tax when buyer_transaction_reference_id equals transaction_reference_id. It is informational to the seller and does not affect the seller balance; tax on AWS's listing-fee seller invoice is stored separately in Info.AwsListingFeeTaxAmount.", alias="awsTaxAmount")
     buyer_id: Optional[StrictStr] = Field(default=None, alias="buyerID")
+    channel_fee_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="ChannelFeeAmount is the marketplace commission/fee for this record per F16 / data-model.md. Nullable pointer so partner handlers can leave it unset (post-sync normalization respects nil and skips the URR write, preserving any previous value). Azure derives = RevenueUsd − EarningUsd; AWS derives = -SUM(AWS_REV_SHARE rows) per invoice relationship; listing-fee tax is stored separately in Info.AwsListingFeeTaxAmount and buyer tax in TaxAmount. GCP derives = charges − prepay credits − due vendor.", alias="channelFeeAmount")
     collectable_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The revenue amount that the seller/ISV can collect.", alias="collectableAmount")
+    collected_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="collectedAmount")
+    collected_date: Optional[datetime] = Field(default=None, alias="collectedDate")
     currency: Optional[StrictStr] = Field(default=None, description="The currency of the revenue in ISO 4217 format, such as \"USD\".")
     var_date: Optional[datetime] = Field(default=None, description="The date for the revenue report", alias="date")
     disburse_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="disburseAmount")
@@ -44,13 +48,16 @@ class RevenueRecord(BaseModel):
     organization_id: Optional[StrictStr] = Field(default=None, alias="organizationID")
     partner: Optional[StrictStr] = Field(default=None, description="The value is from type Partner string")
     payment_due_date: Optional[datetime] = Field(default=None, alias="paymentDueDate")
+    payment_status: Optional[StrictStr] = Field(default=None, alias="paymentStatus")
     product_id: Optional[StrictStr] = Field(default=None, alias="productID")
     refund_disburse_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="refundDisburseAmount")
     refund_disburse_date: Optional[datetime] = Field(default=None, alias="refundDisburseDate")
     refund_invoice_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="refundInvoiceAmount")
     refund_invoice_date: Optional[datetime] = Field(default=None, alias="refundInvoiceDate")
+    refund_status: Optional[StrictStr] = Field(default=None, alias="refundStatus")
+    seller_tax_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="SellerTaxAmount is tax collected by the marketplace and disbursed to the seller, who is responsible for remitting it.", alias="sellerTaxAmount")
     tax_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="taxAmount")
-    __properties: ClassVar[List[str]] = ["amount", "buyerID", "collectableAmount", "currency", "date", "disburseAmount", "disburseDate", "entitlementID", "id", "info", "invoiceAmount", "invoiceDate", "organizationID", "partner", "paymentDueDate", "productID", "refundDisburseAmount", "refundDisburseDate", "refundInvoiceAmount", "refundInvoiceDate", "taxAmount"]
+    __properties: ClassVar[List[str]] = ["amount", "awsTaxAmount", "buyerID", "channelFeeAmount", "collectableAmount", "collectedAmount", "collectedDate", "currency", "date", "disburseAmount", "disburseDate", "entitlementID", "id", "info", "invoiceAmount", "invoiceDate", "organizationID", "partner", "paymentDueDate", "paymentStatus", "productID", "refundDisburseAmount", "refundDisburseDate", "refundInvoiceAmount", "refundInvoiceDate", "refundStatus", "sellerTaxAmount", "taxAmount"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -107,8 +114,12 @@ class RevenueRecord(BaseModel):
 
         _obj = cls.model_validate({
             "amount": obj.get("amount"),
+            "awsTaxAmount": obj.get("awsTaxAmount"),
             "buyerID": obj.get("buyerID"),
+            "channelFeeAmount": obj.get("channelFeeAmount"),
             "collectableAmount": obj.get("collectableAmount"),
+            "collectedAmount": obj.get("collectedAmount"),
+            "collectedDate": obj.get("collectedDate"),
             "currency": obj.get("currency"),
             "date": obj.get("date"),
             "disburseAmount": obj.get("disburseAmount"),
@@ -121,11 +132,14 @@ class RevenueRecord(BaseModel):
             "organizationID": obj.get("organizationID"),
             "partner": obj.get("partner"),
             "paymentDueDate": obj.get("paymentDueDate"),
+            "paymentStatus": obj.get("paymentStatus"),
             "productID": obj.get("productID"),
             "refundDisburseAmount": obj.get("refundDisburseAmount"),
             "refundDisburseDate": obj.get("refundDisburseDate"),
             "refundInvoiceAmount": obj.get("refundInvoiceAmount"),
             "refundInvoiceDate": obj.get("refundInvoiceDate"),
+            "refundStatus": obj.get("refundStatus"),
+            "sellerTaxAmount": obj.get("sellerTaxAmount"),
             "taxAmount": obj.get("taxAmount")
         })
         return _obj

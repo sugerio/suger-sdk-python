@@ -38,7 +38,7 @@ class TestListOperationsResponse(unittest.TestCase):
             return ListOperationsResponse(
                 offset_token = '',
                 operations = [
-                    {"childWorkflowOperations":[null,null],"name":"name","memo":{"key":"{}"},"startTime":"2000-01-23T04:56:07.000+00:00","endTime":"2000-01-23T04:56:07.000+00:00","id":"id","runId":"runId","message":"message","type":"TemporalWorkflow","status":"status"}
+                    {"childTotal":1,"childOffsetToken":"childOffsetToken","childWorkflowOperations":[null,null],"memo":{"key":"{}"},"message":"message","type":"TemporalWorkflow","childCompleted":0,"name":"name","startTime":"2000-01-23T04:56:07.000+00:00","childFailed":6,"endTime":"2000-01-23T04:56:07.000+00:00","id":"id","runId":"runId","status":"status"}
                     ]
             )
         else:

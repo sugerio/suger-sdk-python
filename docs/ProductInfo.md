@@ -23,6 +23,8 @@ Name | Type | Description | Notes
 **eula_type** | [**EulaType**](EulaType.md) | The public offer&#39;s EULA type. | [optional] 
 **eula_url** | **str** | The public offer&#39;s EULA URL. | [optional] 
 **gcp_product** | [**GcpMarketplaceProduct**](GcpMarketplaceProduct.md) |  | [optional] 
+**oracle_product** | [**OracleMarketplaceProduct**](OracleMarketplaceProduct.md) |  | [optional] 
+**pending_submission** | [**PendingSubmission**](PendingSubmission.md) | PendingSubmission reflects whether the product currently has an in-review or staged-but-not-live pricing/listing update. Azure sync persists this; full AWS SaaS GetProduct reads enrich it from open publish change sets without persisting it. Nil when no pending update is found or the optional lookup fails; omission does not establish publication or completion. | [optional] 
 **refund_cancellation_policy** | **str** |  | [optional] 
 **seller_notes** | **str** |  | [optional] 
 **snowflake_product** | [**SnowflakeMarketplaceProduct**](SnowflakeMarketplaceProduct.md) |  | [optional] 

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **enable_scheduled_start_times** | **bool** |  | [optional] 
 **end_time** | **datetime** |  | [optional] 
+**payment_recurrence** | **str** |  | [optional] 
 **start_policy** | [**GcpMarketplaceOfferStartPolicy**](GcpMarketplaceOfferStartPolicy.md) |  | [optional] 
 **start_time** | **datetime** |  | [optional] 
 **term_duration** | [**GcpPeriodDuration**](GcpPeriodDuration.md) |  | [optional] 

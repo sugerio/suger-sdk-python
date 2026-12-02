@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **dimension** | **str** | Dimension identifier | [optional] 
-**effective_start_time** | **str** | Time in UTC when the usage event occurred | [optional] 
+**effective_start_time** | **datetime** | Time in UTC when the usage event occurred | [optional] 
 **plan_id** | **str** | Plan associated with the purchased offer | [optional] 
 **quantity** | **float** | Number of units consumed | [optional] 
 **resource_id** | **str** | subscriptionId property value for SaaS offer subscriptions; resourceUsageId property on the managed application resource for managed application offers. For managed applications, only use one of resourceId or resourceUri. | [optional] 

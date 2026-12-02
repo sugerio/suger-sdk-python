@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **result_metadata** | **object** | Metadata pertaining to the operation&#39;s result. | [optional] 
-**results** | [**List[TypesUsageRecordResult]**](TypesUsageRecordResult.md) | Contains all UsageRecords processed by BatchMeterUsage . These records were either honored by AWS Marketplace Metering Service or were invalid. Invalid records should be fixed before being resubmitted. | [optional] 
+**results** | [**List[TypesUsageRecordResult]**](TypesUsageRecordResult.md) | Contains all UsageRecords processed by BatchMeterUsage . These records were either honored by Amazon Web Services Marketplace Metering Service or were invalid. Invalid records should be fixed before being resubmitted. | [optional] 
 **unprocessed_records** | [**List[TypesUsageRecord]**](TypesUsageRecord.md) | Contains all UsageRecords that were not processed by BatchMeterUsage . This is a list of UsageRecords . You can retry the failed request by making another BatchMeterUsage call with this list as input in the BatchMeterUsageRequest . | [optional] 
 
 ## Example

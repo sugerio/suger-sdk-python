@@ -40,12 +40,13 @@ class AzureMarketplacePrivateOffer(BaseModel):
     AzureMarketplacePrivateOffer
     """ # noqa: E501
     var_schema: Optional[StrictStr] = Field(default=None, alias="$schema")
-    accept_by: Optional[datetime] = Field(default=None, description="in format YYYY-MM-DD", alias="acceptBy")
+    accept_by: Optional[StrictStr] = Field(default=None, description="in format YYYY-MM-DD", alias="acceptBy")
     acceptance_links: Optional[List[AzureMarketplacePrivateOfferAcceptanceLink]] = Field(default=None, alias="acceptanceLinks")
     beneficiaries: Optional[List[AzureMarketplacePrivateOfferBeneficiary]] = None
     customer_contract_renewal: Optional[StrictBool] = Field(default=None, description="If true, it is a renewal offer for an existing customer.", alias="customerContractRenewal")
+    customer_notification_contacts: Optional[List[StrictStr]] = Field(default=None, description="Up to 5 customer email addresses Microsoft notifies about the private offer (private-offer schema 2026-09-01+). Read back from Azure; Suger does not set it.", alias="customerNotificationContacts")
     e_tag: Optional[StrictStr] = Field(default=None, alias="eTag")
-    end: Optional[datetime] = Field(default=None, description="in format YYYY-MM-DD")
+    end: Optional[StrictStr] = Field(default=None, description="in format YYYY-MM-DD")
     id: Optional[StrictStr] = Field(default=None, description="in format of \"private-offer/private-offer-durable-id\"")
     last_modified: Optional[datetime] = Field(default=None, description="in format YYYY-MM-DD", alias="lastModified")
     name: Optional[StrictStr] = None
@@ -56,7 +57,8 @@ class AzureMarketplacePrivateOffer(BaseModel):
     pricing: Optional[List[AzureMarketplacePrivateOfferPricing]] = Field(default=None, description="Up to 10 pricing entries are allowed.")
     private_offer_type: Optional[AzureMarketplacePrivateOfferType] = Field(default=None, alias="privateOfferType")
     resource_name: Optional[StrictStr] = Field(default=None, alias="resourceName")
-    start: Optional[datetime] = Field(default=None, description="in format YYYY-MM-DD, if VariableStartDate = true, this field should be empty.")
+    single_click_purchase_enabled: Optional[StrictBool] = Field(default=None, description="Microsoft's single-click purchase (private-offer schema 2026-09-01+): the customer accepts and buys in one step in the Azure Portal, and the subscription auto-activates and starts billing at purchase or on the plan's activationDate. Under it the offer has a variable start and no start or end date, and its acceptBy is the purchase deadline. Always sent, explicitly false when off: Partner Center defaults it on for new private offers and the API's default when the field is omitted is not documented.", alias="singleClickPurchaseEnabled")
+    start: Optional[StrictStr] = Field(default=None, description="NOTE: Azure private offer dates are date-only (YYYY-MM-DD), NOT date-time. Azure requires Start to be the first day of a month and End to be the last day of a month. Do NOT add format:\"date-time\" tag — it causes the TS SDK (orval useDates:true) to generate Date type, which then gets serialized as \"2027-04-30T00:00:00.000Z\" and breaks Go backend validation that parses with time.Parse(\"2006-01-02\", ...).")
     state: Optional[AzureMarketplacePrivateOfferState] = None
     sub_state: Optional[AzureMarketplacePrivateOfferSubState] = Field(default=None, alias="subState")
     terms_and_conditions_doc_sas_url: Optional[StrictStr] = Field(default=None, description="Only applicable to private offers with privateOfferType = customerPromotion || cspPromotion", alias="termsAndConditionsDocSasUrl")
@@ -64,7 +66,7 @@ class AzureMarketplacePrivateOffer(BaseModel):
     upgraded_from: Optional[AzureMarketplacePrivateOfferPromotionReference] = Field(default=None, alias="upgradedFrom")
     validations: Optional[List[AzureMarketplaceValidation]] = None
     variable_start_date: Optional[StrictBool] = Field(default=None, alias="variableStartDate")
-    __properties: ClassVar[List[str]] = ["$schema", "acceptBy", "acceptanceLinks", "beneficiaries", "customerContractRenewal", "eTag", "end", "id", "lastModified", "name", "notificationContacts", "offerPricingType", "partners", "preparedBy", "pricing", "privateOfferType", "resourceName", "start", "state", "subState", "termsAndConditionsDocSasUrl", "termsAndConditionsDocs", "upgradedFrom", "validations", "variableStartDate"]
+    __properties: ClassVar[List[str]] = ["$schema", "acceptBy", "acceptanceLinks", "beneficiaries", "customerContractRenewal", "customerNotificationContacts", "eTag", "end", "id", "lastModified", "name", "notificationContacts", "offerPricingType", "partners", "preparedBy", "pricing", "privateOfferType", "resourceName", "singleClickPurchaseEnabled", "start", "state", "subState", "termsAndConditionsDocSasUrl", "termsAndConditionsDocs", "upgradedFrom", "validations", "variableStartDate"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -167,6 +169,7 @@ class AzureMarketplacePrivateOffer(BaseModel):
             "acceptanceLinks": [AzureMarketplacePrivateOfferAcceptanceLink.from_dict(_item) for _item in obj["acceptanceLinks"]] if obj.get("acceptanceLinks") is not None else None,
             "beneficiaries": [AzureMarketplacePrivateOfferBeneficiary.from_dict(_item) for _item in obj["beneficiaries"]] if obj.get("beneficiaries") is not None else None,
             "customerContractRenewal": obj.get("customerContractRenewal"),
+            "customerNotificationContacts": obj.get("customerNotificationContacts"),
             "eTag": obj.get("eTag"),
             "end": obj.get("end"),
             "id": obj.get("id"),
@@ -179,6 +182,7 @@ class AzureMarketplacePrivateOffer(BaseModel):
             "pricing": [AzureMarketplacePrivateOfferPricing.from_dict(_item) for _item in obj["pricing"]] if obj.get("pricing") is not None else None,
             "privateOfferType": obj.get("privateOfferType"),
             "resourceName": obj.get("resourceName"),
+            "singleClickPurchaseEnabled": obj.get("singleClickPurchaseEnabled"),
             "start": obj.get("start"),
             "state": obj.get("state"),
             "subState": obj.get("subState"),

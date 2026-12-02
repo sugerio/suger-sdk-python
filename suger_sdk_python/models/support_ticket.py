@@ -18,8 +18,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from suger_sdk_python.models.structs_support_content_operation import StructsSupportContentOperation
 from suger_sdk_python.models.support_ticket_attachment import SupportTicketAttachment
 from suger_sdk_python.models.support_ticket_comment import SupportTicketComment
 from suger_sdk_python.models.support_ticket_priority import SupportTicketPriority
@@ -32,21 +34,45 @@ class SupportTicket(BaseModel):
     """
     SupportTicket
     """ # noqa: E501
+    assignee: Optional[StrictStr] = Field(default=None, description="Assignee is the Suger identity.user id assigned by staff (cs-github-issues US4). Additive to the response; empty when unassigned.")
+    assignee_name: Optional[StrictStr] = Field(default=None, description="AssigneeName is Assignee resolved to a person — \"First Last\", else the email, else the raw id. Read-only, filled by the staff list/detail handlers: the cockpit lists tickets across every org, and an assignee is a SUGER staffer who is frequently not a member of the org whose ticket they hold, so the console cannot resolve the id from any one org's directory.", alias="assigneeName")
     attachments: Optional[List[SupportTicketAttachment]] = None
-    close_time: Optional[StrictStr] = Field(default=None, alias="closeTime")
+    close_time: Optional[datetime] = Field(default=None, alias="closeTime")
     comments: Optional[List[SupportTicketComment]] = None
-    creation_time: Optional[StrictStr] = Field(default=None, alias="creationTime")
+    content_error_code: Optional[StrictStr] = Field(default=None, alias="contentErrorCode")
+    content_operation: Optional[StructsSupportContentOperation] = Field(default=None, alias="contentOperation")
+    content_state: Optional[StrictStr] = Field(default=None, alias="contentState")
+    creation_time: Optional[datetime] = Field(default=None, alias="creationTime")
     creator: Optional[StrictStr] = None
+    creator_name: Optional[StrictStr] = Field(default=None, description="CreatorName is Creator resolved to a person — \"First Last\", else the email, else the raw id. Read-only, filled by the staff list/detail handlers so the cockpit shows who opened the ticket rather than an opaque identity.user id.", alias="creatorName")
     description: Optional[StrictStr] = None
-    due_time: Optional[StrictStr] = Field(default=None, alias="dueTime")
+    due_time: Optional[datetime] = Field(default=None, alias="dueTime")
+    github_issue_number: Optional[StrictInt] = Field(default=None, description="GithubIssueNumber is the number of the GitHub issue behind the ticket, which the internal console shows in place of the ticket's UUID. Staff responses only; absent until the issue exists.", alias="githubIssueNumber")
     id: Optional[StrictStr] = None
     name: Optional[StrictStr] = None
     organization_id: Optional[StrictStr] = Field(default=None, alias="organizationId")
+    organization_name: Optional[StrictStr] = Field(default=None, description="OrganizationName is OrganizationID resolved to the customer's name, for the same reason: the cross-org cockpit would otherwise render an opaque id per row.", alias="organizationName")
     priority: Optional[SupportTicketPriority] = None
+    product_manager_id: Optional[StrictStr] = Field(default=None, alias="productManagerId")
+    product_manager_name: Optional[StrictStr] = Field(default=None, alias="productManagerName")
+    sprint_number: Optional[StrictInt] = Field(default=None, alias="sprintNumber")
     status: Optional[SupportTicketStatus] = None
+    sync_state: Optional[StrictStr] = Field(default=None, alias="syncState")
+    tags: Optional[List[StrictStr]] = Field(default=None, description="Tags are the ticket's lowercase labels ([a-z0-9-]), mirrored from/to the GitHub issue's labels and cached on the index for filtering. Nil/empty when the ticket has no tags.")
     task_type: Optional[SupportTicketTaskType] = Field(default=None, alias="taskType")
+    watcher_names: Optional[List[StrictStr]] = Field(default=None, description="WatcherNames is Watchers resolved to people, positionally aligned with Watchers — each entry is \"First Last\", else the email, else the raw id when it resolves to nobody. Read-only, filled by the same staff list/detail name batch as AssigneeName so the cockpit's Watcher column renders people rather than opaque user ids. Nil/empty when the ticket has no watchers.", alias="watcherNames")
     watchers: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["attachments", "closeTime", "comments", "creationTime", "creator", "description", "dueTime", "id", "name", "organizationId", "priority", "status", "taskType", "watchers"]
+    __properties: ClassVar[List[str]] = ["assignee", "assigneeName", "attachments", "closeTime", "comments", "contentErrorCode", "contentOperation", "contentState", "creationTime", "creator", "creatorName", "description", "dueTime", "githubIssueNumber", "id", "name", "organizationId", "organizationName", "priority", "productManagerId", "productManagerName", "sprintNumber", "status", "syncState", "tags", "taskType", "watcherNames", "watchers"]
+
+    @field_validator('content_state')
+    def content_state_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['available', 'unavailable']):
+            raise ValueError("must be one of enum values ('available', 'unavailable')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,6 +127,24 @@ class SupportTicket(BaseModel):
                 if _item_comments:
                     _items.append(_item_comments.to_dict())
             _dict['comments'] = _items
+        # override the default output from pydantic by calling `to_dict()` of content_operation
+        if self.content_operation:
+            _dict['contentOperation'] = self.content_operation.to_dict()
+        # set to None if product_manager_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.product_manager_id is None and "product_manager_id" in self.model_fields_set:
+            _dict['productManagerId'] = None
+
+        # set to None if product_manager_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.product_manager_name is None and "product_manager_name" in self.model_fields_set:
+            _dict['productManagerName'] = None
+
+        # set to None if sprint_number (nullable) is None
+        # and model_fields_set contains the field
+        if self.sprint_number is None and "sprint_number" in self.model_fields_set:
+            _dict['sprintNumber'] = None
+
         return _dict
 
     @classmethod
@@ -113,19 +157,33 @@ class SupportTicket(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "assignee": obj.get("assignee"),
+            "assigneeName": obj.get("assigneeName"),
             "attachments": [SupportTicketAttachment.from_dict(_item) for _item in obj["attachments"]] if obj.get("attachments") is not None else None,
             "closeTime": obj.get("closeTime"),
             "comments": [SupportTicketComment.from_dict(_item) for _item in obj["comments"]] if obj.get("comments") is not None else None,
+            "contentErrorCode": obj.get("contentErrorCode"),
+            "contentOperation": StructsSupportContentOperation.from_dict(obj["contentOperation"]) if obj.get("contentOperation") is not None else None,
+            "contentState": obj.get("contentState"),
             "creationTime": obj.get("creationTime"),
             "creator": obj.get("creator"),
+            "creatorName": obj.get("creatorName"),
             "description": obj.get("description"),
             "dueTime": obj.get("dueTime"),
+            "githubIssueNumber": obj.get("githubIssueNumber"),
             "id": obj.get("id"),
             "name": obj.get("name"),
             "organizationId": obj.get("organizationId"),
+            "organizationName": obj.get("organizationName"),
             "priority": obj.get("priority"),
+            "productManagerId": obj.get("productManagerId"),
+            "productManagerName": obj.get("productManagerName"),
+            "sprintNumber": obj.get("sprintNumber"),
             "status": obj.get("status"),
+            "syncState": obj.get("syncState"),
+            "tags": obj.get("tags"),
             "taskType": obj.get("taskType"),
+            "watcherNames": obj.get("watcherNames"),
             "watchers": obj.get("watchers")
         })
         return _obj

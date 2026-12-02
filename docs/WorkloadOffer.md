@@ -6,12 +6,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **buyer_id** | **str** |  | [optional] 
+**channel_type** | [**ChannelType**](ChannelType.md) |  | [optional] 
 **contact_ids** | **List[str]** |  | [optional] 
 **created_by** | **str** |  | [optional] 
 **creation_time** | **datetime** |  | [optional] 
 **end_time** | **datetime** | nullable | [optional] 
 **expire_time** | **datetime** | nullable | [optional] 
 **external_id** | **str** |  | [optional] 
+**external_status** | **str** | ExternalStatus is the raw status/state AWS reports on the offer entity (e.g. \&quot;Draft\&quot;, \&quot;Released\&quot;), stored verbatim -- distinct from Status, which Suger derives for its own business logic. Mirrors WorkloadEntitlement.ExternalStatus. | [optional] 
 **id** | **str** |  | [optional] 
 **info** | [**OfferInfo**](OfferInfo.md) |  | [optional] 
 **last_update_time** | **datetime** |  | [optional] 
@@ -22,10 +24,12 @@ Name | Type | Description | Notes
 **organization_id** | **str** |  | [optional] 
 **partner** | [**Partner**](Partner.md) |  | [optional] 
 **partner_id** | **str** |  | [optional] 
+**pricing_type** | [**PricingType**](PricingType.md) |  | [optional] 
 **product_id** | **str** |  | [optional] 
+**product_type** | [**ProductType**](ProductType.md) |  | [optional] 
 **service** | [**PartnerService**](PartnerService.md) |  | [optional] 
 **status** | [**OfferStatus**](OfferStatus.md) |  | [optional] 
-**sub_status** | [**GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus**](GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus.md) |  | [optional] 
+**sub_status** | [**OfferSubStatus**](OfferSubStatus.md) |  | [optional] 
 
 ## Example
 

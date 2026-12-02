@@ -18,7 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from suger_sdk_python.models.cancellation_schedule_type import CancellationScheduleType
@@ -29,8 +30,8 @@ class CancellationSchedule(BaseModel):
     """
     CancellationSchedule
     """ # noqa: E501
-    cancel_date: Optional[StrictStr] = Field(default=None, description="The cancellation date of the entitlement. It is required when the type is SpecificDate.", alias="cancelDate")
-    creation_date: Optional[StrictStr] = Field(default=None, description="When this cancellation schedule is created.", alias="creationDate")
+    cancel_date: Optional[datetime] = Field(default=None, description="The cancellation date of the entitlement. It is required when the type is SpecificDate.", alias="cancelDate")
+    creation_date: Optional[datetime] = Field(default=None, description="When this cancellation schedule is created.", alias="creationDate")
     note: Optional[Annotated[str, Field(strict=True, max_length=500)]] = Field(default=None, description="The cancellation note. Max 500 characters.")
     type: Optional[CancellationScheduleType] = Field(default=None, description="Cancellation type")
     __properties: ClassVar[List[str]] = ["cancelDate", "creationDate", "note", "type"]

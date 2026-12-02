@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Suger API
 
@@ -11,6 +9,7 @@
 
     Do not edit the class manually.
 """  # noqa: E501
+
 
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -2752,6 +2751,7 @@ class MeteringApi:
         entitlement_id: Annotated[Optional[StrictStr], Field(description="filter by entitlement ID, default no filter by entitlementId if not provided")] = None,
         status: Annotated[Optional[StrictStr], Field(description="The status of the usage record group, default no filter by status if not provided")] = None,
         source: Annotated[Optional[StrictStr], Field(description="The source of the usage record group, default no filter by source if not provided")] = None,
+        ids: Annotated[Optional[StrictStr], Field(description="comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID")] = None,
         meta_info: Annotated[Optional[StrictStr], Field(description="metaInfo filter")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
@@ -2786,6 +2786,8 @@ class MeteringApi:
         :type status: str
         :param source: The source of the usage record group, default no filter by source if not provided
         :type source: str
+        :param ids: comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
+        :type ids: str
         :param meta_info: metaInfo filter
         :type meta_info: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
@@ -2825,6 +2827,7 @@ class MeteringApi:
             entitlement_id=entitlement_id,
             status=status,
             source=source,
+            ids=ids,
             meta_info=meta_info,
             start_date=start_date,
             end_date=end_date,
@@ -2861,6 +2864,7 @@ class MeteringApi:
         entitlement_id: Annotated[Optional[StrictStr], Field(description="filter by entitlement ID, default no filter by entitlementId if not provided")] = None,
         status: Annotated[Optional[StrictStr], Field(description="The status of the usage record group, default no filter by status if not provided")] = None,
         source: Annotated[Optional[StrictStr], Field(description="The source of the usage record group, default no filter by source if not provided")] = None,
+        ids: Annotated[Optional[StrictStr], Field(description="comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID")] = None,
         meta_info: Annotated[Optional[StrictStr], Field(description="metaInfo filter")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
@@ -2895,6 +2899,8 @@ class MeteringApi:
         :type status: str
         :param source: The source of the usage record group, default no filter by source if not provided
         :type source: str
+        :param ids: comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
+        :type ids: str
         :param meta_info: metaInfo filter
         :type meta_info: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
@@ -2934,6 +2940,7 @@ class MeteringApi:
             entitlement_id=entitlement_id,
             status=status,
             source=source,
+            ids=ids,
             meta_info=meta_info,
             start_date=start_date,
             end_date=end_date,
@@ -2970,6 +2977,7 @@ class MeteringApi:
         entitlement_id: Annotated[Optional[StrictStr], Field(description="filter by entitlement ID, default no filter by entitlementId if not provided")] = None,
         status: Annotated[Optional[StrictStr], Field(description="The status of the usage record group, default no filter by status if not provided")] = None,
         source: Annotated[Optional[StrictStr], Field(description="The source of the usage record group, default no filter by source if not provided")] = None,
+        ids: Annotated[Optional[StrictStr], Field(description="comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID")] = None,
         meta_info: Annotated[Optional[StrictStr], Field(description="metaInfo filter")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
@@ -3004,6 +3012,8 @@ class MeteringApi:
         :type status: str
         :param source: The source of the usage record group, default no filter by source if not provided
         :type source: str
+        :param ids: comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
+        :type ids: str
         :param meta_info: metaInfo filter
         :type meta_info: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
@@ -3043,6 +3053,7 @@ class MeteringApi:
             entitlement_id=entitlement_id,
             status=status,
             source=source,
+            ids=ids,
             meta_info=meta_info,
             start_date=start_date,
             end_date=end_date,
@@ -3074,6 +3085,7 @@ class MeteringApi:
         entitlement_id,
         status,
         source,
+        ids,
         meta_info,
         start_date,
         end_date,
@@ -3122,6 +3134,10 @@ class MeteringApi:
         if source is not None:
             
             _query_params.append(('source', source))
+            
+        if ids is not None:
+            
+            _query_params.append(('ids', ids))
             
         if meta_info is not None:
             
@@ -3587,7 +3603,7 @@ class MeteringApi:
     ) -> MeteringUsageRecordGroup:
         """report usageRecordGroup
 
-        It is recommended to provide the ID in the request body CreateUsageRecordGroupParams, so the report can be deduplicated. All duplicate report will return error code 409.
+        Provide the ID in the request body CreateUsageRecordGroupParams so the report can be deduplicated. A report whose ID was already reported for the same entitlement in the last 15 days returns error code 409.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3630,6 +3646,7 @@ class MeteringApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MeteringUsageRecordGroup",
             '400': "str",
+            '409': "str",
             '500': "str",
         }
         response_data = self.api_client.call_api(
@@ -3664,7 +3681,7 @@ class MeteringApi:
     ) -> ApiResponse[MeteringUsageRecordGroup]:
         """report usageRecordGroup
 
-        It is recommended to provide the ID in the request body CreateUsageRecordGroupParams, so the report can be deduplicated. All duplicate report will return error code 409.
+        Provide the ID in the request body CreateUsageRecordGroupParams so the report can be deduplicated. A report whose ID was already reported for the same entitlement in the last 15 days returns error code 409.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3707,6 +3724,7 @@ class MeteringApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MeteringUsageRecordGroup",
             '400': "str",
+            '409': "str",
             '500': "str",
         }
         response_data = self.api_client.call_api(
@@ -3741,7 +3759,7 @@ class MeteringApi:
     ) -> RESTResponseType:
         """report usageRecordGroup
 
-        It is recommended to provide the ID in the request body CreateUsageRecordGroupParams, so the report can be deduplicated. All duplicate report will return error code 409.
+        Provide the ID in the request body CreateUsageRecordGroupParams so the report can be deduplicated. A report whose ID was already reported for the same entitlement in the last 15 days returns error code 409.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3784,6 +3802,7 @@ class MeteringApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MeteringUsageRecordGroup",
             '400': "str",
+            '409': "str",
             '500': "str",
         }
         response_data = self.api_client.call_api(
@@ -3897,7 +3916,7 @@ class MeteringApi:
     ) -> MeteringUsageRecordGroup:
         """retry usageRecordGroup
 
-        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" can be retried.
+        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" that the next hourly report can still pick up (created in the last 13 days 22 hours, or 4 hours for Snowflake) can be retried. For an older one, report the usage again with a new usageRecordGroup ID.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3975,7 +3994,7 @@ class MeteringApi:
     ) -> ApiResponse[MeteringUsageRecordGroup]:
         """retry usageRecordGroup
 
-        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" can be retried.
+        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" that the next hourly report can still pick up (created in the last 13 days 22 hours, or 4 hours for Snowflake) can be retried. For an older one, report the usage again with a new usageRecordGroup ID.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -4053,7 +4072,7 @@ class MeteringApi:
     ) -> RESTResponseType:
         """retry usageRecordGroup
 
-        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" can be retried.
+        Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" that the next hourly report can still pick up (created in the last 13 days 22 hours, or 4 hours for Snowflake) can be retried. For an older one, report the usage again with a new usageRecordGroup ID.
 
         :param org_id: Organization ID (required)
         :type org_id: str

@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from suger_sdk_python.models.snowflake_marketplace_pricing_plan_usage_details import SnowflakeMarketplacePricingPlanUsageDetails
@@ -40,7 +41,7 @@ class SnowflakeMarketplaceProductPricingPlan(BaseModel):
     pricing_model: Optional[StrictStr] = Field(default=None, description="pricing model: USAGE_BASED, FLAT_FEE")
     sales_motion: Optional[StrictStr] = Field(default=None, description="SELF_SERVE, PROACTIVE")
     state: Optional[StrictStr] = Field(default=None, description="state of pricing plan")
-    updated_on: Optional[StrictStr] = None
+    updated_on: Optional[datetime] = None
     usage_details: Optional[SnowflakeMarketplacePricingPlanUsageDetails] = None
     visibility: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["base_fee", "billing_duration_months", "comment", "contract_duration_months", "contract_type", "currency", "display_name", "metadata", "name", "pricing_model", "sales_motion", "state", "updated_on", "usage_details", "visibility"]

@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.approval_status import ApprovalStatus
@@ -29,9 +30,9 @@ class ApprovalInfo(BaseModel):
     ApprovalInfo
     """ # noqa: E501
     approval_status: Optional[ApprovalStatus] = Field(default=None, description="ApprovalStatus holds the current approval status of the offer | \"Submitted\" | \"Approved\" | \"Declined\" | \"Action Required\";", alias="approvalStatus")
-    decision_date: Optional[StrictStr] = Field(default=None, description="DecisionDate is when the final approval/decline happened (nil when pending) Latest DecisionDate", alias="decisionDate")
+    decision_date: Optional[datetime] = Field(default=None, description="DecisionDate is when the final approval/decline happened (nil when pending) Latest DecisionDate", alias="decisionDate")
     message: Optional[StrictStr] = Field(default=None, description="Message is the reason or explanation provided when the approval status is set to Declined or Action Required. It always stores the latest message for the current status transition. Historical messages are stored in notification events.")
-    request_date: Optional[StrictStr] = Field(default=None, description="Latest  RequestDate", alias="requestDate")
+    request_date: Optional[datetime] = Field(default=None, description="Latest  RequestDate", alias="requestDate")
     __properties: ClassVar[List[str]] = ["approvalStatus", "decisionDate", "message", "requestDate"]
 
     model_config = ConfigDict(

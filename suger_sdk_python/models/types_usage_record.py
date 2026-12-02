@@ -28,12 +28,14 @@ class TypesUsageRecord(BaseModel):
     """
     TypesUsageRecord
     """ # noqa: E501
-    customer_identifier: Optional[StrictStr] = Field(default=None, description="The CustomerIdentifier is obtained through the ResolveCustomer operation and represents an individual buyer in your application.  This member is required.", alias="customerIdentifier")
-    dimension: Optional[StrictStr] = Field(default=None, description="During the process of registering a product on AWS Marketplace, dimensions are specified. These represent different units of value in your application.  This member is required.")
+    customer_aws_account_id: Optional[StrictStr] = Field(default=None, description="The CustomerAWSAccountId parameter specifies the AWS account ID of the buyer.  For existing integrations, to access your CustomerIdentifier to CustomerAWSAccountId mapping, see [Account Feeds].  [Account Feeds]: https://docs.aws.amazon.com/marketplace/latest/userguide/data-feed-account.html", alias="customerAWSAccountId")
+    customer_identifier: Optional[StrictStr] = Field(default=None, description="The CustomerIdentifier is obtained through the ResolveCustomer operation and represents an individual buyer in your application.", alias="customerIdentifier")
+    dimension: Optional[StrictStr] = Field(default=None, description="During the process of registering a product on Amazon Web Services Marketplace, dimensions are specified. These represent different units of value in your application.  This member is required.")
+    license_arn: Optional[StrictStr] = Field(default=None, description="The LicenseArn is a unique identifier for a specific granted license. These are used for software purchased through Amazon Web Services Marketplace.  To access your CustomerAWSAccountId and LicenseArn mapping, visit [Agreements Feeds].  [Agreements Feeds]: https://docs.aws.amazon.com/marketplace/latest/userguide/data-feed-agreements.html", alias="licenseArn")
     quantity: Optional[StrictInt] = Field(default=None, description="The quantity of usage consumed by the customer for the given dimension and time. Defaults to 0 if not specified.")
-    timestamp: Optional[StrictStr] = Field(default=None, description="Timestamp, in UTC, for which the usage is being reported. Your application can meter usage for up to one hour in the past. Make sure the timestamp value is not before the start of the software usage.  This member is required.")
+    timestamp: Optional[StrictStr] = Field(default=None, description="Timestamp, in UTC, for which the usage is being reported.  Your application can meter usage for up to six hours in the past. Make sure the timestamp value is not before the start of the software usage.  This member is required.")
     usage_allocations: Optional[List[TypesUsageAllocation]] = Field(default=None, description="The set of UsageAllocations to submit. The sum of all UsageAllocation quantities must equal the Quantity of the UsageRecord .", alias="usageAllocations")
-    __properties: ClassVar[List[str]] = ["customerIdentifier", "dimension", "quantity", "timestamp", "usageAllocations"]
+    __properties: ClassVar[List[str]] = ["customerAWSAccountId", "customerIdentifier", "dimension", "licenseArn", "quantity", "timestamp", "usageAllocations"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,8 +95,10 @@ class TypesUsageRecord(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "customerAWSAccountId": obj.get("customerAWSAccountId"),
             "customerIdentifier": obj.get("customerIdentifier"),
             "dimension": obj.get("dimension"),
+            "licenseArn": obj.get("licenseArn"),
             "quantity": obj.get("quantity"),
             "timestamp": obj.get("timestamp"),
             "usageAllocations": [TypesUsageAllocation.from_dict(_item) for _item in obj["usageAllocations"]] if obj.get("usageAllocations") is not None else None

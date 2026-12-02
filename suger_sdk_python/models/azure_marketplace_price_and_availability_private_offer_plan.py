@@ -18,11 +18,12 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.azure_marketplace_offer_pricing_type import AzureMarketplaceOfferPricingType
 from suger_sdk_python.models.azure_marketplace_price_and_availability_private_offer_plan_software_reservation import AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReservation
 from suger_sdk_python.models.azure_marketplace_price_and_availability_private_offer_price import AzureMarketplacePriceAndAvailabilityPrivateOfferPrice
+from suger_sdk_python.models.azure_marketplace_private_offer_plan_auto_activation_configuration import AzureMarketplacePrivateOfferPlanAutoActivationConfiguration
 from suger_sdk_python.models.azure_marketplace_resource_lifecycle_state import AzureMarketplaceResourceLifecycleState
 from suger_sdk_python.models.azure_marketplace_validation import AzureMarketplaceValidation
 from typing import Optional, Set
@@ -33,6 +34,9 @@ class AzureMarketplacePriceAndAvailabilityPrivateOfferPlan(BaseModel):
     AzureMarketplacePriceAndAvailabilityPrivateOfferPlan
     """ # noqa: E501
     var_schema: Optional[StrictStr] = Field(default=None, alias="$schema")
+    auto_activation: Optional[StrictBool] = Field(default=None, description="Requests that Azure activate the SaaS subscription automatically when the customer purchases the private offer. Defined on the 2026-07-01(-preview1)+ pricing schema, which every outbound plan resource is created on. omitempty keeps the field out of payloads that must not carry it: VM software reservations and container system-meter plans, which price no SaaS subscription for Azure to activate.", alias="autoActivation")
+    auto_activation_configuration: Optional[AzureMarketplacePrivateOfferPlanAutoActivationConfiguration] = Field(default=None, description="When the subscription activates and billing starts, for a single-click purchase offer (private-offer plan schema 2026-09-01+). Absent: at purchase (\"Immediate start\"). Set: on activationDate, which Partner Center requires to be after the offer's expiry date and at most one year ahead (\"Future start date\"). Only sent on a plan that requests auto-activation under single-click purchase; dropped elsewhere.", alias="autoActivationConfiguration")
+    external_id: Optional[StrictStr] = Field(default=None, description="The azure plan external ID (e.g., the plan slug visible in the marketplace URL).", alias="externalId")
     id: Optional[StrictStr] = None
     lifecycle_state: Optional[AzureMarketplaceResourceLifecycleState] = Field(default=None, alias="lifecycleState")
     offer_pricing_type: Optional[AzureMarketplaceOfferPricingType] = Field(default=None, description="default \"editExistingOfferPricingOnly\"", alias="offerPricingType")
@@ -42,9 +46,10 @@ class AzureMarketplacePriceAndAvailabilityPrivateOfferPlan(BaseModel):
     product: Optional[StrictStr] = None
     resource_name: Optional[StrictStr] = Field(default=None, alias="resourceName")
     software_reservation: Optional[AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReservation] = Field(default=None, alias="softwareReservation")
+    sub_type: Optional[StrictStr] = Field(default=None, description="The plan subType for AzureApplication-type products (e.g., \"solution-template\", \"managed-application\"). Preserved from the AzureProductVariant.SubType during product sync.", alias="subType")
     validations: Optional[List[AzureMarketplaceValidation]] = None
     visibility: Optional[StrictStr] = Field(default=None, description="default \"visible\"")
-    __properties: ClassVar[List[str]] = ["$schema", "id", "lifecycleState", "offerPricingType", "plan", "planName", "pricing", "product", "resourceName", "softwareReservation", "validations", "visibility"]
+    __properties: ClassVar[List[str]] = ["$schema", "autoActivation", "autoActivationConfiguration", "externalId", "id", "lifecycleState", "offerPricingType", "plan", "planName", "pricing", "product", "resourceName", "softwareReservation", "subType", "validations", "visibility"]
 
     @field_validator('visibility')
     def visibility_validate_enum(cls, value):
@@ -95,6 +100,9 @@ class AzureMarketplacePriceAndAvailabilityPrivateOfferPlan(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of auto_activation_configuration
+        if self.auto_activation_configuration:
+            _dict['autoActivationConfiguration'] = self.auto_activation_configuration.to_dict()
         # override the default output from pydantic by calling `to_dict()` of pricing
         if self.pricing:
             _dict['pricing'] = self.pricing.to_dict()
@@ -121,6 +129,9 @@ class AzureMarketplacePriceAndAvailabilityPrivateOfferPlan(BaseModel):
 
         _obj = cls.model_validate({
             "$schema": obj.get("$schema"),
+            "autoActivation": obj.get("autoActivation"),
+            "autoActivationConfiguration": AzureMarketplacePrivateOfferPlanAutoActivationConfiguration.from_dict(obj["autoActivationConfiguration"]) if obj.get("autoActivationConfiguration") is not None else None,
+            "externalId": obj.get("externalId"),
             "id": obj.get("id"),
             "lifecycleState": obj.get("lifecycleState"),
             "offerPricingType": obj.get("offerPricingType"),
@@ -130,6 +141,7 @@ class AzureMarketplacePriceAndAvailabilityPrivateOfferPlan(BaseModel):
             "product": obj.get("product"),
             "resourceName": obj.get("resourceName"),
             "softwareReservation": AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReservation.from_dict(obj["softwareReservation"]) if obj.get("softwareReservation") is not None else None,
+            "subType": obj.get("subType"),
             "validations": [AzureMarketplaceValidation.from_dict(_item) for _item in obj["validations"]] if obj.get("validations") is not None else None,
             "visibility": obj.get("visibility")
         })
