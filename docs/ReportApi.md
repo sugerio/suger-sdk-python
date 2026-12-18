@@ -96,7 +96,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_daily_revenue_records**
-> List[RevenueRecord] list_daily_revenue_records(org_id, partner=partner, product_id=product_id, buyer_id=buyer_id, entitlement_id=entitlement_id, currency=currency, start_date=start_date, end_date=end_date)
+> List[RevenueRecord] list_daily_revenue_records(org_id, partner=partner, product_id=product_id, buyer_id=buyer_id, entitlement_id=entitlement_id, start_date=start_date, end_date=end_date, currency=currency)
 
 list daily revenue records
 
@@ -138,13 +138,13 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     product_id = 'product_id_example' # str | Filter daily revenue records by the given product ID (optional)
     buyer_id = 'buyer_id_example' # str | Filter daily revenue records by the given buyer ID (optional)
     entitlement_id = 'entitlement_id_example' # str | Filter daily revenue records by the given entitlement ID (optional)
-    currency = 'currency_example' # str | Filter by ISO 4217 currency code; ALL includes every currency (optional)
     start_date = 'start_date_example' # str | start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate (optional)
     end_date = 'end_date_example' # str | end date (UTC) in YYYY-MM-DD format, default is today (optional)
+    currency = 'currency_example' # str | Filter by ISO 4217 currency code; ALL includes every currency (optional)
 
     try:
         # list daily revenue records
-        api_response = api_instance.list_daily_revenue_records(org_id, partner=partner, product_id=product_id, buyer_id=buyer_id, entitlement_id=entitlement_id, currency=currency, start_date=start_date, end_date=end_date)
+        api_response = api_instance.list_daily_revenue_records(org_id, partner=partner, product_id=product_id, buyer_id=buyer_id, entitlement_id=entitlement_id, start_date=start_date, end_date=end_date, currency=currency)
         print("The response of ReportApi->list_daily_revenue_records:\n")
         pprint(api_response)
     except Exception as e:
@@ -163,9 +163,9 @@ Name | Type | Description  | Notes
  **product_id** | **str**| Filter daily revenue records by the given product ID | [optional] 
  **buyer_id** | **str**| Filter daily revenue records by the given buyer ID | [optional] 
  **entitlement_id** | **str**| Filter daily revenue records by the given entitlement ID | [optional] 
- **currency** | **str**| Filter by ISO 4217 currency code; ALL includes every currency | [optional] 
  **start_date** | **str**| start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate | [optional] 
  **end_date** | **str**| end date (UTC) in YYYY-MM-DD format, default is today | [optional] 
+ **currency** | **str**| Filter by ISO 4217 currency code; ALL includes every currency | [optional] 
 
 ### Return type
 

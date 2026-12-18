@@ -347,9 +347,9 @@ class ReportApi:
         product_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given product ID")] = None,
         buyer_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given buyer ID")] = None,
         entitlement_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given entitlement ID")] = None,
-        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -377,12 +377,12 @@ class ReportApi:
         :type buyer_id: str
         :param entitlement_id: Filter daily revenue records by the given entitlement ID
         :type entitlement_id: str
-        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
-        :type currency: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
         :type start_date: str
         :param end_date: end date (UTC) in YYYY-MM-DD format, default is today
         :type end_date: str
+        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
+        :type currency: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -411,9 +411,9 @@ class ReportApi:
             product_id=product_id,
             buyer_id=buyer_id,
             entitlement_id=entitlement_id,
-            currency=currency,
             start_date=start_date,
             end_date=end_date,
+            currency=currency,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -444,9 +444,9 @@ class ReportApi:
         product_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given product ID")] = None,
         buyer_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given buyer ID")] = None,
         entitlement_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given entitlement ID")] = None,
-        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -474,12 +474,12 @@ class ReportApi:
         :type buyer_id: str
         :param entitlement_id: Filter daily revenue records by the given entitlement ID
         :type entitlement_id: str
-        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
-        :type currency: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
         :type start_date: str
         :param end_date: end date (UTC) in YYYY-MM-DD format, default is today
         :type end_date: str
+        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
+        :type currency: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -508,9 +508,9 @@ class ReportApi:
             product_id=product_id,
             buyer_id=buyer_id,
             entitlement_id=entitlement_id,
-            currency=currency,
             start_date=start_date,
             end_date=end_date,
+            currency=currency,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -541,9 +541,9 @@ class ReportApi:
         product_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given product ID")] = None,
         buyer_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given buyer ID")] = None,
         entitlement_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given entitlement ID")] = None,
-        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -571,12 +571,12 @@ class ReportApi:
         :type buyer_id: str
         :param entitlement_id: Filter daily revenue records by the given entitlement ID
         :type entitlement_id: str
-        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
-        :type currency: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
         :type start_date: str
         :param end_date: end date (UTC) in YYYY-MM-DD format, default is today
         :type end_date: str
+        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
+        :type currency: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -605,9 +605,9 @@ class ReportApi:
             product_id=product_id,
             buyer_id=buyer_id,
             entitlement_id=entitlement_id,
-            currency=currency,
             start_date=start_date,
             end_date=end_date,
+            currency=currency,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -633,9 +633,9 @@ class ReportApi:
         product_id,
         buyer_id,
         entitlement_id,
-        currency,
         start_date,
         end_date,
+        currency,
         _request_auth,
         _content_type,
         _headers,
@@ -676,10 +676,6 @@ class ReportApi:
             
             _query_params.append(('entitlementId', entitlement_id))
             
-        if currency is not None:
-            
-            _query_params.append(('currency', currency))
-            
         if start_date is not None:
             
             _query_params.append(('startDate', start_date))
@@ -687,6 +683,10 @@ class ReportApi:
         if end_date is not None:
             
             _query_params.append(('endDate', end_date))
+            
+        if currency is not None:
+            
+            _query_params.append(('currency', currency))
             
         # process the header parameters
         # process the form parameters

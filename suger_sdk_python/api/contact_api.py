@@ -1867,10 +1867,10 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.")] = None,
-        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.")] = None,
+        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
+        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1894,14 +1894,14 @@ class ContactApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
-        :type qs: str
         :param q: Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
         :type q: str
-        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
-        :type ss: str
         :param s: Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.
         :type s: str
+        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
+        :type qs: str
+        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
+        :type ss: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1928,10 +1928,10 @@ class ContactApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
-            qs=qs,
             q=q,
-            ss=ss,
             s=s,
+            qs=qs,
+            ss=ss,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1960,10 +1960,10 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.")] = None,
-        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.")] = None,
+        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
+        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1987,14 +1987,14 @@ class ContactApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
-        :type qs: str
         :param q: Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
         :type q: str
-        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
-        :type ss: str
         :param s: Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.
         :type s: str
+        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
+        :type qs: str
+        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
+        :type ss: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2021,10 +2021,10 @@ class ContactApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
-            qs=qs,
             q=q,
-            ss=ss,
             s=s,
+            qs=qs,
+            ss=ss,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2053,10 +2053,10 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.")] = None,
-        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.")] = None,
+        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
+        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2080,14 +2080,14 @@ class ContactApi:
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
-        :type qs: str
         :param q: Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
         :type q: str
-        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
-        :type ss: str
         :param s: Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.
         :type s: str
+        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
+        :type qs: str
+        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
+        :type ss: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2114,10 +2114,10 @@ class ContactApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
-            qs=qs,
             q=q,
-            ss=ss,
             s=s,
+            qs=qs,
+            ss=ss,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2141,10 +2141,10 @@ class ContactApi:
         org_id,
         page_size,
         page_number,
-        qs,
         q,
-        ss,
         s,
+        qs,
+        ss,
         _request_auth,
         _content_type,
         _headers,
@@ -2177,21 +2177,21 @@ class ContactApi:
             
             _query_params.append(('page_number', page_number))
             
-        if qs is not None:
-            
-            _query_params.append(('qs', qs))
-            
         if q is not None:
             
             _query_params.append(('q', q))
             
-        if ss is not None:
-            
-            _query_params.append(('ss', ss))
-            
         if s is not None:
             
             _query_params.append(('s', s))
+            
+        if qs is not None:
+            
+            _query_params.append(('qs', qs))
+            
+        if ss is not None:
+            
+            _query_params.append(('ss', ss))
             
         # process the header parameters
         # process the form parameters

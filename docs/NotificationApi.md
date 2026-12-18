@@ -177,7 +177,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_notification_events**
-> ListNotificationEventsResponse list_notification_events(org_id, start_date=start_date, end_date=end_date, limit=limit, offset=offset, priorities=priorities, entity_type=entity_type, action=action, message=message)
+> ListNotificationEventsResponse list_notification_events(org_id, start_date=start_date, end_date=end_date, limit=limit, offset=offset, priorities=priorities, message=message, entity_type=entity_type, action=action)
 
 list notification events
 
@@ -220,13 +220,13 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     limit = 56 # int | List pagination size, default 1000, max value is 1000 (optional)
     offset = 56 # int | List pagination offset, default 0 (optional)
     priorities = 'priorities_example' # str | Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly. (optional)
+    message = 'message_example' # str | Filter by event message containing the specified string, case-insensitive. (optional)
     entity_type = 'entity_type_example' # str | Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type. (optional)
     action = 'action_example' # str | Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action. (optional)
-    message = 'message_example' # str | Filter by event message containing the specified string, case-insensitive. (optional)
 
     try:
         # list notification events
-        api_response = api_instance.list_notification_events(org_id, start_date=start_date, end_date=end_date, limit=limit, offset=offset, priorities=priorities, entity_type=entity_type, action=action, message=message)
+        api_response = api_instance.list_notification_events(org_id, start_date=start_date, end_date=end_date, limit=limit, offset=offset, priorities=priorities, message=message, entity_type=entity_type, action=action)
         print("The response of NotificationApi->list_notification_events:\n")
         pprint(api_response)
     except Exception as e:
@@ -246,9 +246,9 @@ Name | Type | Description  | Notes
  **limit** | **int**| List pagination size, default 1000, max value is 1000 | [optional] 
  **offset** | **int**| List pagination offset, default 0 | [optional] 
  **priorities** | **str**| Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly. | [optional] 
+ **message** | **str**| Filter by event message containing the specified string, case-insensitive. | [optional] 
  **entity_type** | **str**| Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type. | [optional] 
  **action** | **str**| Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action. | [optional] 
- **message** | **str**| Filter by event message containing the specified string, case-insensitive. | [optional] 
 
 ### Return type
 

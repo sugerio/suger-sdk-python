@@ -5228,9 +5228,9 @@ class EntitlementApi:
         aws_account_id: Annotated[Optional[StrictStr], Field(description="filter by awsAccountId of the entitlement buyer")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspotDealId")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforceOpportunityId")] = None,
-        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5266,12 +5266,12 @@ class EntitlementApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforceOpportunityId
         :type salesforce_opportunity_id: str
-        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-        :type dynamics365_opportunity_id: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5304,9 +5304,9 @@ class EntitlementApi:
             aws_account_id=aws_account_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
-            dynamics365_opportunity_id=dynamics365_opportunity_id,
             limit=limit,
             offset=offset,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5341,9 +5341,9 @@ class EntitlementApi:
         aws_account_id: Annotated[Optional[StrictStr], Field(description="filter by awsAccountId of the entitlement buyer")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspotDealId")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforceOpportunityId")] = None,
-        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5379,12 +5379,12 @@ class EntitlementApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforceOpportunityId
         :type salesforce_opportunity_id: str
-        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-        :type dynamics365_opportunity_id: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5417,9 +5417,9 @@ class EntitlementApi:
             aws_account_id=aws_account_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
-            dynamics365_opportunity_id=dynamics365_opportunity_id,
             limit=limit,
             offset=offset,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5454,9 +5454,9 @@ class EntitlementApi:
         aws_account_id: Annotated[Optional[StrictStr], Field(description="filter by awsAccountId of the entitlement buyer")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspotDealId")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforceOpportunityId")] = None,
-        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5492,12 +5492,12 @@ class EntitlementApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforceOpportunityId
         :type salesforce_opportunity_id: str
-        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-        :type dynamics365_opportunity_id: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5530,9 +5530,9 @@ class EntitlementApi:
             aws_account_id=aws_account_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
-            dynamics365_opportunity_id=dynamics365_opportunity_id,
             limit=limit,
             offset=offset,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5562,9 +5562,9 @@ class EntitlementApi:
         aws_account_id,
         hubspot_deal_id,
         salesforce_opportunity_id,
-        dynamics365_opportunity_id,
         limit,
         offset,
+        dynamics365_opportunity_id,
         _request_auth,
         _content_type,
         _headers,
@@ -5621,10 +5621,6 @@ class EntitlementApi:
             
             _query_params.append(('salesforceOpportunityId', salesforce_opportunity_id))
             
-        if dynamics365_opportunity_id is not None:
-            
-            _query_params.append(('dynamics365OpportunityId', dynamics365_opportunity_id))
-            
         if limit is not None:
             
             _query_params.append(('limit', limit))
@@ -5632,6 +5628,10 @@ class EntitlementApi:
         if offset is not None:
             
             _query_params.append(('offset', offset))
+            
+        if dynamics365_opportunity_id is not None:
+            
+            _query_params.append(('dynamics365OpportunityId', dynamics365_opportunity_id))
             
         # process the header parameters
         # process the form parameters

@@ -1475,7 +1475,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_entitlements**
-> List[WorkloadEntitlement] list_entitlements(org_id, partner=partner, product_id=product_id, offer_id=offer_id, buyer_id=buyer_id, external_id=external_id, aws_account_id=aws_account_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, dynamics365_opportunity_id=dynamics365_opportunity_id, limit=limit, offset=offset)
+> List[WorkloadEntitlement] list_entitlements(org_id, partner=partner, product_id=product_id, offer_id=offer_id, buyer_id=buyer_id, external_id=external_id, aws_account_id=aws_account_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, limit=limit, offset=offset, dynamics365_opportunity_id=dynamics365_opportunity_id)
 
 list entitlements
 
@@ -1521,13 +1521,13 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     aws_account_id = 'aws_account_id_example' # str | filter by awsAccountId of the entitlement buyer (optional)
     hubspot_deal_id = 'hubspot_deal_id_example' # str | filter by hubspotDealId (optional)
     salesforce_opportunity_id = 'salesforce_opportunity_id_example' # str | filter by salesforceOpportunityId (optional)
-    dynamics365_opportunity_id = 'dynamics365_opportunity_id_example' # str | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
     limit = 56 # int | List pagination size, default 1000, max value is 1000 (optional)
     offset = 56 # int | List pagination offset, default 0 (optional)
+    dynamics365_opportunity_id = 'dynamics365_opportunity_id_example' # str | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
 
     try:
         # list entitlements
-        api_response = api_instance.list_entitlements(org_id, partner=partner, product_id=product_id, offer_id=offer_id, buyer_id=buyer_id, external_id=external_id, aws_account_id=aws_account_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, dynamics365_opportunity_id=dynamics365_opportunity_id, limit=limit, offset=offset)
+        api_response = api_instance.list_entitlements(org_id, partner=partner, product_id=product_id, offer_id=offer_id, buyer_id=buyer_id, external_id=external_id, aws_account_id=aws_account_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, limit=limit, offset=offset, dynamics365_opportunity_id=dynamics365_opportunity_id)
         print("The response of EntitlementApi->list_entitlements:\n")
         pprint(api_response)
     except Exception as e:
@@ -1550,9 +1550,9 @@ Name | Type | Description  | Notes
  **aws_account_id** | **str**| filter by awsAccountId of the entitlement buyer | [optional] 
  **hubspot_deal_id** | **str**| filter by hubspotDealId | [optional] 
  **salesforce_opportunity_id** | **str**| filter by salesforceOpportunityId | [optional] 
- **dynamics365_opportunity_id** | **str**| filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | [optional] 
  **limit** | **int**| List pagination size, default 1000, max value is 1000 | [optional] 
  **offset** | **int**| List pagination offset, default 0 | [optional] 
+ **dynamics365_opportunity_id** | **str**| filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | [optional] 
 
 ### Return type
 

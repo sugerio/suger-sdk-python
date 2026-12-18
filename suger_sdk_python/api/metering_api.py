@@ -2751,12 +2751,12 @@ class MeteringApi:
         entitlement_id: Annotated[Optional[StrictStr], Field(description="filter by entitlement ID, default no filter by entitlementId if not provided")] = None,
         status: Annotated[Optional[StrictStr], Field(description="The status of the usage record group, default no filter by status if not provided")] = None,
         source: Annotated[Optional[StrictStr], Field(description="The source of the usage record group, default no filter by source if not provided")] = None,
-        ids: Annotated[Optional[StrictStr], Field(description="comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID")] = None,
         meta_info: Annotated[Optional[StrictStr], Field(description="metaInfo filter")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        ids: Annotated[Optional[StrictStr], Field(description="comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2786,8 +2786,6 @@ class MeteringApi:
         :type status: str
         :param source: The source of the usage record group, default no filter by source if not provided
         :type source: str
-        :param ids: comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
-        :type ids: str
         :param meta_info: metaInfo filter
         :type meta_info: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
@@ -2798,6 +2796,8 @@ class MeteringApi:
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
+        :param ids: comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
+        :type ids: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2827,12 +2827,12 @@ class MeteringApi:
             entitlement_id=entitlement_id,
             status=status,
             source=source,
-            ids=ids,
             meta_info=meta_info,
             start_date=start_date,
             end_date=end_date,
             limit=limit,
             offset=offset,
+            ids=ids,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2864,12 +2864,12 @@ class MeteringApi:
         entitlement_id: Annotated[Optional[StrictStr], Field(description="filter by entitlement ID, default no filter by entitlementId if not provided")] = None,
         status: Annotated[Optional[StrictStr], Field(description="The status of the usage record group, default no filter by status if not provided")] = None,
         source: Annotated[Optional[StrictStr], Field(description="The source of the usage record group, default no filter by source if not provided")] = None,
-        ids: Annotated[Optional[StrictStr], Field(description="comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID")] = None,
         meta_info: Annotated[Optional[StrictStr], Field(description="metaInfo filter")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        ids: Annotated[Optional[StrictStr], Field(description="comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2899,8 +2899,6 @@ class MeteringApi:
         :type status: str
         :param source: The source of the usage record group, default no filter by source if not provided
         :type source: str
-        :param ids: comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
-        :type ids: str
         :param meta_info: metaInfo filter
         :type meta_info: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
@@ -2911,6 +2909,8 @@ class MeteringApi:
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
+        :param ids: comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
+        :type ids: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2940,12 +2940,12 @@ class MeteringApi:
             entitlement_id=entitlement_id,
             status=status,
             source=source,
-            ids=ids,
             meta_info=meta_info,
             start_date=start_date,
             end_date=end_date,
             limit=limit,
             offset=offset,
+            ids=ids,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2977,12 +2977,12 @@ class MeteringApi:
         entitlement_id: Annotated[Optional[StrictStr], Field(description="filter by entitlement ID, default no filter by entitlementId if not provided")] = None,
         status: Annotated[Optional[StrictStr], Field(description="The status of the usage record group, default no filter by status if not provided")] = None,
         source: Annotated[Optional[StrictStr], Field(description="The source of the usage record group, default no filter by source if not provided")] = None,
-        ids: Annotated[Optional[StrictStr], Field(description="comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID")] = None,
         meta_info: Annotated[Optional[StrictStr], Field(description="metaInfo filter")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        ids: Annotated[Optional[StrictStr], Field(description="comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3012,8 +3012,6 @@ class MeteringApi:
         :type status: str
         :param source: The source of the usage record group, default no filter by source if not provided
         :type source: str
-        :param ids: comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
-        :type ids: str
         :param meta_info: metaInfo filter
         :type meta_info: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
@@ -3024,6 +3022,8 @@ class MeteringApi:
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
+        :param ids: comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
+        :type ids: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3053,12 +3053,12 @@ class MeteringApi:
             entitlement_id=entitlement_id,
             status=status,
             source=source,
-            ids=ids,
             meta_info=meta_info,
             start_date=start_date,
             end_date=end_date,
             limit=limit,
             offset=offset,
+            ids=ids,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3085,12 +3085,12 @@ class MeteringApi:
         entitlement_id,
         status,
         source,
-        ids,
         meta_info,
         start_date,
         end_date,
         limit,
         offset,
+        ids,
         _request_auth,
         _content_type,
         _headers,
@@ -3135,10 +3135,6 @@ class MeteringApi:
             
             _query_params.append(('source', source))
             
-        if ids is not None:
-            
-            _query_params.append(('ids', ids))
-            
         if meta_info is not None:
             
             _query_params.append(('metaInfo', meta_info))
@@ -3158,6 +3154,10 @@ class MeteringApi:
         if offset is not None:
             
             _query_params.append(('offset', offset))
+            
+        if ids is not None:
+            
+            _query_params.append(('ids', ids))
             
         # process the header parameters
         # process the form parameters

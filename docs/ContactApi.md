@@ -527,7 +527,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **query_contacts**
-> CrudListBaseResponseOrmIdentityContact query_contacts(org_id, page_size=page_size, page_number=page_number, qs=qs, q=q, ss=ss, s=s)
+> CrudListBaseResponseOrmIdentityContact query_contacts(org_id, page_size=page_size, page_number=page_number, q=q, s=s, qs=qs, ss=ss)
 
 query contacts
 
@@ -567,14 +567,14 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     org_id = 'org_id_example' # str | Organization ID
     page_size = 56 # int | Number of items per page (default 10, max 1000) (optional)
     page_number = 56 # int | Page number (default 1) (optional)
-    qs = 'qs_example' # str | Query style: 'json' or 'lisp' (default 'lisp') (optional)
     q = 'q_example' # str | Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. (optional)
-    ss = 'ss_example' # str | Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express. (optional)
     s = 's_example' # str | Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example. (optional)
+    qs = 'qs_example' # str | Query style: 'json' or 'lisp' (default 'lisp') (optional)
+    ss = 'ss_example' # str | Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express. (optional)
 
     try:
         # query contacts
-        api_response = api_instance.query_contacts(org_id, page_size=page_size, page_number=page_number, qs=qs, q=q, ss=ss, s=s)
+        api_response = api_instance.query_contacts(org_id, page_size=page_size, page_number=page_number, q=q, s=s, qs=qs, ss=ss)
         print("The response of ContactApi->query_contacts:\n")
         pprint(api_response)
     except Exception as e:
@@ -591,10 +591,10 @@ Name | Type | Description  | Notes
  **org_id** | **str**| Organization ID | 
  **page_size** | **int**| Number of items per page (default 10, max 1000) | [optional] 
  **page_number** | **int**| Page number (default 1) | [optional] 
- **qs** | **str**| Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;) | [optional] 
  **q** | **str**| Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. | [optional] 
- **ss** | **str**| Sort style: &#39;json&#39; or &#39;simple&#39; (default &#39;simple&#39;). Use &#39;json&#39; to set type&#x3D;numeric and nullsLast, which the &#39;simple&#39; style cannot express. | [optional] 
  **s** | **str**| Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation&#39;s description for a worked example. | [optional] 
+ **qs** | **str**| Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;) | [optional] 
+ **ss** | **str**| Sort style: &#39;json&#39; or &#39;simple&#39; (default &#39;simple&#39;). Use &#39;json&#39; to set type&#x3D;numeric and nullsLast, which the &#39;simple&#39; style cannot express. | [optional] 
 
 ### Return type
 
