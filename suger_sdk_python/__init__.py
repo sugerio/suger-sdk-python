@@ -19,7 +19,6 @@ __version__ = "v3.130.0"
 
 # Define package exports
 __all__ = [
-    "AIUsageApi",
     "APIApi",
     "AuditingApi",
     "BillingApi",
@@ -28,7 +27,6 @@ __all__ = [
     "CosellApi",
     "EntitlementApi",
     "FundingApi",
-    "IntegrationApi",
     "MeteringApi",
     "NotificationApi",
     "OfferApi",
@@ -37,7 +35,6 @@ __all__ = [
     "OrganizationApi",
     "ProductApi",
     "ReportApi",
-    "SearchApi",
     "SupportApi",
     "ApiResponse",
     "ApiClient",
@@ -51,7 +48,6 @@ __all__ = [
     "AIBillingConfig",
     "AIBillingDisabledReason",
     "AIConfig",
-    "AIUsageRecord",
     "AccountFieldMapping",
     "AccountInfo",
     "AceEventBridgeEvent",
@@ -550,9 +546,7 @@ __all__ = [
     "GcpPriceValue",
     "GcpPrivateOfferSkuDiscount",
     "GcpUserInfo",
-    "GetAIUsageResponse",
     "GetOrganizationLicensesAndServicesResponse",
-    "GetRevenueReportParams",
     "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest",
     "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody",
     "GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest",
@@ -594,10 +588,6 @@ __all__ = [
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation",
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers",
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue",
-    "GroupByInterval",
-    "HandlerGetEnrichmentProgressResponse",
-    "HandlerValidateQueryRequest",
-    "HandlerValidateQueryResponse",
     "HubspotList",
     "IdentityBuyer",
     "IdentityConctactInfo",
@@ -626,7 +616,6 @@ __all__ = [
     "ListOperationsResponse",
     "ListOperationsV2Request",
     "ListOrganizationsByUserRow",
-    "ListRevenueRecordDetailsResponse",
     "ListRevenueRecordsResponse",
     "ListSupportTicketsResponse",
     "ListUsageMeteringDailyRecordsResponse",
@@ -759,7 +748,6 @@ __all__ = [
     "OracleNamedLink",
     "OracleOfferPricing",
     "OracleOfferResourceBundle",
-    "OracleRevenueRecordDetail",
     "OracleSupportContact",
     "OracleUsageRecordSubmission",
     "OrganizationConfigInfo",
@@ -828,27 +816,17 @@ __all__ = [
     "RevenueBillingModel",
     "RevenueChannel",
     "RevenueRecord",
-    "RevenueRecordDetail",
     "RevenueRecordInfo",
     "RevenueRecordTaxReceipt",
-    "RevenueReport",
-    "RevenueReportSeriesPoint",
-    "RevenueReportType",
     "RoleGroupOption",
     "RoleGroupRecipient",
     "SSOConfigInfo",
     "SSOConnectionInfo",
-    "SearchResponse",
-    "SearchResultItem",
-    "SearchTag",
-    "SearchTagType",
     "SendEngagementInvitationRequest",
     "ServicecontrolReportError",
     "ServicecontrolReportResponse",
     "ServicecontrolStatus",
     "SharedBatchCreateCosellReferralsRequest",
-    "SnowflakeDisbursementDetail",
-    "SnowflakeInvoiceDetail",
     "SnowflakeListingAccess",
     "SnowflakeListingPricingPlan",
     "SnowflakeMarketplaceBuyer",
@@ -1082,7 +1060,6 @@ __all__ = [
 ]
 
 # import apis into sdk package
-from suger_sdk_python.api.ai_usage_api import AIUsageApi as AIUsageApi
 from suger_sdk_python.api.api_api import APIApi as APIApi
 from suger_sdk_python.api.auditing_api import AuditingApi as AuditingApi
 from suger_sdk_python.api.billing_api import BillingApi as BillingApi
@@ -1091,7 +1068,6 @@ from suger_sdk_python.api.contact_api import ContactApi as ContactApi
 from suger_sdk_python.api.cosell_api import CosellApi as CosellApi
 from suger_sdk_python.api.entitlement_api import EntitlementApi as EntitlementApi
 from suger_sdk_python.api.funding_api import FundingApi as FundingApi
-from suger_sdk_python.api.integration_api import IntegrationApi as IntegrationApi
 from suger_sdk_python.api.metering_api import MeteringApi as MeteringApi
 from suger_sdk_python.api.notification_api import NotificationApi as NotificationApi
 from suger_sdk_python.api.offer_api import OfferApi as OfferApi
@@ -1100,7 +1076,6 @@ from suger_sdk_python.api.operation_api import OperationApi as OperationApi
 from suger_sdk_python.api.organization_api import OrganizationApi as OrganizationApi
 from suger_sdk_python.api.product_api import ProductApi as ProductApi
 from suger_sdk_python.api.report_api import ReportApi as ReportApi
-from suger_sdk_python.api.search_api import SearchApi as SearchApi
 from suger_sdk_python.api.support_api import SupportApi as SupportApi
 
 # import ApiClient
@@ -1118,7 +1093,6 @@ from suger_sdk_python.exceptions import ApiException as ApiException
 from suger_sdk_python.models.ai_billing_config import AIBillingConfig as AIBillingConfig
 from suger_sdk_python.models.ai_billing_disabled_reason import AIBillingDisabledReason as AIBillingDisabledReason
 from suger_sdk_python.models.ai_config import AIConfig as AIConfig
-from suger_sdk_python.models.ai_usage_record import AIUsageRecord as AIUsageRecord
 from suger_sdk_python.models.account_field_mapping import AccountFieldMapping as AccountFieldMapping
 from suger_sdk_python.models.account_info import AccountInfo as AccountInfo
 from suger_sdk_python.models.ace_event_bridge_event import AceEventBridgeEvent as AceEventBridgeEvent
@@ -1617,9 +1591,7 @@ from suger_sdk_python.models.gcp_price_tier import GcpPriceTier as GcpPriceTier
 from suger_sdk_python.models.gcp_price_value import GcpPriceValue as GcpPriceValue
 from suger_sdk_python.models.gcp_private_offer_sku_discount import GcpPrivateOfferSkuDiscount as GcpPrivateOfferSkuDiscount
 from suger_sdk_python.models.gcp_user_info import GcpUserInfo as GcpUserInfo
-from suger_sdk_python.models.get_ai_usage_response import GetAIUsageResponse as GetAIUsageResponse
 from suger_sdk_python.models.get_organization_licenses_and_services_response import GetOrganizationLicensesAndServicesResponse as GetOrganizationLicensesAndServicesResponse
-from suger_sdk_python.models.get_revenue_report_params import GetRevenueReportParams as GetRevenueReportParams
 from suger_sdk_python.models.github_com_alibabacloud_go_market20151101_v3_client_push_metering_data_request import GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest as GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest
 from suger_sdk_python.models.github_com_alibabacloud_go_market20151101_v3_client_push_metering_data_response_body import GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody as GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody
 from suger_sdk_python.models.github_com_alibabacloud_go_marketplaceintl20221230_client_push_metering_data_request import GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest as GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest
@@ -1661,10 +1633,6 @@ from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integrat
 from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_recommendation import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation
 from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_related_entity_identifiers import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers
 from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_software_revenue import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue as GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue
-from suger_sdk_python.models.group_by_interval import GroupByInterval as GroupByInterval
-from suger_sdk_python.models.handler_get_enrichment_progress_response import HandlerGetEnrichmentProgressResponse as HandlerGetEnrichmentProgressResponse
-from suger_sdk_python.models.handler_validate_query_request import HandlerValidateQueryRequest as HandlerValidateQueryRequest
-from suger_sdk_python.models.handler_validate_query_response import HandlerValidateQueryResponse as HandlerValidateQueryResponse
 from suger_sdk_python.models.hubspot_list import HubspotList as HubspotList
 from suger_sdk_python.models.identity_buyer import IdentityBuyer as IdentityBuyer
 from suger_sdk_python.models.identity_conctact_info import IdentityConctactInfo as IdentityConctactInfo
@@ -1693,7 +1661,6 @@ from suger_sdk_python.models.list_notification_messages_response import ListNoti
 from suger_sdk_python.models.list_operations_response import ListOperationsResponse as ListOperationsResponse
 from suger_sdk_python.models.list_operations_v2_request import ListOperationsV2Request as ListOperationsV2Request
 from suger_sdk_python.models.list_organizations_by_user_row import ListOrganizationsByUserRow as ListOrganizationsByUserRow
-from suger_sdk_python.models.list_revenue_record_details_response import ListRevenueRecordDetailsResponse as ListRevenueRecordDetailsResponse
 from suger_sdk_python.models.list_revenue_records_response import ListRevenueRecordsResponse as ListRevenueRecordsResponse
 from suger_sdk_python.models.list_support_tickets_response import ListSupportTicketsResponse as ListSupportTicketsResponse
 from suger_sdk_python.models.list_usage_metering_daily_records_response import ListUsageMeteringDailyRecordsResponse as ListUsageMeteringDailyRecordsResponse
@@ -1826,7 +1793,6 @@ from suger_sdk_python.models.oracle_metering_response import OracleMeteringRespo
 from suger_sdk_python.models.oracle_named_link import OracleNamedLink as OracleNamedLink
 from suger_sdk_python.models.oracle_offer_pricing import OracleOfferPricing as OracleOfferPricing
 from suger_sdk_python.models.oracle_offer_resource_bundle import OracleOfferResourceBundle as OracleOfferResourceBundle
-from suger_sdk_python.models.oracle_revenue_record_detail import OracleRevenueRecordDetail as OracleRevenueRecordDetail
 from suger_sdk_python.models.oracle_support_contact import OracleSupportContact as OracleSupportContact
 from suger_sdk_python.models.oracle_usage_record_submission import OracleUsageRecordSubmission as OracleUsageRecordSubmission
 from suger_sdk_python.models.organization_config_info import OrganizationConfigInfo as OrganizationConfigInfo
@@ -1895,27 +1861,17 @@ from suger_sdk_python.models.regional_rate import RegionalRate as RegionalRate
 from suger_sdk_python.models.revenue_billing_model import RevenueBillingModel as RevenueBillingModel
 from suger_sdk_python.models.revenue_channel import RevenueChannel as RevenueChannel
 from suger_sdk_python.models.revenue_record import RevenueRecord as RevenueRecord
-from suger_sdk_python.models.revenue_record_detail import RevenueRecordDetail as RevenueRecordDetail
 from suger_sdk_python.models.revenue_record_info import RevenueRecordInfo as RevenueRecordInfo
 from suger_sdk_python.models.revenue_record_tax_receipt import RevenueRecordTaxReceipt as RevenueRecordTaxReceipt
-from suger_sdk_python.models.revenue_report import RevenueReport as RevenueReport
-from suger_sdk_python.models.revenue_report_series_point import RevenueReportSeriesPoint as RevenueReportSeriesPoint
-from suger_sdk_python.models.revenue_report_type import RevenueReportType as RevenueReportType
 from suger_sdk_python.models.role_group_option import RoleGroupOption as RoleGroupOption
 from suger_sdk_python.models.role_group_recipient import RoleGroupRecipient as RoleGroupRecipient
 from suger_sdk_python.models.sso_config_info import SSOConfigInfo as SSOConfigInfo
 from suger_sdk_python.models.sso_connection_info import SSOConnectionInfo as SSOConnectionInfo
-from suger_sdk_python.models.search_response import SearchResponse as SearchResponse
-from suger_sdk_python.models.search_result_item import SearchResultItem as SearchResultItem
-from suger_sdk_python.models.search_tag import SearchTag as SearchTag
-from suger_sdk_python.models.search_tag_type import SearchTagType as SearchTagType
 from suger_sdk_python.models.send_engagement_invitation_request import SendEngagementInvitationRequest as SendEngagementInvitationRequest
 from suger_sdk_python.models.servicecontrol_report_error import ServicecontrolReportError as ServicecontrolReportError
 from suger_sdk_python.models.servicecontrol_report_response import ServicecontrolReportResponse as ServicecontrolReportResponse
 from suger_sdk_python.models.servicecontrol_status import ServicecontrolStatus as ServicecontrolStatus
 from suger_sdk_python.models.shared_batch_create_cosell_referrals_request import SharedBatchCreateCosellReferralsRequest as SharedBatchCreateCosellReferralsRequest
-from suger_sdk_python.models.snowflake_disbursement_detail import SnowflakeDisbursementDetail as SnowflakeDisbursementDetail
-from suger_sdk_python.models.snowflake_invoice_detail import SnowflakeInvoiceDetail as SnowflakeInvoiceDetail
 from suger_sdk_python.models.snowflake_listing_access import SnowflakeListingAccess as SnowflakeListingAccess
 from suger_sdk_python.models.snowflake_listing_pricing_plan import SnowflakeListingPricingPlan as SnowflakeListingPricingPlan
 from suger_sdk_python.models.snowflake_marketplace_buyer import SnowflakeMarketplaceBuyer as SnowflakeMarketplaceBuyer

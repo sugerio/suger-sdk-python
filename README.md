@@ -77,20 +77,17 @@ configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
 # Enter a context with an instance of the API client
 with suger_sdk_python.ApiClient(configuration) as api_client:
     # Create an instance of the API class
-    api_instance = suger_sdk_python.AIUsageApi(api_client)
+    api_instance = suger_sdk_python.APIApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
-    start_time = 'start_time_example' # str | Start time (RFC3339 format)
-    end_time = 'end_time_example' # str | End time (RFC3339 format)
-    limit = 56 # int | Maximum number of records to return (default: 1000, max: 10000) (optional)
-    offset = 56 # int | Number of records to skip for pagination (default: 0) (optional)
+    api_client_id = 'api_client_id_example' # str | API client ID
 
     try:
-        # get AI usage data
-        api_response = api_instance.get_ai_usage(org_id, start_time, end_time, limit=limit, offset=offset)
-        print("The response of AIUsageApi->get_ai_usage:\n")
+        # get api client
+        api_response = api_instance.get_api_client(org_id, api_client_id)
+        print("The response of APIApi->get_api_client:\n")
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling AIUsageApi->get_ai_usage: %s\n" % e)
+        print("Exception when calling APIApi->get_api_client: %s\n" % e)
 
 ```
 
@@ -100,7 +97,6 @@ All URIs are relative to *https://api.suger.cloud*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*AIUsageApi* | [**get_ai_usage**](docs/AIUsageApi.md#get_ai_usage) | **GET** /org/{orgId}/ai-usage | get AI usage data
 *APIApi* | [**get_api_client**](docs/APIApi.md#get_api_client) | **GET** /org/{orgId}/apiClient/{apiClientId} | get api client
 *APIApi* | [**list_api_clients**](docs/APIApi.md#list_api_clients) | **GET** /org/{orgId}/apiClient | list api clients
 *AuditingApi* | [**query_auditing_events**](docs/AuditingApi.md#query_auditing_events) | **GET** /org/{orgId}/auditingEvent/query | query auditing events
@@ -192,8 +188,6 @@ Class | Method | HTTP request | Description
 *FundingApi* | [**preview_funding_application_field_mapping**](docs/FundingApi.md#preview_funding_application_field_mapping) | **POST** /org/{orgId}/fundingApplication/fieldMapping/preview | preview funding application field mapping
 *FundingApi* | [**submit_funding_application**](docs/FundingApi.md#submit_funding_application) | **POST** /org/{orgId}/fundingApplication/{fundingApplicationId}/submit | submit a funding application draft to AWS
 *FundingApi* | [**validate_funding_application_payload**](docs/FundingApi.md#validate_funding_application_payload) | **POST** /org/{orgId}/fundingApplication/validate | validate funding application payload
-*IntegrationApi* | [**get_enrichment_progress**](docs/IntegrationApi.md#get_enrichment_progress) | **GET** /org/{orgId}/integration/{partner}/{service}/enrichment/progress | Get CRM enrichment progress
-*IntegrationApi* | [**validate_enrichment_query**](docs/IntegrationApi.md#validate_enrichment_query) | **POST** /org/{orgId}/integration/{partner}/{service}/enrichment/validate-query | Validate CRM enrichment query
 *MeteringApi* | [**aggregate_usage_record_groups**](docs/MeteringApi.md#aggregate_usage_record_groups) | **GET** /org/{orgId}/usageRecordGroup/aggregate | aggregate usageRecordGroups
 *MeteringApi* | [**aggregate_usage_record_reports**](docs/MeteringApi.md#aggregate_usage_record_reports) | **GET** /org/{orgId}/usageRecordReport/aggregate | aggregate usageRecordReports
 *MeteringApi* | [**batch_report_usage_record_groups**](docs/MeteringApi.md#batch_report_usage_record_groups) | **POST** /org/{orgId}/batchCreateUsageRecordGroups | batch report usageRecordGroups
@@ -257,12 +251,9 @@ Class | Method | HTTP request | Description
 *ProductApi* | [**update_product_price**](docs/ProductApi.md#update_product_price) | **PATCH** /org/{orgId}/product/{productId}/price | Update product pricing (unified format)
 *ProductApi* | [**update_product_pricing**](docs/ProductApi.md#update_product_pricing) | **PATCH** /org/{orgId}/product/{productId}/pricing | update product pricing
 *ProductApi* | [**update_product_targeting**](docs/ProductApi.md#update_product_targeting) | **PATCH** /org/{orgId}/product/{productId}/targeting | update product allowlist
-*ReportApi* | [**get_revenue_report**](docs/ReportApi.md#get_revenue_report) | **POST** /org/{orgId}/revenueReport | get revenue report
 *ReportApi* | [**list_daily_revenue_records**](docs/ReportApi.md#list_daily_revenue_records) | **GET** /org/{orgId}/dailyRevenueRecord | list daily revenue records
-*ReportApi* | [**list_revenue_record_details**](docs/ReportApi.md#list_revenue_record_details) | **GET** /org/{orgId}/partner/{partner}/revenueRecordDetail | list revenue record details
 *ReportApi* | [**list_revenue_records**](docs/ReportApi.md#list_revenue_records) | **GET** /org/{orgId}/partner/{partner}/revenueRecord | list revenue records
 *ReportApi* | [**list_usage_metering_daily_records**](docs/ReportApi.md#list_usage_metering_daily_records) | **GET** /org/{orgId}/partner/{partner}/usageMeteringDailyRecord | list usage metering daily records
-*SearchApi* | [**list_searchable_objects**](docs/SearchApi.md#list_searchable_objects) | **GET** /org/{orgId}/search | Global search
 *SupportApi* | [**close_support_ticket**](docs/SupportApi.md#close_support_ticket) | **PATCH** /org/{orgId}/support/ticket/{ticketId}/close | close support ticket
 *SupportApi* | [**create_org_support_attachment**](docs/SupportApi.md#create_org_support_attachment) | **POST** /org/{orgId}/support/attachment | create a support attachment before the ticket exists
 *SupportApi* | [**create_support_ticket**](docs/SupportApi.md#create_support_ticket) | **POST** /org/{orgId}/support/ticket | create support ticket
@@ -281,7 +272,6 @@ Class | Method | HTTP request | Description
  - [AIBillingConfig](docs/AIBillingConfig.md)
  - [AIBillingDisabledReason](docs/AIBillingDisabledReason.md)
  - [AIConfig](docs/AIConfig.md)
- - [AIUsageRecord](docs/AIUsageRecord.md)
  - [AccountFieldMapping](docs/AccountFieldMapping.md)
  - [AccountInfo](docs/AccountInfo.md)
  - [AceEventBridgeEvent](docs/AceEventBridgeEvent.md)
@@ -780,9 +770,7 @@ Class | Method | HTTP request | Description
  - [GcpPriceValue](docs/GcpPriceValue.md)
  - [GcpPrivateOfferSkuDiscount](docs/GcpPrivateOfferSkuDiscount.md)
  - [GcpUserInfo](docs/GcpUserInfo.md)
- - [GetAIUsageResponse](docs/GetAIUsageResponse.md)
  - [GetOrganizationLicensesAndServicesResponse](docs/GetOrganizationLicensesAndServicesResponse.md)
- - [GetRevenueReportParams](docs/GetRevenueReportParams.md)
  - [GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest](docs/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest.md)
  - [GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody](docs/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody.md)
  - [GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest](docs/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest.md)
@@ -824,10 +812,6 @@ Class | Method | HTTP request | Description
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation.md)
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers.md)
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue.md)
- - [GroupByInterval](docs/GroupByInterval.md)
- - [HandlerGetEnrichmentProgressResponse](docs/HandlerGetEnrichmentProgressResponse.md)
- - [HandlerValidateQueryRequest](docs/HandlerValidateQueryRequest.md)
- - [HandlerValidateQueryResponse](docs/HandlerValidateQueryResponse.md)
  - [HubspotList](docs/HubspotList.md)
  - [IdentityBuyer](docs/IdentityBuyer.md)
  - [IdentityConctactInfo](docs/IdentityConctactInfo.md)
@@ -856,7 +840,6 @@ Class | Method | HTTP request | Description
  - [ListOperationsResponse](docs/ListOperationsResponse.md)
  - [ListOperationsV2Request](docs/ListOperationsV2Request.md)
  - [ListOrganizationsByUserRow](docs/ListOrganizationsByUserRow.md)
- - [ListRevenueRecordDetailsResponse](docs/ListRevenueRecordDetailsResponse.md)
  - [ListRevenueRecordsResponse](docs/ListRevenueRecordsResponse.md)
  - [ListSupportTicketsResponse](docs/ListSupportTicketsResponse.md)
  - [ListUsageMeteringDailyRecordsResponse](docs/ListUsageMeteringDailyRecordsResponse.md)
@@ -989,7 +972,6 @@ Class | Method | HTTP request | Description
  - [OracleNamedLink](docs/OracleNamedLink.md)
  - [OracleOfferPricing](docs/OracleOfferPricing.md)
  - [OracleOfferResourceBundle](docs/OracleOfferResourceBundle.md)
- - [OracleRevenueRecordDetail](docs/OracleRevenueRecordDetail.md)
  - [OracleSupportContact](docs/OracleSupportContact.md)
  - [OracleUsageRecordSubmission](docs/OracleUsageRecordSubmission.md)
  - [OrganizationConfigInfo](docs/OrganizationConfigInfo.md)
@@ -1058,27 +1040,17 @@ Class | Method | HTTP request | Description
  - [RevenueBillingModel](docs/RevenueBillingModel.md)
  - [RevenueChannel](docs/RevenueChannel.md)
  - [RevenueRecord](docs/RevenueRecord.md)
- - [RevenueRecordDetail](docs/RevenueRecordDetail.md)
  - [RevenueRecordInfo](docs/RevenueRecordInfo.md)
  - [RevenueRecordTaxReceipt](docs/RevenueRecordTaxReceipt.md)
- - [RevenueReport](docs/RevenueReport.md)
- - [RevenueReportSeriesPoint](docs/RevenueReportSeriesPoint.md)
- - [RevenueReportType](docs/RevenueReportType.md)
  - [RoleGroupOption](docs/RoleGroupOption.md)
  - [RoleGroupRecipient](docs/RoleGroupRecipient.md)
  - [SSOConfigInfo](docs/SSOConfigInfo.md)
  - [SSOConnectionInfo](docs/SSOConnectionInfo.md)
- - [SearchResponse](docs/SearchResponse.md)
- - [SearchResultItem](docs/SearchResultItem.md)
- - [SearchTag](docs/SearchTag.md)
- - [SearchTagType](docs/SearchTagType.md)
  - [SendEngagementInvitationRequest](docs/SendEngagementInvitationRequest.md)
  - [ServicecontrolReportError](docs/ServicecontrolReportError.md)
  - [ServicecontrolReportResponse](docs/ServicecontrolReportResponse.md)
  - [ServicecontrolStatus](docs/ServicecontrolStatus.md)
  - [SharedBatchCreateCosellReferralsRequest](docs/SharedBatchCreateCosellReferralsRequest.md)
- - [SnowflakeDisbursementDetail](docs/SnowflakeDisbursementDetail.md)
- - [SnowflakeInvoiceDetail](docs/SnowflakeInvoiceDetail.md)
  - [SnowflakeListingAccess](docs/SnowflakeListingAccess.md)
  - [SnowflakeListingPricingPlan](docs/SnowflakeListingPricingPlan.md)
  - [SnowflakeMarketplaceBuyer](docs/SnowflakeMarketplaceBuyer.md)
