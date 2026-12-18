@@ -360,7 +360,7 @@ class ContactApi:
     ) -> str:
         """add contact to offer
 
-        add contact to offer by the given organization, offer id and contact id.
+        Add the contact to the offer's contacts. Both the offer and the contact must exist in the organization. Adding a contact that is already on the offer changes nothing.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -437,7 +437,7 @@ class ContactApi:
     ) -> ApiResponse[str]:
         """add contact to offer
 
-        add contact to offer by the given organization, offer id and contact id.
+        Add the contact to the offer's contacts. Both the offer and the contact must exist in the organization. Adding a contact that is already on the offer changes nothing.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -514,7 +514,7 @@ class ContactApi:
     ) -> RESTResponseType:
         """add contact to offer
 
-        add contact to offer by the given organization, offer id and contact id.
+        Add the contact to the offer's contacts. Both the offer and the contact must exist in the organization. Adding a contact that is already on the offer changes nothing.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -656,7 +656,7 @@ class ContactApi:
     ) -> List[List[IdentityContact]]:
         """batch create contacts
 
-        Create multiple contacts under the given organization. If an email address already exists, return the existing contact.
+        Create up to 100 contacts under the given organization. Every contact needs an emailAddress; more than 100 contacts, or a contact without an emailAddress, returns 400. If an email address already exists, return the existing contact. Contacts are created one at a time in order, so a contact without an emailAddress or an error partway through leaves the contacts before it created.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -729,7 +729,7 @@ class ContactApi:
     ) -> ApiResponse[List[List[IdentityContact]]]:
         """batch create contacts
 
-        Create multiple contacts under the given organization. If an email address already exists, return the existing contact.
+        Create up to 100 contacts under the given organization. Every contact needs an emailAddress; more than 100 contacts, or a contact without an emailAddress, returns 400. If an email address already exists, return the existing contact. Contacts are created one at a time in order, so a contact without an emailAddress or an error partway through leaves the contacts before it created.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -802,7 +802,7 @@ class ContactApi:
     ) -> RESTResponseType:
         """batch create contacts
 
-        Create multiple contacts under the given organization. If an email address already exists, return the existing contact.
+        Create up to 100 contacts under the given organization. Every contact needs an emailAddress; more than 100 contacts, or a contact without an emailAddress, returns 400. If an email address already exists, return the existing contact. Contacts are created one at a time in order, so a contact without an emailAddress or an error partway through leaves the contacts before it created.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -952,7 +952,7 @@ class ContactApi:
     ) -> IdentityContact:
         """create contact
 
-        Create a contact under the given organization. If the email address already exists, return the existing contact.
+        Create a contact under the given organization. emailAddress is required (400 without it) and is stored in lower case. If the email address already exists, return the existing contact.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1025,7 +1025,7 @@ class ContactApi:
     ) -> ApiResponse[IdentityContact]:
         """create contact
 
-        Create a contact under the given organization. If the email address already exists, return the existing contact.
+        Create a contact under the given organization. emailAddress is required (400 without it) and is stored in lower case. If the email address already exists, return the existing contact.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1098,7 +1098,7 @@ class ContactApi:
     ) -> RESTResponseType:
         """create contact
 
-        Create a contact under the given organization. If the email address already exists, return the existing contact.
+        Create a contact under the given organization. emailAddress is required (400 without it) and is stored in lower case. If the email address already exists, return the existing contact.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1515,7 +1515,7 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         contact_ids: Annotated[Optional[StrictStr], Field(description="Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs")] = None,
         email_domain: Annotated[Optional[StrictStr], Field(description="Email domain to filter contacts")] = None,
-        keyword: Annotated[Optional[StrictStr], Field(description="keyword to search contacts by name or email")] = None,
+        keyword: Annotated[Optional[StrictStr], Field(description="Keyword to search contacts by name or email, at most 100 bytes")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0 (ignored when contactIds is provided)")] = None,
         _request_timeout: Union[
@@ -1541,7 +1541,7 @@ class ContactApi:
         :type contact_ids: str
         :param email_domain: Email domain to filter contacts
         :type email_domain: str
-        :param keyword: keyword to search contacts by name or email
+        :param keyword: Keyword to search contacts by name or email, at most 100 bytes
         :type keyword: str
         :param limit: List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)
         :type limit: int
@@ -1604,7 +1604,7 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         contact_ids: Annotated[Optional[StrictStr], Field(description="Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs")] = None,
         email_domain: Annotated[Optional[StrictStr], Field(description="Email domain to filter contacts")] = None,
-        keyword: Annotated[Optional[StrictStr], Field(description="keyword to search contacts by name or email")] = None,
+        keyword: Annotated[Optional[StrictStr], Field(description="Keyword to search contacts by name or email, at most 100 bytes")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0 (ignored when contactIds is provided)")] = None,
         _request_timeout: Union[
@@ -1630,7 +1630,7 @@ class ContactApi:
         :type contact_ids: str
         :param email_domain: Email domain to filter contacts
         :type email_domain: str
-        :param keyword: keyword to search contacts by name or email
+        :param keyword: Keyword to search contacts by name or email, at most 100 bytes
         :type keyword: str
         :param limit: List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)
         :type limit: int
@@ -1693,7 +1693,7 @@ class ContactApi:
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         contact_ids: Annotated[Optional[StrictStr], Field(description="Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs")] = None,
         email_domain: Annotated[Optional[StrictStr], Field(description="Email domain to filter contacts")] = None,
-        keyword: Annotated[Optional[StrictStr], Field(description="keyword to search contacts by name or email")] = None,
+        keyword: Annotated[Optional[StrictStr], Field(description="Keyword to search contacts by name or email, at most 100 bytes")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0 (ignored when contactIds is provided)")] = None,
         _request_timeout: Union[
@@ -1719,7 +1719,7 @@ class ContactApi:
         :type contact_ids: str
         :param email_domain: Email domain to filter contacts
         :type email_domain: str
-        :param keyword: keyword to search contacts by name or email
+        :param keyword: Keyword to search contacts by name or email, at most 100 bytes
         :type keyword: str
         :param limit: List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)
         :type limit: int
@@ -1865,12 +1865,12 @@ class ContactApi:
     def query_contacts(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.")] = None,
-        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.")] = None,
+        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
+        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1890,18 +1890,18 @@ class ContactApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
-        :type qs: str
         :param q: Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
         :type q: str
-        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
-        :type ss: str
         :param s: Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.
         :type s: str
+        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
+        :type qs: str
+        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
+        :type ss: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1928,10 +1928,10 @@ class ContactApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
-            qs=qs,
             q=q,
-            ss=ss,
             s=s,
+            qs=qs,
+            ss=ss,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1958,12 +1958,12 @@ class ContactApi:
     def query_contacts_with_http_info(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.")] = None,
-        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.")] = None,
+        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
+        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1983,18 +1983,18 @@ class ContactApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
-        :type qs: str
         :param q: Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
         :type q: str
-        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
-        :type ss: str
         :param s: Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.
         :type s: str
+        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
+        :type qs: str
+        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
+        :type ss: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2021,10 +2021,10 @@ class ContactApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
-            qs=qs,
             q=q,
-            ss=ss,
             s=s,
+            qs=qs,
+            ss=ss,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2051,12 +2051,12 @@ class ContactApi:
     def query_contacts_without_preload_content(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.")] = None,
-        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.")] = None,
+        qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
+        ss: Annotated[Optional[StrictStr], Field(description="Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2076,18 +2076,18 @@ class ContactApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
-        :type qs: str
         :param q: Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
         :type q: str
-        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
-        :type ss: str
         :param s: Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example.
         :type s: str
+        :param qs: Query style: 'json' or 'lisp' (default 'lisp')
+        :type qs: str
+        :param ss: Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express.
+        :type ss: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2114,10 +2114,10 @@ class ContactApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
-            qs=qs,
             q=q,
-            ss=ss,
             s=s,
+            qs=qs,
+            ss=ss,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2141,10 +2141,10 @@ class ContactApi:
         org_id,
         page_size,
         page_number,
-        qs,
         q,
-        ss,
         s,
+        qs,
+        ss,
         _request_auth,
         _content_type,
         _headers,
@@ -2177,21 +2177,21 @@ class ContactApi:
             
             _query_params.append(('page_number', page_number))
             
-        if qs is not None:
-            
-            _query_params.append(('qs', qs))
-            
         if q is not None:
             
             _query_params.append(('q', q))
             
-        if ss is not None:
-            
-            _query_params.append(('ss', ss))
-            
         if s is not None:
             
             _query_params.append(('s', s))
+            
+        if qs is not None:
+            
+            _query_params.append(('qs', qs))
+            
+        if ss is not None:
+            
+            _query_params.append(('ss', ss))
             
         # process the header parameters
         # process the form parameters

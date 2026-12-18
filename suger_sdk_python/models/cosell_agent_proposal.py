@@ -23,6 +23,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.cosell_agent_fund_request import CosellAgentFundRequest
 from suger_sdk_python.models.cosell_agent_proposal_kind import CosellAgentProposalKind
+from suger_sdk_python.models.suger_cosell_agent_fact import SugerCosellAgentFact
+from suger_sdk_python.models.suger_cosell_agent_owner import SugerCosellAgentOwner
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -32,14 +34,19 @@ class CosellAgentProposal(BaseModel):
     """ # noqa: E501
     blocked_fields: Optional[Dict[str, StrictStr]] = Field(default=None, description="BlockedFields maps a field's path to why the agent left it unchanged, e.g. a close date no source names (\"no date in Salesforce or calls\").", alias="blockedFields")
     changes: Optional[Dict[str, Dict[str, Any]]] = Field(default=None, description="Changes are the ACE opportunity fields to change, shaped like the info.aceOpportunityV2 part of a merge=true update body. referral-update only.")
+    facts: Optional[List[SugerCosellAgentFact]] = Field(default=None, description="Facts are what a Partner Agent proposal rests on, each with its source.")
     field_sources: Optional[Dict[str, StrictStr]] = Field(default=None, description="FieldSources maps a changed field's path (e.g. \"LifeCycle.TargetCloseDate\") to where its value came from (e.g. \"Salesforce opportunity, Close Date\"). Every changed date has one.", alias="fieldSources")
     fund_request: Optional[CosellAgentFundRequest] = Field(default=None, alias="fundRequest")
     kind: Optional[CosellAgentProposalKind] = None
+    line: Optional[StrictStr] = Field(default=None, description="Line is the skill's routing line or rule a Partner Agent proposal quotes, word for word.")
+    owner: Optional[SugerCosellAgentOwner] = Field(default=None, description="Owner is the internal owner a Partner Agent owner-change proposal (Rep assignment) names.")
     predicted_score: Optional[StrictInt] = Field(default=None, description="PredictedScore is the predicted AWS quality score after the change, when checked.", alias="predictedScore")
     proposed_at: datetime = Field(alias="proposedAt")
+    run_id: Optional[StrictStr] = Field(default=None, description="RunID is the Partner Agent run that made the proposal.", alias="runId")
+    salesforce_opportunity_id: Optional[StrictStr] = Field(default=None, description="SalesforceOpportunityID is the opportunity a Partner Agent registration proposal (AutoShare) registers.", alias="salesforceOpportunityId")
     skill_id: Optional[StrictStr] = Field(default=None, description="SkillID is the skill that made this proposal. partnerOps.skillId names the skill of the latest outcome, which a later NEEDS_ outcome from another skill replaces while this proposal waits.", alias="skillId")
     sources: Optional[List[StrictStr]] = Field(default=None, description="Sources name where each fact came from (e.g. \"Gong call on Sep 19\").")
-    __properties: ClassVar[List[str]] = ["blockedFields", "changes", "fieldSources", "fundRequest", "kind", "predictedScore", "proposedAt", "skillId", "sources"]
+    __properties: ClassVar[List[str]] = ["blockedFields", "changes", "facts", "fieldSources", "fundRequest", "kind", "line", "owner", "predictedScore", "proposedAt", "runId", "salesforceOpportunityId", "skillId", "sources"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -80,9 +87,19 @@ class CosellAgentProposal(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in facts (list)
+        _items = []
+        if self.facts:
+            for _item_facts in self.facts:
+                if _item_facts:
+                    _items.append(_item_facts.to_dict())
+            _dict['facts'] = _items
         # override the default output from pydantic by calling `to_dict()` of fund_request
         if self.fund_request:
             _dict['fundRequest'] = self.fund_request.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of owner
+        if self.owner:
+            _dict['owner'] = self.owner.to_dict()
         return _dict
 
     @classmethod
@@ -97,11 +114,16 @@ class CosellAgentProposal(BaseModel):
         _obj = cls.model_validate({
             "blockedFields": obj.get("blockedFields"),
             "changes": obj.get("changes"),
+            "facts": [SugerCosellAgentFact.from_dict(_item) for _item in obj["facts"]] if obj.get("facts") is not None else None,
             "fieldSources": obj.get("fieldSources"),
             "fundRequest": CosellAgentFundRequest.from_dict(obj["fundRequest"]) if obj.get("fundRequest") is not None else None,
             "kind": obj.get("kind"),
+            "line": obj.get("line"),
+            "owner": SugerCosellAgentOwner.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
             "predictedScore": obj.get("predictedScore"),
             "proposedAt": obj.get("proposedAt"),
+            "runId": obj.get("runId"),
+            "salesforceOpportunityId": obj.get("salesforceOpportunityId"),
             "skillId": obj.get("skillId"),
             "sources": obj.get("sources")
         })

@@ -37,6 +37,7 @@ class CosellAgentRunStatus(str, Enum):
     CosellAgentRunSkippedPredictedBelow = 'SKIPPED_PREDICTED_BELOW'
     CosellAgentRunSkippedNoChange = 'SKIPPED_NO_CHANGE'
     CosellAgentRunAttemptsReset = 'ATTEMPTS_RESET'
+    CosellAgentRunCleared = 'CLEARED'
     CosellAgentRunNeedsNextStep = 'NEEDS_NEXT_STEP'
     CosellAgentRunNeedsContact = 'NEEDS_CONTACT'
     CosellAgentRunNeedsAddress = 'NEEDS_ADDRESS'

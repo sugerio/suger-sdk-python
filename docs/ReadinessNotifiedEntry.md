@@ -6,10 +6,10 @@ Per-integration onboarding notification markers.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data_feed_configured_at** | **datetime** | Set by the evaluator on first observation of MdfsEnrollmentPassed — the FIRST_SYNC_STALLED escalation clock. | [optional] 
+**data_feed_configured_at** | **datetime** | When the marketplace data feed enrollment was first observed as passed; starts the FIRST_SYNC_STALLED escalation clock. | [optional] 
 **failure_claimed_at** | **datetime** | Failure-notification lease for this integration. | [optional] 
 **failure_sent_at** | **datetime** |  | [optional] 
-**first_verified_at** | **datetime** | Set by the evaluator on first observation of status VERIFIED — the 24h failure-grace clock (the integration table has no verified-at column: creation_time may long predate verification and last_update_time is rewritten hourly). Never used for readiness participation. | [optional] 
+**first_verified_at** | **datetime** | When the integration was first observed with status VERIFIED; starts the 24h failure-grace clock. Never used for readiness participation. | [optional] 
 
 ## Example
 

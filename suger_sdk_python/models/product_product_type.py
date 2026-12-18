@@ -44,6 +44,7 @@ class ProductProductType(str, Enum):
     ProductTypeKUBERNETES_APP = 'KUBERNETES_APP'
     ProductTypeVM = 'VM'
     ProductTypeNON_TRANSACTIONAL = 'NON_TRANSACTIONAL'
+    ProductTypeSERVICE_INTEGRATED = 'SERVICE_INTEGRATED'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

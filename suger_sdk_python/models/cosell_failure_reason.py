@@ -28,7 +28,7 @@ class CosellFailureReason(BaseModel):
     """
     CosellFailureReason
     """ # noqa: E501
-    agent_id: Optional[StrictStr] = Field(default=None, description="AgentID is unused and always empty. It referenced the legacy AI agent registry, which was deleted in PR 7849; nothing writes or reads this field. Retained only to avoid a breaking shape change to the published SDK.", alias="agentId")
+    agent_id: Optional[StrictStr] = Field(default=None, description="AgentID is unused and always empty. It is kept so the response shape does not change.", alias="agentId")
     count: Optional[StrictInt] = None
     error_message: Optional[StrictStr] = Field(default=None, alias="errorMessage")
     referrals: Optional[List[CosellFailureRef]] = None

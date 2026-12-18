@@ -25,6 +25,7 @@ from suger_sdk_python.models.cosell_agent_lifecycle import CosellAgentLifecycle
 from suger_sdk_python.models.cosell_agent_proposal import CosellAgentProposal
 from suger_sdk_python.models.cosell_agent_rejection import CosellAgentRejection
 from suger_sdk_python.models.cosell_agent_status_code import CosellAgentStatusCode
+from suger_sdk_python.models.suger_cosell_agent_owner import SugerCosellAgentOwner
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -39,17 +40,21 @@ class CosellAgentReferralState(BaseModel):
     aws_score_before_at: Optional[datetime] = Field(default=None, alias="awsScoreBeforeAt")
     cosell_motion_before: Optional[StrictStr] = Field(default=None, description="CosellMotionBefore is AWS's co-sell motion just before the agent's latest update, for the Agent-engaged -> AWS Field-engaged flip. Kept here, not read from the newest run record, which a later NEEDS_/SKIPPED_ record taken after the update would replace.", alias="cosellMotionBefore")
     fund_request: Optional[CosellAgentProposal] = Field(default=None, description="FundRequest is the funding application waiting for a person to approve or reject (kind fund-request); nil when none is waiting. It is kept apart from Proposal so a fund request and a referral change can wait side by side, each decided on its own.", alias="fundRequest")
+    last_cleared_by_skill: Optional[Dict[str, StrictStr]] = Field(default=None, description="LastClearedBySkill records when a person last cleared each skill's blocker on this referral. The server refuses that skill's agent runs on the referral for CosellAgentClearHold afterwards, so the next nightly run does not raise the same blocker again.", alias="lastClearedBySkill")
     last_rejection: Optional[CosellAgentRejection] = Field(default=None, description="LastRejection records the latest rejected proposal, so the agent skips the referral for a while and follows the reason.", alias="lastRejection")
     last_rejection_by_skill: Optional[Dict[str, CosellAgentRejection]] = Field(default=None, description="LastRejectionBySkill records each skill's latest rejected proposal, so a skill's pick query skips the referral for a while after a person rejected that skill's proposal. LastRejection keeps only referral changes, so a rejected fund request does not hold back the enhancer.", alias="lastRejectionBySkill")
     last_skipped_at: Optional[datetime] = Field(default=None, description="LastSkippedAt is when an agent run last worked this referral and stored nothing: every value it would set already matched (no change), or the change was predicted to score lower. Neither is a try nor moves the rescore cooldown, so the skill's pick query (referral-repair.md) holds the referral for 7 days from this instead; without it a nightly run re-picks and re-researches the same referral every night.", alias="lastSkippedAt")
-    lifecycle: Optional[CosellAgentLifecycle] = Field(default=None, description="Lifecycle is which of the five states the Recommendations column shows, written with every run record so the list can filter on it: Applied and Outcome share statusCode UPDATED and differ only by whether AWS has re-scored since. Missing on referrals the agent has not worked since it was added; the console then reads statusCode.")
+    lifecycle: Optional[CosellAgentLifecycle] = Field(default=None, description="Lifecycle is which of the five states the Proposal column shows, written with every run record so the list can filter on it: Applied and Outcome share statusCode UPDATED and differ only by whether AWS has re-scored since. Missing on referrals the agent has not worked since it was added; the console then reads statusCode.")
     note: Optional[StrictStr] = Field(default=None, description="Note is set only on a ProposeCosellReferralUpdate response, to say why nothing was stored (e.g. the proposal was predicted to score lower than AWS's current score). Never stored.")
+    prefill_owner: Optional[SugerCosellAgentOwner] = Field(default=None, description="PrefillOwner is the owner a person approved for a Pending Acceptance partner co-sell; Accept & Complete opens with it. The AI service writes it.", alias="prefillOwner")
     proposal: Optional[CosellAgentProposal] = Field(default=None, description="Proposal is the referral change waiting for a person to approve or reject; nil when none is waiting.")
     reason: Optional[StrictStr] = Field(default=None, description="Reason is the specifics behind StatusCode, e.g. \"No dated next step in any source\".")
+    retry_after_by_skill: Optional[Dict[str, StrictStr]] = Field(default=None, description="RetryAfterBySkill records, per skill, a date before which that skill has nothing to do on this referral, and the skill's pick query skips the referral until then: the MPOPP funding skill's is the start of an AWS agreement that has not started yet, or a week on after one that is over. It holds back only that skill.", alias="retryAfterBySkill")
     skill_id: Optional[StrictStr] = Field(default=None, description="SkillID is the skill that produced the latest outcome.", alias="skillId")
     status_code: Optional[CosellAgentStatusCode] = Field(default=None, description="StatusCode is the outcome to show on the co-sell list and the referral.", alias="statusCode")
     updated_at: Optional[datetime] = Field(default=None, description="UpdatedAt is when this state last changed.", alias="updatedAt")
-    __properties: ClassVar[List[str]] = ["approvedAt", "approvedBy", "attemptsBySkill", "awsScoreBefore", "awsScoreBeforeAt", "cosellMotionBefore", "fundRequest", "lastRejection", "lastRejectionBySkill", "lastSkippedAt", "lifecycle", "note", "proposal", "reason", "skillId", "statusCode", "updatedAt"]
+    worked_by_skill: Optional[Dict[str, StrictStr]] = Field(default=None, description="WorkedBySkill records when each Partner Agent skill worked this partner co-sell, so a skill works it once and a later hand change sticks. The AI service writes it.", alias="workedBySkill")
+    __properties: ClassVar[List[str]] = ["approvedAt", "approvedBy", "attemptsBySkill", "awsScoreBefore", "awsScoreBeforeAt", "cosellMotionBefore", "fundRequest", "lastClearedBySkill", "lastRejection", "lastRejectionBySkill", "lastSkippedAt", "lifecycle", "note", "prefillOwner", "proposal", "reason", "retryAfterBySkill", "skillId", "statusCode", "updatedAt", "workedBySkill"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -103,6 +108,9 @@ class CosellAgentReferralState(BaseModel):
                 if self.last_rejection_by_skill[_key_last_rejection_by_skill]:
                     _field_dict[_key_last_rejection_by_skill] = self.last_rejection_by_skill[_key_last_rejection_by_skill].to_dict()
             _dict['lastRejectionBySkill'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of prefill_owner
+        if self.prefill_owner:
+            _dict['prefillOwner'] = self.prefill_owner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of proposal
         if self.proposal:
             _dict['proposal'] = self.proposal.to_dict()
@@ -125,6 +133,7 @@ class CosellAgentReferralState(BaseModel):
             "awsScoreBeforeAt": obj.get("awsScoreBeforeAt"),
             "cosellMotionBefore": obj.get("cosellMotionBefore"),
             "fundRequest": CosellAgentProposal.from_dict(obj["fundRequest"]) if obj.get("fundRequest") is not None else None,
+            "lastClearedBySkill": obj.get("lastClearedBySkill"),
             "lastRejection": CosellAgentRejection.from_dict(obj["lastRejection"]) if obj.get("lastRejection") is not None else None,
             "lastRejectionBySkill": dict(
                 (_k, CosellAgentRejection.from_dict(_v))
@@ -135,11 +144,14 @@ class CosellAgentReferralState(BaseModel):
             "lastSkippedAt": obj.get("lastSkippedAt"),
             "lifecycle": obj.get("lifecycle"),
             "note": obj.get("note"),
+            "prefillOwner": SugerCosellAgentOwner.from_dict(obj["prefillOwner"]) if obj.get("prefillOwner") is not None else None,
             "proposal": CosellAgentProposal.from_dict(obj["proposal"]) if obj.get("proposal") is not None else None,
             "reason": obj.get("reason"),
+            "retryAfterBySkill": obj.get("retryAfterBySkill"),
             "skillId": obj.get("skillId"),
             "statusCode": obj.get("statusCode"),
-            "updatedAt": obj.get("updatedAt")
+            "updatedAt": obj.get("updatedAt"),
+            "workedBySkill": obj.get("workedBySkill")
         })
         return _obj
 

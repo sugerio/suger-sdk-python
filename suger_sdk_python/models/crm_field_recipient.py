@@ -29,7 +29,7 @@ class CrmFieldRecipient(BaseModel):
     CrmFieldRecipient
     """ # noqa: E501
     crm: Optional[CrmSource] = Field(default=None, description="The CRM the path is evaluated against.")
-    label: Optional[StrictStr] = Field(default=None, description="Label is the human-readable label rendered on the FE pill. Optional; the FE falls back to the Path string when Label is empty.")
+    label: Optional[StrictStr] = Field(default=None, description="Label is the human-readable label shown on the recipient pill in the console. Optional; the console falls back to the Path string when Label is empty.")
     path: Optional[StrictStr] = Field(default=None, description="The dotted field path rooted at the linked CRM record.   Salesforce: SOQL relationship traversal (e.g. \"Owner.Email\",               \"Account.Owner.Email\", \"_PrimaryContact.Email\").   HubSpot:    a curated alias from the seed list (no arbitrary traversal).")
     __properties: ClassVar[List[str]] = ["crm", "label", "path"]
 

@@ -34,8 +34,8 @@ class SupportTicket(BaseModel):
     """
     SupportTicket
     """ # noqa: E501
-    assignee: Optional[StrictStr] = Field(default=None, description="Assignee is the Suger identity.user id assigned by staff (cs-github-issues US4). Additive to the response; empty when unassigned.")
-    assignee_name: Optional[StrictStr] = Field(default=None, description="AssigneeName is Assignee resolved to a person — \"First Last\", else the email, else the raw id. Read-only, filled by the staff list/detail handlers: the cockpit lists tickets across every org, and an assignee is a SUGER staffer who is frequently not a member of the org whose ticket they hold, so the console cannot resolve the id from any one org's directory.", alias="assigneeName")
+    assignee: Optional[StrictStr] = Field(default=None, description="Assignee is the ID of the Suger user assigned by staff. Empty when unassigned.")
+    assignee_name: Optional[StrictStr] = Field(default=None, description="AssigneeName is assignee resolved to a person — \"First Last\", else the email, else the raw id. Read-only; set only in staff list and detail responses.", alias="assigneeName")
     attachments: Optional[List[SupportTicketAttachment]] = None
     close_time: Optional[datetime] = Field(default=None, alias="closeTime")
     comments: Optional[List[SupportTicketComment]] = None
@@ -44,23 +44,23 @@ class SupportTicket(BaseModel):
     content_state: Optional[StrictStr] = Field(default=None, alias="contentState")
     creation_time: Optional[datetime] = Field(default=None, alias="creationTime")
     creator: Optional[StrictStr] = None
-    creator_name: Optional[StrictStr] = Field(default=None, description="CreatorName is Creator resolved to a person — \"First Last\", else the email, else the raw id. Read-only, filled by the staff list/detail handlers so the cockpit shows who opened the ticket rather than an opaque identity.user id.", alias="creatorName")
+    creator_name: Optional[StrictStr] = Field(default=None, description="CreatorName is creator resolved to a person — \"First Last\", else the email, else the raw id. Read-only; set only in staff list and detail responses.", alias="creatorName")
     description: Optional[StrictStr] = None
     due_time: Optional[datetime] = Field(default=None, alias="dueTime")
-    github_issue_number: Optional[StrictInt] = Field(default=None, description="GithubIssueNumber is the number of the GitHub issue behind the ticket, which the internal console shows in place of the ticket's UUID. Staff responses only; absent until the issue exists.", alias="githubIssueNumber")
+    github_issue_number: Optional[StrictInt] = Field(default=None, description="GithubIssueNumber is the number of the GitHub issue behind the ticket. Staff responses only; absent until the issue exists.", alias="githubIssueNumber")
     id: Optional[StrictStr] = None
     name: Optional[StrictStr] = None
     organization_id: Optional[StrictStr] = Field(default=None, alias="organizationId")
-    organization_name: Optional[StrictStr] = Field(default=None, description="OrganizationName is OrganizationID resolved to the customer's name, for the same reason: the cross-org cockpit would otherwise render an opaque id per row.", alias="organizationName")
+    organization_name: Optional[StrictStr] = Field(default=None, description="OrganizationName is organizationId resolved to the organization's name.", alias="organizationName")
     priority: Optional[SupportTicketPriority] = None
     product_manager_id: Optional[StrictStr] = Field(default=None, alias="productManagerId")
     product_manager_name: Optional[StrictStr] = Field(default=None, alias="productManagerName")
     sprint_number: Optional[StrictInt] = Field(default=None, alias="sprintNumber")
     status: Optional[SupportTicketStatus] = None
     sync_state: Optional[StrictStr] = Field(default=None, alias="syncState")
-    tags: Optional[List[StrictStr]] = Field(default=None, description="Tags are the ticket's lowercase labels ([a-z0-9-]), mirrored from/to the GitHub issue's labels and cached on the index for filtering. Nil/empty when the ticket has no tags.")
+    tags: Optional[List[StrictStr]] = Field(default=None, description="Tags are the ticket's lowercase labels ([a-z0-9-]), mirrored from/to the GitHub issue's labels. Nil/empty when the ticket has no tags.")
     task_type: Optional[SupportTicketTaskType] = Field(default=None, alias="taskType")
-    watcher_names: Optional[List[StrictStr]] = Field(default=None, description="WatcherNames is Watchers resolved to people, positionally aligned with Watchers — each entry is \"First Last\", else the email, else the raw id when it resolves to nobody. Read-only, filled by the same staff list/detail name batch as AssigneeName so the cockpit's Watcher column renders people rather than opaque user ids. Nil/empty when the ticket has no watchers.", alias="watcherNames")
+    watcher_names: Optional[List[StrictStr]] = Field(default=None, description="WatcherNames is watchers resolved to people, positionally aligned with watchers — each entry is \"First Last\", else the email, else the raw id when it resolves to nobody. Read-only; set only in staff list and detail responses. Nil/empty when the ticket has no watchers.", alias="watcherNames")
     watchers: Optional[List[StrictStr]] = None
     __properties: ClassVar[List[str]] = ["assignee", "assigneeName", "attachments", "closeTime", "comments", "contentErrorCode", "contentOperation", "contentState", "creationTime", "creator", "creatorName", "description", "dueTime", "githubIssueNumber", "id", "name", "organizationId", "organizationName", "priority", "productManagerId", "productManagerName", "sprintNumber", "status", "syncState", "tags", "taskType", "watcherNames", "watchers"]
 

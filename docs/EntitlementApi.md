@@ -460,7 +460,7 @@ Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS enti
 - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER.
 - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.
 
-The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.
+An AWS entitlement can be adjusted whatever its status, including a cancelled or expired agreement; AWS decides per invoice, and a request AWS refuses ends SUBMIT_FAILED or FAILED, with AWS's message when AWS gives one. A deleted entitlement returns 404. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so adjust them in the AWS Marketplace console. An invoice that already has an adjustment in progress is rejected too.
 
 The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
 
@@ -1127,7 +1127,7 @@ List the invoices of an AWS entitlement that can still be refunded, for one bill
 
 Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.
 
-`agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+`agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Billing adjustments are AWS only; any other entitlement returns 400. The entitlement's status does not matter: AWS decides per invoice which invoices can still be adjusted, including on a cancelled or expired agreement. A deleted entitlement returns 404.
 
 ### Example
 
@@ -1249,7 +1249,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     api_instance = suger_sdk_python.EntitlementApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
     entitlement_id = 'entitlement_id_example' # str | Entitlement ID
-    page_size = 56 # int | Number of items per page (default 20, max 200) (optional)
+    page_size = 56 # int | Number of items per page (default 10, max 200) (optional)
     page_number = 56 # int | Page number (default 1) (optional)
     q = 'q_example' # str | LISP-style filter expression (e.g., '(= status \\ (optional)
     s = 's_example' # str | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status') (optional)
@@ -1272,7 +1272,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**| Organization ID | 
  **entitlement_id** | **str**| Entitlement ID | 
- **page_size** | **int**| Number of items per page (default 20, max 200) | [optional] 
+ **page_size** | **int**| Number of items per page (default 10, max 200) | [optional] 
  **page_number** | **int**| Page number (default 1) | [optional] 
  **q** | **str**| LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | [optional] 
  **s** | **str**| Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,status:asc&#39; or &#39;-creation_time,status&#39;) | [optional] 
@@ -1340,7 +1340,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     api_instance = suger_sdk_python.EntitlementApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
     entitlement_id = 'entitlement_id_example' # str | Entitlement ID
-    page_size = 56 # int | Number of items per page (default 20, max 1000) (optional)
+    page_size = 56 # int | Number of items per page (default 10, max 200) (optional)
     page_number = 56 # int | Page number (default 1) (optional)
     q = 'q_example' # str | LISP-style filter expression (e.g., '(= status \\ (optional)
     s = 's_example' # str | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc') (optional)
@@ -1363,7 +1363,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**| Organization ID | 
  **entitlement_id** | **str**| Entitlement ID | 
- **page_size** | **int**| Number of items per page (default 20, max 1000) | [optional] 
+ **page_size** | **int**| Number of items per page (default 10, max 200) | [optional] 
  **page_number** | **int**| Page number (default 1) | [optional] 
  **q** | **str**| LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | [optional] 
  **s** | **str**| Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;created_at:desc,status:asc&#39;) | [optional] 
@@ -1475,7 +1475,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_entitlements**
-> List[WorkloadEntitlement] list_entitlements(org_id, partner=partner, product_id=product_id, offer_id=offer_id, buyer_id=buyer_id, external_id=external_id, aws_account_id=aws_account_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, dynamics365_opportunity_id=dynamics365_opportunity_id, limit=limit, offset=offset)
+> List[WorkloadEntitlement] list_entitlements(org_id, partner=partner, product_id=product_id, offer_id=offer_id, buyer_id=buyer_id, external_id=external_id, aws_account_id=aws_account_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, limit=limit, offset=offset, dynamics365_opportunity_id=dynamics365_opportunity_id)
 
 list entitlements
 
@@ -1521,13 +1521,13 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     aws_account_id = 'aws_account_id_example' # str | filter by awsAccountId of the entitlement buyer (optional)
     hubspot_deal_id = 'hubspot_deal_id_example' # str | filter by hubspotDealId (optional)
     salesforce_opportunity_id = 'salesforce_opportunity_id_example' # str | filter by salesforceOpportunityId (optional)
-    dynamics365_opportunity_id = 'dynamics365_opportunity_id_example' # str | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
     limit = 56 # int | List pagination size, default 1000, max value is 1000 (optional)
     offset = 56 # int | List pagination offset, default 0 (optional)
+    dynamics365_opportunity_id = 'dynamics365_opportunity_id_example' # str | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
 
     try:
         # list entitlements
-        api_response = api_instance.list_entitlements(org_id, partner=partner, product_id=product_id, offer_id=offer_id, buyer_id=buyer_id, external_id=external_id, aws_account_id=aws_account_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, dynamics365_opportunity_id=dynamics365_opportunity_id, limit=limit, offset=offset)
+        api_response = api_instance.list_entitlements(org_id, partner=partner, product_id=product_id, offer_id=offer_id, buyer_id=buyer_id, external_id=external_id, aws_account_id=aws_account_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, limit=limit, offset=offset, dynamics365_opportunity_id=dynamics365_opportunity_id)
         print("The response of EntitlementApi->list_entitlements:\n")
         pprint(api_response)
     except Exception as e:
@@ -1550,9 +1550,9 @@ Name | Type | Description  | Notes
  **aws_account_id** | **str**| filter by awsAccountId of the entitlement buyer | [optional] 
  **hubspot_deal_id** | **str**| filter by hubspotDealId | [optional] 
  **salesforce_opportunity_id** | **str**| filter by salesforceOpportunityId | [optional] 
- **dynamics365_opportunity_id** | **str**| filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | [optional] 
  **limit** | **int**| List pagination size, default 1000, max value is 1000 | [optional] 
  **offset** | **int**| List pagination offset, default 0 | [optional] 
+ **dynamics365_opportunity_id** | **str**| filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | [optional] 
 
 ### Return type
 
@@ -1686,7 +1686,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = suger_sdk_python.EntitlementApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
-    page_size = 56 # int | Number of items per page (default 20, max 1000) (optional)
+    page_size = 56 # int | Number of items per page (default 10, max 1000) (optional)
     page_number = 56 # int | Page number (default 1) (optional)
     q = 'q_example' # str | LISP-style filter expression (e.g., '(= status \\ (optional)
     s = 's_example' # str | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,product_id:asc' or '-creation_time,product_id') (optional)
@@ -1708,7 +1708,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**| Organization ID | 
- **page_size** | **int**| Number of items per page (default 20, max 1000) | [optional] 
+ **page_size** | **int**| Number of items per page (default 10, max 1000) | [optional] 
  **page_number** | **int**| Page number (default 1) | [optional] 
  **q** | **str**| LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | [optional] 
  **s** | **str**| Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,product_id:asc&#39; or &#39;-creation_time,product_id&#39;) | [optional] 

@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from suger_sdk_python.models.structs_suger_revenue_share_model import StructsSugerRevenueShareModel
@@ -33,6 +34,8 @@ class SugerRevenueShareTerms(BaseModel):
     commission_plan_version: Optional[StrictInt] = Field(default=None, alias="commissionPlanVersion")
     commission_type: Optional[StrictStr] = Field(default=None, description="Referral Fee, Reseller Margin, Cosell Split, Finder Fee", alias="commissionType")
     from_standard_defaults: Optional[StrictBool] = Field(default=None, description="FromStandardDefaults says the terms were picked by hand from the Standard Defaults (\"Use Standard Defaults\") when they were first set: no commission plan is recorded for them. A client may set it on the terms a copy first gets; the server keeps the stored value on every later write.", alias="fromStandardDefaults")
+    last_edited_at: Optional[datetime] = Field(default=None, description="LastEditedAt and LastEditedBy are the latest change, on this deal, of what the partner is paid or when, made after the terms were first set: once set, the terms are no longer what the record above (the plan and version, or FromStandardDefaults) gave. Both are empty while they still are. The server writes them; values a client sends are ignored, and once set they stay. LastEditedAt is when the change was saved.", alias="lastEditedAt")
+    last_edited_by: Optional[StrictStr] = Field(default=None, description="LastEditedBy names the person who made it: their name, or their email when they have no name. Empty when no person made it (a sync, an automation).", alias="lastEditedBy")
     max_cap: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="MaxCap is the per-deal commission ceiling, snapshotted from the matching CommissionSetting at terms-agreed time. Pointer so nil (\"no cap\") distinguishes from an explicit cap of 0. ComputeCommissionValue clamps the computed commission to this value when set.", alias="maxCap")
     min_deal_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="MinDealValue is the per-deal threshold below which no commission is earned, snapshotted from the matching CommissionSetting at terms-agreed time. Pointer so nil (\"no floor\") distinguishes from an explicit 0. ComputeCommissionValue returns a $0 commission when DealValueAmount is below this floor; the lifecycle still runs so the audit trail records the closed-Won transition.", alias="minDealValue")
     payment_trigger: Optional[StrictStr] = Field(default=None, description="On Close, On Invoice, On Payment, Custom, Not Applicable", alias="paymentTrigger")
@@ -40,8 +43,8 @@ class SugerRevenueShareTerms(BaseModel):
     revenue_share_notes: Optional[StrictStr] = Field(default=None, alias="revenueShareNotes")
     share_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="flat fee, used when model is \"Fixed Amount\"", alias="shareAmount")
     share_currency: Optional[StrictStr] = Field(default=None, description="ISO 4217, paired with ShareAmount", alias="shareCurrency")
-    share_percentage: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="SharePercentage and ShareAmount drop `omitempty` deliberately: 0 is a legitimate persisted value (parties may agree on \"no commission for this deal\", see the >= 0 branches in create_referral_validator.go and update_referral_validator.go). With `omitempty` Go's JSON encoder strips zero values and the frontend can't tell apart \"saved as 0\" from \"never set\" — the Partner Cut renders as \"--\" instead of $0.00.", alias="sharePercentage")
-    __properties: ClassVar[List[str]] = ["clawbackWindowDays", "commissionPlanId", "commissionPlanVersion", "commissionType", "fromStandardDefaults", "maxCap", "minDealValue", "paymentTrigger", "revenueShareModel", "revenueShareNotes", "shareAmount", "shareCurrency", "sharePercentage"]
+    share_percentage: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="SharePercentage and ShareAmount are always present, zero included: 0 is a legitimate value (parties may agree on \"no commission for this deal\"), so a client can tell \"saved as 0\" from \"never set\".", alias="sharePercentage")
+    __properties: ClassVar[List[str]] = ["clawbackWindowDays", "commissionPlanId", "commissionPlanVersion", "commissionType", "fromStandardDefaults", "lastEditedAt", "lastEditedBy", "maxCap", "minDealValue", "paymentTrigger", "revenueShareModel", "revenueShareNotes", "shareAmount", "shareCurrency", "sharePercentage"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +102,8 @@ class SugerRevenueShareTerms(BaseModel):
             "commissionPlanVersion": obj.get("commissionPlanVersion"),
             "commissionType": obj.get("commissionType"),
             "fromStandardDefaults": obj.get("fromStandardDefaults"),
+            "lastEditedAt": obj.get("lastEditedAt"),
+            "lastEditedBy": obj.get("lastEditedBy"),
             "maxCap": obj.get("maxCap"),
             "minDealValue": obj.get("minDealValue"),
             "paymentTrigger": obj.get("paymentTrigger"),

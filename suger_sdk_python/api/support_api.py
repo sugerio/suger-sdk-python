@@ -64,7 +64,7 @@ class SupportApi:
     ) -> SupportTicket:
         """close support ticket
 
-        close support ticket
+        Close a support ticket, setting its status to DONE. Closing a ticket that is already finished returns 400; an unknown ticket returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -137,7 +137,7 @@ class SupportApi:
     ) -> ApiResponse[SupportTicket]:
         """close support ticket
 
-        close support ticket
+        Close a support ticket, setting its status to DONE. Closing a ticket that is already finished returns 400; an unknown ticket returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -210,7 +210,7 @@ class SupportApi:
     ) -> RESTResponseType:
         """close support ticket
 
-        close support ticket
+        Close a support ticket, setting its status to DONE. Closing a ticket that is already finished returns 400; an unknown ticket returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -347,7 +347,7 @@ class SupportApi:
     ) -> List[SupportTicketAttachment]:
         """create a support attachment before the ticket exists
 
-        Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. GitHub backend only. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file's bytes, up to 10 MiB each.
+        Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file's bytes, up to 10 MiB each.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -427,7 +427,7 @@ class SupportApi:
     ) -> ApiResponse[List[SupportTicketAttachment]]:
         """create a support attachment before the ticket exists
 
-        Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. GitHub backend only. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file's bytes, up to 10 MiB each.
+        Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file's bytes, up to 10 MiB each.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -507,7 +507,7 @@ class SupportApi:
     ) -> RESTResponseType:
         """create a support attachment before the ticket exists
 
-        Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. GitHub backend only. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file's bytes, up to 10 MiB each.
+        Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file's bytes, up to 10 MiB each.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -667,7 +667,7 @@ class SupportApi:
     ) -> SupportTicket:
         """create support ticket
 
-        create support ticket
+        Create a support ticket for the organization. name is the title and description the body. priority must be LOW, NORMAL, HIGH or URGENT; taskType, if set, must be Task (the default), Bug or Feature Request; every watcher must be an existing user ID. Any of these failing returns 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -740,7 +740,7 @@ class SupportApi:
     ) -> ApiResponse[SupportTicket]:
         """create support ticket
 
-        create support ticket
+        Create a support ticket for the organization. name is the title and description the body. priority must be LOW, NORMAL, HIGH or URGENT; taskType, if set, must be Task (the default), Bug or Feature Request; every watcher must be an existing user ID. Any of these failing returns 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -813,7 +813,7 @@ class SupportApi:
     ) -> RESTResponseType:
         """create support ticket
 
-        create support ticket
+        Create a support ticket for the organization. name is the title and description the body. priority must be LOW, NORMAL, HIGH or URGENT; taskType, if set, must be Task (the default), Bug or Feature Request; every watcher must be an existing user ID. Any of these failing returns 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1266,7 +1266,7 @@ class SupportApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         ticket_id: Annotated[StrictStr, Field(description="Ticket ID")],
-        body: Annotated[SupportTicketComment, Field(description="Ticket create request")],
+        body: Annotated[SupportTicketComment, Field(description="Comment to add")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1282,13 +1282,13 @@ class SupportApi:
     ) -> SupportTicketComment:
         """create support ticket comment
 
-        create support ticket comment
+        Add a comment (comment_text) to a support ticket's timeline. Comments cannot be added to a finished ticket (400), only users can comment (API clients receive 405), and an unknown ticket returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param ticket_id: Ticket ID (required)
         :type ticket_id: str
-        :param body: Ticket create request (required)
+        :param body: Comment to add (required)
         :type body: SupportTicketComment
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1343,7 +1343,7 @@ class SupportApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         ticket_id: Annotated[StrictStr, Field(description="Ticket ID")],
-        body: Annotated[SupportTicketComment, Field(description="Ticket create request")],
+        body: Annotated[SupportTicketComment, Field(description="Comment to add")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1359,13 +1359,13 @@ class SupportApi:
     ) -> ApiResponse[SupportTicketComment]:
         """create support ticket comment
 
-        create support ticket comment
+        Add a comment (comment_text) to a support ticket's timeline. Comments cannot be added to a finished ticket (400), only users can comment (API clients receive 405), and an unknown ticket returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param ticket_id: Ticket ID (required)
         :type ticket_id: str
-        :param body: Ticket create request (required)
+        :param body: Comment to add (required)
         :type body: SupportTicketComment
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1420,7 +1420,7 @@ class SupportApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         ticket_id: Annotated[StrictStr, Field(description="Ticket ID")],
-        body: Annotated[SupportTicketComment, Field(description="Ticket create request")],
+        body: Annotated[SupportTicketComment, Field(description="Comment to add")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1436,13 +1436,13 @@ class SupportApi:
     ) -> RESTResponseType:
         """create support ticket comment
 
-        create support ticket comment
+        Add a comment (comment_text) to a support ticket's timeline. Comments cannot be added to a finished ticket (400), only users can comment (API clients receive 405), and an unknown ticket returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param ticket_id: Ticket ID (required)
         :type ticket_id: str
-        :param body: Ticket create request (required)
+        :param body: Comment to add (required)
         :type body: SupportTicketComment
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1593,7 +1593,7 @@ class SupportApi:
     ) -> SupportTicketAttachmentURL:
         """download support ticket attachment
 
-        Authenticated download of a support-ticket attachment (GitHub-Issues backend). Verifies that the caller's org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
+        Authenticated download of a support-ticket attachment. Verifies that the caller's org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1675,7 +1675,7 @@ class SupportApi:
     ) -> ApiResponse[SupportTicketAttachmentURL]:
         """download support ticket attachment
 
-        Authenticated download of a support-ticket attachment (GitHub-Issues backend). Verifies that the caller's org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
+        Authenticated download of a support-ticket attachment. Verifies that the caller's org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1757,7 +1757,7 @@ class SupportApi:
     ) -> RESTResponseType:
         """download support ticket attachment
 
-        Authenticated download of a support-ticket attachment (GitHub-Issues backend). Verifies that the caller's org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
+        Authenticated download of a support-ticket attachment. Verifies that the caller's org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2200,7 +2200,7 @@ class SupportApi:
     ) -> SupportTicket:
         """get support ticket
 
-        get support ticket
+        Get a support ticket with its description and comment timeline. Returns 404 when the organization has no such ticket.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2273,7 +2273,7 @@ class SupportApi:
     ) -> ApiResponse[SupportTicket]:
         """get support ticket
 
-        get support ticket
+        Get a support ticket with its description and comment timeline. Returns 404 when the organization has no such ticket.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2346,7 +2346,7 @@ class SupportApi:
     ) -> RESTResponseType:
         """get support ticket
 
-        get support ticket
+        Get a support ticket with its description and comment timeline. Returns 404 when the organization has no such ticket.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2483,7 +2483,7 @@ class SupportApi:
     ) -> ListSupportTicketsResponse:
         """list support tickets
 
-        list support tickets
+        List the organization's support tickets, newest first. Deleted tickets are not listed. totalCount is returned only on the first page (offset 0). An invalid limit or offset returns 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2560,7 +2560,7 @@ class SupportApi:
     ) -> ApiResponse[ListSupportTicketsResponse]:
         """list support tickets
 
-        list support tickets
+        List the organization's support tickets, newest first. Deleted tickets are not listed. totalCount is returned only on the first page (offset 0). An invalid limit or offset returns 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2637,7 +2637,7 @@ class SupportApi:
     ) -> RESTResponseType:
         """list support tickets
 
-        list support tickets
+        List the organization's support tickets, newest first. Deleted tickets are not listed. totalCount is returned only on the first page (offset 0). An invalid limit or offset returns 400.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2783,7 +2783,7 @@ class SupportApi:
     ) -> SupportTicket:
         """reopen support ticket
 
-        reopen support ticket
+        Reopen a finished support ticket, setting its status to OPEN. Reopening a ticket that is not finished returns 400; an unknown ticket returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2856,7 +2856,7 @@ class SupportApi:
     ) -> ApiResponse[SupportTicket]:
         """reopen support ticket
 
-        reopen support ticket
+        Reopen a finished support ticket, setting its status to OPEN. Reopening a ticket that is not finished returns 400; an unknown ticket returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2929,7 +2929,7 @@ class SupportApi:
     ) -> RESTResponseType:
         """reopen support ticket
 
-        reopen support ticket
+        Reopen a finished support ticket, setting its status to OPEN. Reopening a ticket that is not finished returns 400; an unknown ticket returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3050,7 +3050,7 @@ class SupportApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         ticket_id: Annotated[StrictStr, Field(description="Ticket ID")],
-        body: Annotated[UpdateSupportTicketRequest, Field(description="Ticket create request")],
+        body: Annotated[UpdateSupportTicketRequest, Field(description="Ticket update request")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3066,13 +3066,13 @@ class SupportApi:
     ) -> SupportTicket:
         """update support ticket
 
-        update support ticket
+        Update a support ticket's priority and watchers. priority is required and must be LOW, NORMAL, HIGH or URGENT; watchers replaces the watcher list, and each must be an existing user ID. Use CloseSupportTicket and ReopenSupportTicket to change the status. Returns 404 when the organization has no such ticket, and 409 while the ticket is being migrated.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param ticket_id: Ticket ID (required)
         :type ticket_id: str
-        :param body: Ticket create request (required)
+        :param body: Ticket update request (required)
         :type body: UpdateSupportTicketRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3127,7 +3127,7 @@ class SupportApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         ticket_id: Annotated[StrictStr, Field(description="Ticket ID")],
-        body: Annotated[UpdateSupportTicketRequest, Field(description="Ticket create request")],
+        body: Annotated[UpdateSupportTicketRequest, Field(description="Ticket update request")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3143,13 +3143,13 @@ class SupportApi:
     ) -> ApiResponse[SupportTicket]:
         """update support ticket
 
-        update support ticket
+        Update a support ticket's priority and watchers. priority is required and must be LOW, NORMAL, HIGH or URGENT; watchers replaces the watcher list, and each must be an existing user ID. Use CloseSupportTicket and ReopenSupportTicket to change the status. Returns 404 when the organization has no such ticket, and 409 while the ticket is being migrated.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param ticket_id: Ticket ID (required)
         :type ticket_id: str
-        :param body: Ticket create request (required)
+        :param body: Ticket update request (required)
         :type body: UpdateSupportTicketRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3204,7 +3204,7 @@ class SupportApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         ticket_id: Annotated[StrictStr, Field(description="Ticket ID")],
-        body: Annotated[UpdateSupportTicketRequest, Field(description="Ticket create request")],
+        body: Annotated[UpdateSupportTicketRequest, Field(description="Ticket update request")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3220,13 +3220,13 @@ class SupportApi:
     ) -> RESTResponseType:
         """update support ticket
 
-        update support ticket
+        Update a support ticket's priority and watchers. priority is required and must be LOW, NORMAL, HIGH or URGENT; watchers replaces the watcher list, and each must be an existing user ID. Use CloseSupportTicket and ReopenSupportTicket to change the status. Returns 404 when the organization has no such ticket, and 409 while the ticket is being migrated.
 
         :param org_id: Organization ID (required)
         :type org_id: str
         :param ticket_id: Ticket ID (required)
         :type ticket_id: str
-        :param body: Ticket create request (required)
+        :param body: Ticket update request (required)
         :type body: UpdateSupportTicketRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

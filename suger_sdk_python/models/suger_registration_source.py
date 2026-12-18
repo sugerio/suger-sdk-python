@@ -31,6 +31,7 @@ class SugerRegistrationSource(str, Enum):
     SugerRegistrationSourceAPI = 'API'
     SugerRegistrationSourceEmail = 'EMAIL'
     SugerRegistrationSourceSlack = 'SLACK'
+    SugerRegistrationSourceAutoShare = 'AUTO_SHARE'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -31,7 +31,7 @@ class GcpMarketplaceProductUsageFee(BaseModel):
     display_quantity: Optional[StrictInt] = Field(default=None, description="such as 1", alias="displayQuantity")
     metric_id: Optional[StrictStr] = Field(default=None, description="such as \"Starter_storage\"", alias="metricId")
     price_tiers: Optional[List[GcpPriceTier]] = Field(default=None, alias="priceTiers")
-    sku_id: Optional[StrictStr] = Field(default=None, description="SkuID is the short id of the usage SKU this fee was priced from (\"6433-8887-7596\"). Written only by the Commerce Producer API sync; absent on gcp-chrome-scraped plans.", alias="skuId")
+    sku_id: Optional[StrictStr] = Field(default=None, description="SkuID is the short id of the usage SKU this fee was priced from (\"6433-8887-7596\"). Written only by the Commerce Producer API sync; absent on plans read by the Producer Portal browser sync.", alias="skuId")
     __properties: ClassVar[List[str]] = ["displayQuantity", "metricId", "priceTiers", "skuId"]
 
     model_config = ConfigDict(

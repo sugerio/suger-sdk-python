@@ -107,7 +107,7 @@ Name | Type | Description  | Notes
 
 add contact to offer
 
-add contact to offer by the given organization, offer id and contact id.
+Add the contact to the offer's contacts. Both the offer and the contact must exist in the organization. Adding a contact that is already on the offer changes nothing.
 
 ### Example
 
@@ -180,7 +180,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | empty string if success |  -  |
+**200** | The updated offer as JSON, or null when the contact was already on the offer |  -  |
 **400** | Bad request error |  -  |
 **500** | Internal server error |  -  |
 
@@ -191,7 +191,7 @@ Name | Type | Description  | Notes
 
 batch create contacts
 
-Create multiple contacts under the given organization. If an email address already exists, return the existing contact.
+Create up to 100 contacts under the given organization. Every contact needs an emailAddress; more than 100 contacts, or a contact without an emailAddress, returns 400. If an email address already exists, return the existing contact. Contacts are created one at a time in order, so a contact without an emailAddress or an error partway through leaves the contacts before it created.
 
 ### Example
 
@@ -274,7 +274,7 @@ Name | Type | Description  | Notes
 
 create contact
 
-Create a contact under the given organization. If the email address already exists, return the existing contact.
+Create a contact under the given organization. emailAddress is required (400 without it) and is stored in lower case. If the email address already exists, return the existing contact.
 
 ### Example
 
@@ -429,9 +429,9 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | the Contact Object |  -  |
-**400** | Bad request error description |  -  |
-**500** | internal error description |  -  |
+**200** | The contact |  -  |
+**400** | Bad request error |  -  |
+**500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -476,7 +476,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     org_id = 'org_id_example' # str | Organization ID
     contact_ids = 'contact_ids_example' # str | Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs (optional)
     email_domain = 'email_domain_example' # str | Email domain to filter contacts (optional)
-    keyword = 'keyword_example' # str | keyword to search contacts by name or email (optional)
+    keyword = 'keyword_example' # str | Keyword to search contacts by name or email, at most 100 bytes (optional)
     limit = 56 # int | List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided) (optional)
     offset = 56 # int | List pagination offset, default 0 (ignored when contactIds is provided) (optional)
 
@@ -499,7 +499,7 @@ Name | Type | Description  | Notes
  **org_id** | **str**| Organization ID | 
  **contact_ids** | **str**| Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs | [optional] 
  **email_domain** | **str**| Email domain to filter contacts | [optional] 
- **keyword** | **str**| keyword to search contacts by name or email | [optional] 
+ **keyword** | **str**| Keyword to search contacts by name or email, at most 100 bytes | [optional] 
  **limit** | **int**| List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided) | [optional] 
  **offset** | **int**| List pagination offset, default 0 (ignored when contactIds is provided) | [optional] 
 
@@ -521,13 +521,13 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**400** | Bad request error description |  -  |
-**500** | internal error description |  -  |
+**400** | Bad request error: more than 100 contactIds, a limit outside 1-1000, a negative offset, or a keyword longer than 100 bytes |  -  |
+**500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **query_contacts**
-> CrudListBaseResponseOrmIdentityContact query_contacts(org_id, page_size=page_size, page_number=page_number, qs=qs, q=q, ss=ss, s=s)
+> CrudListBaseResponseOrmIdentityContact query_contacts(org_id, page_size=page_size, page_number=page_number, q=q, s=s, qs=qs, ss=ss)
 
 query contacts
 
@@ -565,16 +565,16 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = suger_sdk_python.ContactApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
-    page_size = 56 # int | Number of items per page (default 20, max 1000) (optional)
+    page_size = 56 # int | Number of items per page (default 10, max 1000) (optional)
     page_number = 56 # int | Page number (default 1) (optional)
-    qs = 'qs_example' # str | Query style: 'json' or 'lisp' (default 'lisp') (optional)
     q = 'q_example' # str | Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. (optional)
-    ss = 'ss_example' # str | Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express. (optional)
     s = 's_example' # str | Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example. (optional)
+    qs = 'qs_example' # str | Query style: 'json' or 'lisp' (default 'lisp') (optional)
+    ss = 'ss_example' # str | Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express. (optional)
 
     try:
         # query contacts
-        api_response = api_instance.query_contacts(org_id, page_size=page_size, page_number=page_number, qs=qs, q=q, ss=ss, s=s)
+        api_response = api_instance.query_contacts(org_id, page_size=page_size, page_number=page_number, q=q, s=s, qs=qs, ss=ss)
         print("The response of ContactApi->query_contacts:\n")
         pprint(api_response)
     except Exception as e:
@@ -589,12 +589,12 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**| Organization ID | 
- **page_size** | **int**| Number of items per page (default 20, max 1000) | [optional] 
+ **page_size** | **int**| Number of items per page (default 10, max 1000) | [optional] 
  **page_number** | **int**| Page number (default 1) | [optional] 
- **qs** | **str**| Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;) | [optional] 
  **q** | **str**| Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. | [optional] 
- **ss** | **str**| Sort style: &#39;json&#39; or &#39;simple&#39; (default &#39;simple&#39;). Use &#39;json&#39; to set type&#x3D;numeric and nullsLast, which the &#39;simple&#39; style cannot express. | [optional] 
  **s** | **str**| Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation&#39;s description for a worked example. | [optional] 
+ **qs** | **str**| Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;) | [optional] 
+ **ss** | **str**| Sort style: &#39;json&#39; or &#39;simple&#39; (default &#39;simple&#39;). Use &#39;json&#39; to set type&#x3D;numeric and nullsLast, which the &#39;simple&#39; style cannot express. | [optional] 
 
 ### Return type
 

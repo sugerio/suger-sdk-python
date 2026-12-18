@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**label** | **str** | FE-supplied display label | [optional] 
-**role** | [**UserRole**](UserRole.md) | ADMIN | EDITOR (Deploy 1) | [optional] 
+**label** | **str** | display label supplied by the client | [optional] 
+**role** | [**UserRole**](UserRole.md) | ADMIN | EDITOR | [optional] 
 
 ## Example
 

@@ -395,7 +395,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = suger_sdk_python.FundingApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
-    page_size = 56 # int | Page size (default 20, max 100) (optional)
+    page_size = 56 # int | Page size (default 10, max 100) (optional)
     page_number = 56 # int | Page number (default 1) (optional)
     qs = 'qs_example' # str | Query style: 'json' or 'lisp' (default 'lisp') (optional)
     q = 'q_example' # str | Filter expression in the format specified by qs param (optional)
@@ -419,7 +419,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**| Organization ID | 
- **page_size** | **int**| Page size (default 20, max 100) | [optional] 
+ **page_size** | **int**| Page size (default 10, max 100) | [optional] 
  **page_number** | **int**| Page number (default 1) | [optional] 
  **qs** | **str**| Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;) | [optional] 
  **q** | **str**| Filter expression in the format specified by qs param | [optional] 

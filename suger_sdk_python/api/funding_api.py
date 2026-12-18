@@ -1246,7 +1246,7 @@ class FundingApi:
     def list_funding_applications(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Page size (default 20, max 100)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Page size (default 10, max 100)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param")] = None,
@@ -1271,7 +1271,7 @@ class FundingApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Page size (default 20, max 100)
+        :param page_size: Page size (default 10, max 100)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -1339,7 +1339,7 @@ class FundingApi:
     def list_funding_applications_with_http_info(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Page size (default 20, max 100)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Page size (default 10, max 100)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param")] = None,
@@ -1364,7 +1364,7 @@ class FundingApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Page size (default 20, max 100)
+        :param page_size: Page size (default 10, max 100)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -1432,7 +1432,7 @@ class FundingApi:
     def list_funding_applications_without_preload_content(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Page size (default 20, max 100)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Page size (default 10, max 100)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         qs: Annotated[Optional[StrictStr], Field(description="Query style: 'json' or 'lisp' (default 'lisp')")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Filter expression in the format specified by qs param")] = None,
@@ -1457,7 +1457,7 @@ class FundingApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Page size (default 20, max 100)
+        :param page_size: Page size (default 10, max 100)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int

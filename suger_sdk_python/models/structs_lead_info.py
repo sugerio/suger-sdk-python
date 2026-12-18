@@ -20,9 +20,11 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_customer_projects_context import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext
 from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_lead_context import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext
 from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_lead_invitation_payload import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload
 from suger_sdk_python.models.github_com_sugerio_marketplace_service_pkg_integration_ace_types_prospecting_result import GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult
+from suger_sdk_python.models.types_prospect_list import TypesProspectList
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,11 +32,13 @@ class StructsLeadInfo(BaseModel):
     """
     StructsLeadInfo
     """ # noqa: E501
+    ace_customer_project: Optional[GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext] = Field(default=None, description="AceCustomerProject is the CustomerProject context AWS attaches to the lead's engagement: the customer's project title, business problem and target date. Nil when AWS sent none.", alias="aceCustomerProject")
     ace_lead_context: Optional[GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext] = Field(default=None, alias="aceLeadContext")
     ace_lead_invitation: Optional[GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload] = Field(default=None, alias="aceLeadInvitation")
+    ace_prospect_list: Optional[TypesProspectList] = Field(default=None, description="AceProspectList is the AWS prospect list the lead came from, with that list's readiness level. A lead on several lists keeps the one with the highest readiness level. Nil when the lead is on no prospect list.", alias="aceProspectList")
     ace_prospecting_result: Optional[GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult] = Field(default=None, description="AceProspectingResult is the AWS enrichment context (marketplace/solution scores, enriched customer profile) attached to the engagement alongside the Lead context. Populated post-accept once AWS prospecting has run.", alias="aceProspectingResult")
-    last_enrichment_time: Optional[StrictStr] = Field(default=None, description="LastEnrichmentTime is when enrichment last reached A TERMINAL outcome — ENRICHED, NO_DATA or FAILED (PE-12565). Written by rds_db.UpdateCosellLeadEnrichmentState and read only by the 30-day re-enrichment gate on the manual Enrich endpoint. Nil means enrichment never finished for this lead, which is also what every row written before the field existed reads as.  Here rather than in a column because it has one writer, one reader, and is never a query predicate — the same reasoning that put AceProspectingResult here.  FAILED is included deliberately. If only the successful outcomes wrote it, a lead that keeps failing would never get a value, the gate could never engage, and every manual Enrich click would start another AWS prospecting task on an endpoint with no rate limit.", alias="lastEnrichmentTime")
-    __properties: ClassVar[List[str]] = ["aceLeadContext", "aceLeadInvitation", "aceProspectingResult", "lastEnrichmentTime"]
+    last_enrichment_time: Optional[StrictStr] = Field(default=None, description="LastEnrichmentTime is when enrichment last reached A TERMINAL outcome — ENRICHED, NO_DATA or FAILED. Written by rds_db.UpdateCosellLeadEnrichmentState and read only by the 30-day re-enrichment gate on the manual Enrich endpoint. Nil means enrichment never finished for this lead, which is also what every row written before the field existed reads as.  Here rather than in a column because it has one writer, one reader, and is never a query predicate — the same reasoning that put AceProspectingResult here.  FAILED is included deliberately. If only the successful outcomes wrote it, a lead that keeps failing would never get a value, the gate could never engage, and every manual Enrich click would start another AWS prospecting task on an endpoint with no rate limit.", alias="lastEnrichmentTime")
+    __properties: ClassVar[List[str]] = ["aceCustomerProject", "aceLeadContext", "aceLeadInvitation", "aceProspectList", "aceProspectingResult", "lastEnrichmentTime"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -75,12 +79,18 @@ class StructsLeadInfo(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of ace_customer_project
+        if self.ace_customer_project:
+            _dict['aceCustomerProject'] = self.ace_customer_project.to_dict()
         # override the default output from pydantic by calling `to_dict()` of ace_lead_context
         if self.ace_lead_context:
             _dict['aceLeadContext'] = self.ace_lead_context.to_dict()
         # override the default output from pydantic by calling `to_dict()` of ace_lead_invitation
         if self.ace_lead_invitation:
             _dict['aceLeadInvitation'] = self.ace_lead_invitation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of ace_prospect_list
+        if self.ace_prospect_list:
+            _dict['aceProspectList'] = self.ace_prospect_list.to_dict()
         # override the default output from pydantic by calling `to_dict()` of ace_prospecting_result
         if self.ace_prospecting_result:
             _dict['aceProspectingResult'] = self.ace_prospecting_result.to_dict()
@@ -96,8 +106,10 @@ class StructsLeadInfo(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "aceCustomerProject": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext.from_dict(obj["aceCustomerProject"]) if obj.get("aceCustomerProject") is not None else None,
             "aceLeadContext": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext.from_dict(obj["aceLeadContext"]) if obj.get("aceLeadContext") is not None else None,
             "aceLeadInvitation": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload.from_dict(obj["aceLeadInvitation"]) if obj.get("aceLeadInvitation") is not None else None,
+            "aceProspectList": TypesProspectList.from_dict(obj["aceProspectList"]) if obj.get("aceProspectList") is not None else None,
             "aceProspectingResult": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult.from_dict(obj["aceProspectingResult"]) if obj.get("aceProspectingResult") is not None else None,
             "lastEnrichmentTime": obj.get("lastEnrichmentTime")
         })

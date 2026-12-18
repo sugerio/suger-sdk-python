@@ -29,7 +29,7 @@ class SugerTeamMember(BaseModel):
     """ # noqa: E501
     email: Optional[StrictStr] = None
     name: Optional[StrictStr] = None
-    role: Optional[StrictStr] = Field(default=None, description="Role is a system-set role, not user-editable: \"Partner Manager\" (always the first member), or one of the CRM roles a co-sell field mapping stamps on the people it maps from the org's CRM (PE-13050: \"Opportunity Owner\", \"Account Owner\", \"CSM\", \"Account Manager\"). One email is one member: a person the CRM names who is already on the team takes the role on their own row, and a person named for several roles holds the first. The CRM sync replaces the holder of a role when the CRM names someone else, and never touches the first member or a member without a CRM role.")
+    role: Optional[StrictStr] = Field(default=None, description="Role is a system-set role, not user-editable: \"Partner Manager\" (always the first member), or one of the CRM roles a co-sell field mapping stamps on the people it maps from the org's CRM (\"Opportunity Owner\", \"Account Owner\", \"CSM\", \"Account Manager\"). One email is one member: a person the CRM names who is already on the team takes the role on their own row, and a person named for several roles holds the first. The CRM sync replaces the holder of a role when the CRM names someone else, and never touches the first member or a member without a CRM role.")
     title: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["email", "name", "role", "title"]
 

@@ -1602,7 +1602,7 @@ class EntitlementApi:
     ) -> List[OrmBillingRefundRequest]:
         """create billing refund requests
 
-        Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice's `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement's currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
+        Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice's `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement's currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  An AWS entitlement can be adjusted whatever its status, including a cancelled or expired agreement; AWS decides per invoice, and a request AWS refuses ends SUBMIT_FAILED or FAILED, with AWS's message when AWS gives one. A deleted entitlement returns 404. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so adjust them in the AWS Marketplace console. An invoice that already has an adjustment in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1679,7 +1679,7 @@ class EntitlementApi:
     ) -> ApiResponse[List[OrmBillingRefundRequest]]:
         """create billing refund requests
 
-        Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice's `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement's currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
+        Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice's `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement's currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  An AWS entitlement can be adjusted whatever its status, including a cancelled or expired agreement; AWS decides per invoice, and a request AWS refuses ends SUBMIT_FAILED or FAILED, with AWS's message when AWS gives one. A deleted entitlement returns 404. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so adjust them in the AWS Marketplace console. An invoice that already has an adjustment in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1756,7 +1756,7 @@ class EntitlementApi:
     ) -> RESTResponseType:
         """create billing refund requests
 
-        Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice's `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement's currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
+        Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice's `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement's currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  An AWS entitlement can be adjusted whatever its status, including a cancelled or expired agreement; AWS decides per invoice, and a request AWS refuses ends SUBMIT_FAILED or FAILED, with AWS's message when AWS gives one. A deleted entitlement returns 404. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so adjust them in the AWS Marketplace console. An invoice that already has an adjustment in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -3956,7 +3956,7 @@ class EntitlementApi:
     ) -> List[RefundableInvoice]:
         """list refundable invoices
 
-        List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+        List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Billing adjustments are AWS only; any other entitlement returns 400. The entitlement's status does not matter: AWS decides per invoice which invoices can still be adjusted, including on a cancelled or expired agreement. A deleted entitlement returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -4033,7 +4033,7 @@ class EntitlementApi:
     ) -> ApiResponse[List[RefundableInvoice]]:
         """list refundable invoices
 
-        List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+        List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Billing adjustments are AWS only; any other entitlement returns 400. The entitlement's status does not matter: AWS decides per invoice which invoices can still be adjusted, including on a cancelled or expired agreement. A deleted entitlement returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -4110,7 +4110,7 @@ class EntitlementApi:
     ) -> RESTResponseType:
         """list refundable invoices
 
-        List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+        List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Billing adjustments are AWS only; any other entitlement returns 400. The entitlement's status does not matter: AWS decides per invoice which invoices can still be adjusted, including on a cancelled or expired agreement. A deleted entitlement returns 404.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -4239,7 +4239,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 200)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 200)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status')")] = None,
@@ -4264,7 +4264,7 @@ class EntitlementApi:
         :type org_id: str
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
-        :param page_size: Number of items per page (default 20, max 200)
+        :param page_size: Number of items per page (default 10, max 200)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -4328,7 +4328,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 200)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 200)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status')")] = None,
@@ -4353,7 +4353,7 @@ class EntitlementApi:
         :type org_id: str
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
-        :param page_size: Number of items per page (default 20, max 200)
+        :param page_size: Number of items per page (default 10, max 200)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -4417,7 +4417,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 200)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 200)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status')")] = None,
@@ -4442,7 +4442,7 @@ class EntitlementApi:
         :type org_id: str
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
-        :param page_size: Number of items per page (default 20, max 200)
+        :param page_size: Number of items per page (default 10, max 200)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -4589,7 +4589,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 200)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc')")] = None,
@@ -4614,7 +4614,7 @@ class EntitlementApi:
         :type org_id: str
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 200)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -4678,7 +4678,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 200)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc')")] = None,
@@ -4703,7 +4703,7 @@ class EntitlementApi:
         :type org_id: str
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 200)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -4767,7 +4767,7 @@ class EntitlementApi:
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
         entitlement_id: Annotated[StrictStr, Field(description="Entitlement ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 200)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc')")] = None,
@@ -4792,7 +4792,7 @@ class EntitlementApi:
         :type org_id: str
         :param entitlement_id: Entitlement ID (required)
         :type entitlement_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 200)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -5228,9 +5228,9 @@ class EntitlementApi:
         aws_account_id: Annotated[Optional[StrictStr], Field(description="filter by awsAccountId of the entitlement buyer")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspotDealId")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforceOpportunityId")] = None,
-        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5266,12 +5266,12 @@ class EntitlementApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforceOpportunityId
         :type salesforce_opportunity_id: str
-        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-        :type dynamics365_opportunity_id: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5304,9 +5304,9 @@ class EntitlementApi:
             aws_account_id=aws_account_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
-            dynamics365_opportunity_id=dynamics365_opportunity_id,
             limit=limit,
             offset=offset,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5341,9 +5341,9 @@ class EntitlementApi:
         aws_account_id: Annotated[Optional[StrictStr], Field(description="filter by awsAccountId of the entitlement buyer")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspotDealId")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforceOpportunityId")] = None,
-        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5379,12 +5379,12 @@ class EntitlementApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforceOpportunityId
         :type salesforce_opportunity_id: str
-        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-        :type dynamics365_opportunity_id: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5417,9 +5417,9 @@ class EntitlementApi:
             aws_account_id=aws_account_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
-            dynamics365_opportunity_id=dynamics365_opportunity_id,
             limit=limit,
             offset=offset,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5454,9 +5454,9 @@ class EntitlementApi:
         aws_account_id: Annotated[Optional[StrictStr], Field(description="filter by awsAccountId of the entitlement buyer")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspotDealId")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforceOpportunityId")] = None,
-        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5492,12 +5492,12 @@ class EntitlementApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforceOpportunityId
         :type salesforce_opportunity_id: str
-        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-        :type dynamics365_opportunity_id: str
         :param limit: List pagination size, default 1000, max value is 1000
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5530,9 +5530,9 @@ class EntitlementApi:
             aws_account_id=aws_account_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
-            dynamics365_opportunity_id=dynamics365_opportunity_id,
             limit=limit,
             offset=offset,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5562,9 +5562,9 @@ class EntitlementApi:
         aws_account_id,
         hubspot_deal_id,
         salesforce_opportunity_id,
-        dynamics365_opportunity_id,
         limit,
         offset,
+        dynamics365_opportunity_id,
         _request_auth,
         _content_type,
         _headers,
@@ -5621,10 +5621,6 @@ class EntitlementApi:
             
             _query_params.append(('salesforceOpportunityId', salesforce_opportunity_id))
             
-        if dynamics365_opportunity_id is not None:
-            
-            _query_params.append(('dynamics365OpportunityId', dynamics365_opportunity_id))
-            
         if limit is not None:
             
             _query_params.append(('limit', limit))
@@ -5632,6 +5628,10 @@ class EntitlementApi:
         if offset is not None:
             
             _query_params.append(('offset', offset))
+            
+        if dynamics365_opportunity_id is not None:
+            
+            _query_params.append(('dynamics365OpportunityId', dynamics365_opportunity_id))
             
         # process the header parameters
         # process the form parameters
@@ -5949,7 +5949,7 @@ class EntitlementApi:
     def query_entitlements(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,product_id:asc' or '-creation_time,product_id')")] = None,
@@ -5972,7 +5972,7 @@ class EntitlementApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -6034,7 +6034,7 @@ class EntitlementApi:
     def query_entitlements_with_http_info(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,product_id:asc' or '-creation_time,product_id')")] = None,
@@ -6057,7 +6057,7 @@ class EntitlementApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -6119,7 +6119,7 @@ class EntitlementApi:
     def query_entitlements_without_preload_content(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,product_id:asc' or '-creation_time,product_id')")] = None,
@@ -6142,7 +6142,7 @@ class EntitlementApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int

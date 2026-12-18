@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **var_field** | [**EntityField**](EntityField.md) |  | [optional] 
-**label** | **str** | Label is the human-readable label rendered on the FE pill. Optional. | [optional] 
+**label** | **str** | Label is the human-readable label shown on the recipient pill in the console. Optional. | [optional] 
 
 ## Example
 

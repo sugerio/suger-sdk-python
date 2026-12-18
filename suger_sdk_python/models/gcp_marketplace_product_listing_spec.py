@@ -44,8 +44,8 @@ class GcpMarketplaceProductListingSpec(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['BillingIntegratedManagedService']):
-            raise ValueError("must be one of enum values ('BillingIntegratedManagedService')")
+        if value not in set(['BillingIntegratedManagedService', 'VirtualMachineProduct', 'StandaloneProduct', 'ProfessionalServicesProduct', 'KubernetesApp', 'ContainerImage', 'VertexAI']):
+            raise ValueError("must be one of enum values ('BillingIntegratedManagedService', 'VirtualMachineProduct', 'StandaloneProduct', 'ProfessionalServicesProduct', 'KubernetesApp', 'ContainerImage', 'VertexAI')")
         return value
 
     model_config = ConfigDict(
