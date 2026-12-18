@@ -43,7 +43,7 @@ class AuditingApi:
     def query_auditing_events(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default: 20, max: 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default: 10, max: 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default: 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= event_type \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,event_type:asc' or '-creation_time,event_type')")] = None,
@@ -66,7 +66,7 @@ class AuditingApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default: 20, max: 1000)
+        :param page_size: Number of items per page (default: 10, max: 1000)
         :type page_size: int
         :param page_number: Page number (default: 1)
         :type page_number: int
@@ -128,7 +128,7 @@ class AuditingApi:
     def query_auditing_events_with_http_info(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default: 20, max: 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default: 10, max: 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default: 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= event_type \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,event_type:asc' or '-creation_time,event_type')")] = None,
@@ -151,7 +151,7 @@ class AuditingApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default: 20, max: 1000)
+        :param page_size: Number of items per page (default: 10, max: 1000)
         :type page_size: int
         :param page_number: Page number (default: 1)
         :type page_number: int
@@ -213,7 +213,7 @@ class AuditingApi:
     def query_auditing_events_without_preload_content(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default: 20, max: 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default: 10, max: 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default: 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= event_type \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,event_type:asc' or '-creation_time,event_type')")] = None,
@@ -236,7 +236,7 @@ class AuditingApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default: 20, max: 1000)
+        :param page_size: Number of items per page (default: 10, max: 1000)
         :type page_size: int
         :param page_number: Page number (default: 1)
         :type page_number: int

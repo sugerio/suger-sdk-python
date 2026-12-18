@@ -38,8 +38,8 @@ class GcpMarketplaceProductDerivedDiscoveryState(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['ADMIN_OVERRIDE_UNSEARCHABLE', 'SEARCHABLE']):
-            raise ValueError("must be one of enum values ('ADMIN_OVERRIDE_UNSEARCHABLE', 'SEARCHABLE')")
+        if value not in set(['ADMIN_OVERRIDE_UNSEARCHABLE', 'PRODUCT_NOT_PUBLISHED', 'SEARCHABLE']):
+            raise ValueError("must be one of enum values ('ADMIN_OVERRIDE_UNSEARCHABLE', 'PRODUCT_NOT_PUBLISHED', 'SEARCHABLE')")
         return value
 
     model_config = ConfigDict(

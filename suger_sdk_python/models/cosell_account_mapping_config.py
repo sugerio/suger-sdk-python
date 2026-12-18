@@ -24,6 +24,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from suger_sdk_python.models.account_field_mapping import AccountFieldMapping
 from suger_sdk_python.models.opportunity_field_mapping import OpportunityFieldMapping
 from suger_sdk_python.models.partner import Partner
+from suger_sdk_python.models.structs_cosell_aws_account_mapping_config import StructsCosellAwsAccountMappingConfig
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -31,11 +32,14 @@ class CosellAccountMappingConfig(BaseModel):
     """
     CosellAccountMappingConfig
     """ # noqa: E501
-    account: Optional[AccountFieldMapping] = None
+    account: Optional[AccountFieldMapping] = Field(default=None, description="Account and Opportunity are the old six-slot mappings. Read only while Fields is not saved.")
+    aws_account_mapping_auto_share: Optional[StructsCosellAwsAccountMappingConfig] = Field(default=None, description="AwsAccountMappingAutoShare shares the Salesforce Accounts that match a condition to AWS Account Mapping. Salesforce only.", alias="awsAccountMappingAutoShare")
     crm_partner: Optional[Partner] = Field(default=None, alias="crmPartner")
+    fields: Optional[List[Dict[str, Any]]] = Field(default=None, description="Fields is the unified Salesforce mapping read by Contacts, Lead Enrichment and AWS Account Mapping: one field-mapping row per target. Absent (null) means not saved yet: every feature then reads its old mapping (the Account and Opportunity slots above, and Lead Enrichment's own field mapping). An empty list ([]) is a saved mapping with no rows, which stays apart from never saved. Salesforce only. See cosell_account_mapping_fields.go for the targets and the row forms.")
     last_validated_at: Optional[datetime] = Field(default=None, alias="lastValidatedAt")
     opportunity: Optional[OpportunityFieldMapping] = None
-    __properties: ClassVar[List[str]] = ["account", "crmPartner", "lastValidatedAt", "opportunity"]
+    saved_at: Optional[datetime] = Field(default=None, description="SavedAt is when a Salesforce entry was last saved (server time, set on save). Until the unified rows are first saved, a target the Contacts slots and Lead Enrichment's mapping set differently goes to the one saved last (see LegacyAccountMappingFields). Zero for an entry saved before this existed.", alias="savedAt")
+    __properties: ClassVar[List[str]] = ["account", "awsAccountMappingAutoShare", "crmPartner", "fields", "lastValidatedAt", "opportunity", "savedAt"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -79,6 +83,9 @@ class CosellAccountMappingConfig(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of account
         if self.account:
             _dict['account'] = self.account.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of aws_account_mapping_auto_share
+        if self.aws_account_mapping_auto_share:
+            _dict['awsAccountMappingAutoShare'] = self.aws_account_mapping_auto_share.to_dict()
         # override the default output from pydantic by calling `to_dict()` of opportunity
         if self.opportunity:
             _dict['opportunity'] = self.opportunity.to_dict()
@@ -95,9 +102,12 @@ class CosellAccountMappingConfig(BaseModel):
 
         _obj = cls.model_validate({
             "account": AccountFieldMapping.from_dict(obj["account"]) if obj.get("account") is not None else None,
+            "awsAccountMappingAutoShare": StructsCosellAwsAccountMappingConfig.from_dict(obj["awsAccountMappingAutoShare"]) if obj.get("awsAccountMappingAutoShare") is not None else None,
             "crmPartner": obj.get("crmPartner"),
+            "fields": obj.get("fields"),
             "lastValidatedAt": obj.get("lastValidatedAt"),
-            "opportunity": OpportunityFieldMapping.from_dict(obj["opportunity"]) if obj.get("opportunity") is not None else None
+            "opportunity": OpportunityFieldMapping.from_dict(obj["opportunity"]) if obj.get("opportunity") is not None else None,
+            "savedAt": obj.get("savedAt")
         })
         return _obj
 

@@ -19,6 +19,8 @@ Name | Type | Description | Notes
 **lago_amount** | **float** | The lago amount (in dollars) of the customer. This field keeps the largest of the monthly amount. So it can only be updated when the invoice month increases. | [optional] 
 **lago_subscription_id** | **str** | The lago subscription ID of the customer. | [optional] 
 **lago_usage_start_time** | **datetime** | The lago usage start time of the customer usage. | [optional] 
+**metronome_contract_ids** | **List[str]** | The Metronome contracts whose usage this quantity record holds; several can go to one entitlement in one hour. | [optional] 
+**metronome_customer_plan_id** | **str** | The Metronome customer plan whose usage this quantity record holds. | [optional] 
 **metronome_daily_cost_amount** | **float** | The metronome daily cost amount (in dollars) of the customer. | [optional] 
 **metronome_invoice_credit_back** | **bool** | Whether the metronome invoice has been credited back. | [optional] 
 **metronome_invoice_credit_back_amount** | **float** | The metronome invoice amount (in dollars) of the customer. | [optional] 
@@ -29,8 +31,8 @@ Name | Type | Description | Notes
 **orb_invoice_credit_back_amount** | **float** | The credited-back amount (in dollars) for a voided orb invoice. | [optional] 
 **orb_invoice_id** | **str** | The orb invoice ID of the customer. | [optional] 
 **orb_subscription_ids** | **List[str]** | The Orb subscriptions whose usage this record holds. Set on records with source ORB. | [optional] 
-**origin_records** | **Dict[str, float]** | The original records reported by the customer before convertion. If no dimension mapping is applied, this field is the same as the records field. | [optional] 
-**report_error_message** | **str** | The marketplace error from the hourly report that last failed for this group. Set when the group becomes REPORT_FAILED and cleared on the next status change. | [optional] 
+**origin_records** | **Dict[str, float]** | The original records reported by the customer before conversion. If no dimension mapping is applied, this field is the same as the records field. | [optional] 
+**report_error_message** | **str** | The marketplace error from the hourly report that last failed for this group, or the reason Snowflake rejected its charge. Set when the group becomes REPORT_FAILED or REJECTED and cleared on the next status change. | [optional] 
 **source** | [**UsageRecordGroupSource**](UsageRecordGroupSource.md) | The source of the usage record group. Can be from Suger API or other third party services, such as Metronome. | [optional] 
 **stripe_invoice_id** | **str** |  | [optional] 
 **stripe_period_end_time** | **datetime** | The stripe period end time of the summary or invoice. UTC time in format \&quot;YYYY-MM-DDTHH:MM:SSZ\&quot;. | [optional] 
@@ -38,7 +40,7 @@ Name | Type | Description | Notes
 **stripe_subscription_item_id** | **str** |  | [optional] 
 **stripe_usage_record_summary_id** | **str** |  | [optional] 
 **stripe_usage_record_summary_total_usage** | **int** |  | [optional] 
-**timestamp** | **datetime** | The timestamp (UTC)) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used. | [optional] 
+**timestamp** | **datetime** | The timestamp (UTC) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used. | [optional] 
 **usage_allocations** | **Dict[str, List[UsageAllocation]]** | usage allocation information, dimension key -&gt; UsageAllocation array. Only supported for AWS marketplace usage metering at this moment. | [optional] 
 
 ## Example

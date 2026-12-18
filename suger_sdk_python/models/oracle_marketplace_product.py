@@ -20,6 +20,10 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from suger_sdk_python.models.oracle_listing_pricing_plan import OracleListingPricingPlan
+from suger_sdk_python.models.oracle_listing_version import OracleListingVersion
+from suger_sdk_python.models.oracle_named_link import OracleNamedLink
+from suger_sdk_python.models.oracle_support_contact import OracleSupportContact
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,12 +31,26 @@ class OracleMarketplaceProduct(BaseModel):
     """
     OracleMarketplaceProduct
     """ # noqa: E501
+    headline: Optional[StrictStr] = Field(default=None, description="Headline is the revision's one-line headline.")
+    icon_url: Optional[StrictStr] = Field(default=None, description="IconURL is the content URL of the revision's icon.", alias="iconURL")
+    keywords: Optional[StrictStr] = Field(default=None, description="Keywords are the revision's search keywords, as Oracle stores them (a comma-separated string).")
     lifecycle_state: Optional[StrictStr] = Field(default=None, description="LifecycleState is the raw OCI listing lifecycle state, e.g. PUBLISHED.", alias="lifecycleState")
     listing_id: Optional[StrictStr] = Field(default=None, description="ListingID is the ID of the Marketplace Publisher listing.", alias="listingID")
+    listing_revision_id: Optional[StrictStr] = Field(default=None, description="ListingRevisionID is the OCID of the mirrored listing revision.", alias="listingRevisionID")
+    listing_revision_status: Optional[StrictStr] = Field(default=None, description="ListingRevisionStatus is the raw revision status, e.g. PUBLISHED, PUBLISHED_AS_PRIVATE, NEW.", alias="listingRevisionStatus")
     listing_type: Optional[StrictStr] = Field(default=None, description="ListingType is the listing type, e.g. COMMUNITY, PARTNER, PRIVATE.", alias="listingType")
+    long_description: Optional[StrictStr] = Field(default=None, description="LongDescription is the revision's long description.", alias="longDescription")
     name: Optional[StrictStr] = Field(default=None, description="Name is the listing display name.")
     package_type: Optional[StrictStr] = Field(default=None, description="PackageType is the listing package type, e.g. CONTAINER_IMAGE, HELM_CHART.", alias="packageType")
-    __properties: ClassVar[List[str]] = ["lifecycleState", "listingID", "listingType", "name", "packageType"]
+    pricing_plans: Optional[List[OracleListingPricingPlan]] = Field(default=None, description="PricingPlans are the revision's pricing plans (OCI application listings only).", alias="pricingPlans")
+    pricing_type: Optional[StrictStr] = Field(default=None, description="PricingType is the raw pricing type of the revision: FREE, BYOL or PAYGO (OCI application listings only). FREE and BYOL listings have no pricing plans.", alias="pricingType")
+    short_description: Optional[StrictStr] = Field(default=None, description="ShortDescription is the revision's short description.", alias="shortDescription")
+    support_contacts: Optional[List[OracleSupportContact]] = Field(default=None, description="SupportContacts are the revision's support contacts.", alias="supportContacts")
+    support_links: Optional[List[OracleNamedLink]] = Field(default=None, description="SupportLinks are the revision's support links.", alias="supportLinks")
+    tagline: Optional[StrictStr] = Field(default=None, description="Tagline is the revision's tagline.")
+    usage_information: Optional[StrictStr] = Field(default=None, description="UsageInformation is the revision's usage instructions.", alias="usageInformation")
+    version: Optional[OracleListingVersion] = Field(default=None, description="Version is the revision's version details.")
+    __properties: ClassVar[List[str]] = ["headline", "iconURL", "keywords", "lifecycleState", "listingID", "listingRevisionID", "listingRevisionStatus", "listingType", "longDescription", "name", "packageType", "pricingPlans", "pricingType", "shortDescription", "supportContacts", "supportLinks", "tagline", "usageInformation", "version"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -73,6 +91,30 @@ class OracleMarketplaceProduct(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in pricing_plans (list)
+        _items = []
+        if self.pricing_plans:
+            for _item_pricing_plans in self.pricing_plans:
+                if _item_pricing_plans:
+                    _items.append(_item_pricing_plans.to_dict())
+            _dict['pricingPlans'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in support_contacts (list)
+        _items = []
+        if self.support_contacts:
+            for _item_support_contacts in self.support_contacts:
+                if _item_support_contacts:
+                    _items.append(_item_support_contacts.to_dict())
+            _dict['supportContacts'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in support_links (list)
+        _items = []
+        if self.support_links:
+            for _item_support_links in self.support_links:
+                if _item_support_links:
+                    _items.append(_item_support_links.to_dict())
+            _dict['supportLinks'] = _items
+        # override the default output from pydantic by calling `to_dict()` of version
+        if self.version:
+            _dict['version'] = self.version.to_dict()
         return _dict
 
     @classmethod
@@ -85,11 +127,25 @@ class OracleMarketplaceProduct(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "headline": obj.get("headline"),
+            "iconURL": obj.get("iconURL"),
+            "keywords": obj.get("keywords"),
             "lifecycleState": obj.get("lifecycleState"),
             "listingID": obj.get("listingID"),
+            "listingRevisionID": obj.get("listingRevisionID"),
+            "listingRevisionStatus": obj.get("listingRevisionStatus"),
             "listingType": obj.get("listingType"),
+            "longDescription": obj.get("longDescription"),
             "name": obj.get("name"),
-            "packageType": obj.get("packageType")
+            "packageType": obj.get("packageType"),
+            "pricingPlans": [OracleListingPricingPlan.from_dict(_item) for _item in obj["pricingPlans"]] if obj.get("pricingPlans") is not None else None,
+            "pricingType": obj.get("pricingType"),
+            "shortDescription": obj.get("shortDescription"),
+            "supportContacts": [OracleSupportContact.from_dict(_item) for _item in obj["supportContacts"]] if obj.get("supportContacts") is not None else None,
+            "supportLinks": [OracleNamedLink.from_dict(_item) for _item in obj["supportLinks"]] if obj.get("supportLinks") is not None else None,
+            "tagline": obj.get("tagline"),
+            "usageInformation": obj.get("usageInformation"),
+            "version": OracleListingVersion.from_dict(obj["version"]) if obj.get("version") is not None else None
         })
         return _obj
 

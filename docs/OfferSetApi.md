@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Create offer set
 
-Create a new offer set under the given organization.
+Create an offer set: 2 to 15 private offers created together, at most one per product. All products must have the same partner, service and partner account, and on AWS every offer must list the same buyerAwsAccountIds. info.buyerNotes is required (at most 1000 bytes), metaInfo.internalNote is at most 1000 bytes, and each offer is validated as in CreateOffer and takes the offer set's expireTime. The offer set is saved as DRAFT with its offers; for AWS, creating and releasing it in AWS Marketplace then runs in the background. Returns the offer set with the created offers.
 
 ### Example
 
@@ -87,7 +87,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**400** | Bad request error |  -  |
+**400** | Invalid body, offer count or notes; an unknown or mismatched product; or an offer that fails validation |  -  |
 **405** | Method not allowed |  -  |
 **500** | Internal server error |  -  |
 
@@ -98,7 +98,7 @@ Name | Type | Description  | Notes
 
 Get offer set
 
-Get the offer set by the given offer set ID.
+Get the offer set by the given offer set ID, with its offers. An offer that cannot be read is left out of offers.
 
 ### Example
 
@@ -172,7 +172,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | the OfferSet Object |  -  |
 **400** | Bad request error |  -  |
-**404** | Not found |  -  |
+**404** | No offer set with this ID in the organization |  -  |
 **405** | Method not allowed |  -  |
 **500** | Internal error |  -  |
 
@@ -217,10 +217,10 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = suger_sdk_python.OfferSetApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
-    page_size = 56 # int | Number of items per page (default 20, max 1000) (optional)
+    page_size = 56 # int | Number of items per page (default 10, max 1000) (optional)
     page_number = 56 # int | Page number (default 1) (optional)
-    q = 'q_example' # str | LISP-style filter expression (e.g., '(= status \\ (optional)
-    s = 's_example' # str | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name') (optional)
+    q = 'q_example' # str | LISP-style filter expression (e.g., (= status 'ACTIVE')); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500 (optional)
+    s = 's_example' # str | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name'). Unless creation_time is one of them, creation_time descending is added as the last sort key. (optional)
 
     try:
         # List offer sets
@@ -239,10 +239,10 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**| Organization ID | 
- **page_size** | **int**| Number of items per page (default 20, max 1000) | [optional] 
+ **page_size** | **int**| Number of items per page (default 10, max 1000) | [optional] 
  **page_number** | **int**| Page number (default 1) | [optional] 
- **q** | **str**| LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | [optional] 
- **s** | **str**| Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,name:asc&#39; or &#39;-creation_time,name&#39;) | [optional] 
+ **q** | **str**| LISP-style filter expression (e.g., (&#x3D; status &#39;ACTIVE&#39;)); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500 | [optional] 
+ **s** | **str**| Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,name:asc&#39; or &#39;-creation_time,name&#39;). Unless creation_time is one of them, creation_time descending is added as the last sort key. | [optional] 
 
 ### Return type
 

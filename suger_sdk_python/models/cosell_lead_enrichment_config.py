@@ -34,7 +34,7 @@ class CosellLeadEnrichmentConfig(BaseModel):
     """ # noqa: E501
     auto_share: Optional[LeadEnrichmentAutoShare] = Field(default=None, alias="autoShare")
     contact_selection: Optional[LeadEnrichmentContactSelection] = Field(default=None, description="ContactSelection is optional; the zero value is the default selection rule.", alias="contactSelection")
-    crm_partner: Optional[Partner] = Field(default=None, description="CrmPartner is SALESFORCE or HUBSPOT (CS-UNK-257). Reuses the wide Partner enum but is named to communicate that only the CRM subset is valid; Validate rejects anything else rather than silently accepting it.", alias="crmPartner")
+    crm_partner: Optional[Partner] = Field(default=None, description="CrmPartner is SALESFORCE or HUBSPOT. Reuses the wide Partner enum but is named to communicate that only the CRM subset is valid; Validate rejects anything else rather than silently accepting it.", alias="crmPartner")
     field_mapping: Optional[LeadEnrichmentFieldMapping] = Field(default=None, alias="fieldMapping")
     industry_value_map: Optional[Dict[str, StrictStr]] = Field(default=None, description="IndustryValueMap translates a CRM industry picklist value to one of AWS's closed industry values. Required because AWS enforces an enum and customer picklists are arbitrary. The AWS side is validated against the installed SDK's Industry enum, never a hand-copied literal, so it cannot drift from what AWS accepts.", alias="industryValueMap")
     last_validated_at: Optional[datetime] = Field(default=None, description="LastValidatedAt is informational, mirroring CosellAccountMappingConfig. The read path does not consult it.", alias="lastValidatedAt")

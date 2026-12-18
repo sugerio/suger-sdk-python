@@ -3556,7 +3556,7 @@ class OfferApi:
     def query_offers(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
@@ -3581,7 +3581,7 @@ class OfferApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -3649,7 +3649,7 @@ class OfferApi:
     def query_offers_with_http_info(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
@@ -3674,7 +3674,7 @@ class OfferApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -3742,7 +3742,7 @@ class OfferApi:
     def query_offers_without_preload_content(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
@@ -3767,7 +3767,7 @@ class OfferApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int

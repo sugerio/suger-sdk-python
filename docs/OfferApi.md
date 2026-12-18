@@ -1023,7 +1023,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = suger_sdk_python.OfferApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
-    page_size = 56 # int | Number of items per page (default 20, max 1000) (optional)
+    page_size = 56 # int | Number of items per page (default 10, max 1000) (optional)
     page_number = 56 # int | Page number (default 1) (optional)
     fields = 'fields_example' # str | Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId'). (optional)
     q = 'q_example' # str | LISP-style filter expression (e.g., '(= status \\ (optional)
@@ -1047,7 +1047,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**| Organization ID | 
- **page_size** | **int**| Number of items per page (default 20, max 1000) | [optional] 
+ **page_size** | **int**| Number of items per page (default 10, max 1000) | [optional] 
  **page_number** | **int**| Page number (default 1) | [optional] 
  **fields** | **str**| Comma-separated fields to return (e.g., &#39;id,name,status&#39;). Dot notation supported for JSONB paths (e.g., &#39;info.awsResaleAuthorizationId&#39;). | [optional] 
  **q** | **str**| LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | [optional] 

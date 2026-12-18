@@ -362,7 +362,7 @@ class BuyerApi:
     ) -> IdentityBuyer:
         """create buyer
 
-        create a new buyer for Stripe or Adyen under the given organization.
+        Create a new buyer for Stripe or Adyen under the given organization. name, a partner of STRIPE or ADYEN, and paymentConfig.currency are required. For STRIPE, the buyer is linked to the Stripe customer given in stripeCustomerId (whose payment methods are saved as wallets), or a new Stripe customer is created; a stripeCustomerId or adyenCustomerId that another buyer already uses is rejected.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -435,7 +435,7 @@ class BuyerApi:
     ) -> ApiResponse[IdentityBuyer]:
         """create buyer
 
-        create a new buyer for Stripe or Adyen under the given organization.
+        Create a new buyer for Stripe or Adyen under the given organization. name, a partner of STRIPE or ADYEN, and paymentConfig.currency are required. For STRIPE, the buyer is linked to the Stripe customer given in stripeCustomerId (whose payment methods are saved as wallets), or a new Stripe customer is created; a stripeCustomerId or adyenCustomerId that another buyer already uses is rejected.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -508,7 +508,7 @@ class BuyerApi:
     ) -> RESTResponseType:
         """create buyer
 
-        create a new buyer for Stripe or Adyen under the given organization.
+        Create a new buyer for Stripe or Adyen under the given organization. name, a partner of STRIPE or ADYEN, and paymentConfig.currency are required. For STRIPE, the buyer is linked to the Stripe customer given in stripeCustomerId (whose payment methods are saved as wallets), or a new Stripe customer is created; a stripeCustomerId or adyenCustomerId that another buyer already uses is rejected.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -2164,7 +2164,7 @@ class BuyerApi:
     def query_buyers(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= partner \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
@@ -2187,7 +2187,7 @@ class BuyerApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -2249,7 +2249,7 @@ class BuyerApi:
     def query_buyers_with_http_info(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= partner \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
@@ -2272,7 +2272,7 @@ class BuyerApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
@@ -2334,7 +2334,7 @@ class BuyerApi:
     def query_buyers_without_preload_content(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= partner \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
@@ -2357,7 +2357,7 @@ class BuyerApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int

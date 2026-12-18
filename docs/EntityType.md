@@ -73,6 +73,8 @@
 
 * `EntityType_REFERRAL` (value: `'REFERRAL'`)
 
+* `EntityType_REFERRAL_PROPOSAL` (value: `'REFERRAL_PROPOSAL'`)
+
 * `EntityType_REVENUE_RECORD` (value: `'REVENUE_RECORD'`)
 
 * `EntityType_REVENUE_RECORD_GROUP` (value: `'REVENUE_RECORD_GROUP'`)

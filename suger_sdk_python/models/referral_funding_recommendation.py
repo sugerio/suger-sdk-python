@@ -36,7 +36,7 @@ class ReferralFundingRecommendation(BaseModel):
     from_cache: Optional[StrictBool] = Field(default=None, description="FromCache reports whether AWS was asked again or the stored answer was reused. Answers are kept per organization, opportunity and USER for 48 hours, so another caller — a person in the Console, say — does not warm this for an agent.", alias="fromCache")
     pending: Optional[StrictBool] = Field(default=None, description="Pending is true when AWS had not answered within the wait: the answer is still being generated, so call again in about a minute with the same triggerId — that call returns it, or the error if AWS failed. Content is empty.")
     referral_id: Optional[StrictStr] = Field(default=None, description="ReferralID is the Suger referral this was computed for.", alias="referralId")
-    title: Optional[StrictStr] = Field(default=None, description="Title is the card's own heading, as the Console shows it.")
+    title: Optional[StrictStr] = Field(default=None, description="Title is the heading of the deal's funding overview, as the Console shows it, whichever triggerId was run. Empty when the deal has no funding overview.")
     trigger_id: Optional[StrictStr] = Field(default=None, description="TriggerID is the card that produced Content — the funding overview unless one was asked for.", alias="triggerId")
     __properties: ClassVar[List[str]] = ["availableCards", "awsOpportunityId", "content", "ctas", "fromCache", "pending", "referralId", "title", "triggerId"]
 

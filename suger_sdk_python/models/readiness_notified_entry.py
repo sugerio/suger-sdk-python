@@ -28,10 +28,10 @@ class ReadinessNotifiedEntry(BaseModel):
     """
     Per-integration onboarding notification markers.
     """ # noqa: E501
-    data_feed_configured_at: Optional[datetime] = Field(default=None, description="Set by the evaluator on first observation of MdfsEnrollmentPassed — the FIRST_SYNC_STALLED escalation clock.", alias="dataFeedConfiguredAt")
+    data_feed_configured_at: Optional[datetime] = Field(default=None, description="When the marketplace data feed enrollment was first observed as passed; starts the FIRST_SYNC_STALLED escalation clock.", alias="dataFeedConfiguredAt")
     failure_claimed_at: Optional[datetime] = Field(default=None, description="Failure-notification lease for this integration.", alias="failureClaimedAt")
     failure_sent_at: Optional[datetime] = Field(default=None, alias="failureSentAt")
-    first_verified_at: Optional[datetime] = Field(default=None, description="Set by the evaluator on first observation of status VERIFIED — the 24h failure-grace clock (the integration table has no verified-at column: creation_time may long predate verification and last_update_time is rewritten hourly). Never used for readiness participation.", alias="firstVerifiedAt")
+    first_verified_at: Optional[datetime] = Field(default=None, description="When the integration was first observed with status VERIFIED; starts the 24h failure-grace clock. Never used for readiness participation.", alias="firstVerifiedAt")
     __properties: ClassVar[List[str]] = ["dataFeedConfiguredAt", "failureClaimedAt", "failureSentAt", "firstVerifiedAt"]
 
     model_config = ConfigDict(

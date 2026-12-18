@@ -41,6 +41,7 @@ from suger_sdk_python.models.offer_visibility import OfferVisibility
 from suger_sdk_python.models.oracle_marketplace_offer import OracleMarketplaceOffer
 from suger_sdk_python.models.payment_installment import PaymentInstallment
 from suger_sdk_python.models.payment_schedule_type import PaymentScheduleType
+from suger_sdk_python.models.snowflake_listing_access import SnowflakeListingAccess
 from suger_sdk_python.models.snowflake_marketplace_offer import SnowflakeMarketplaceOffer
 from suger_sdk_python.models.trial_config import TrialConfig
 from suger_sdk_python.models.types_entitlement import TypesEntitlement
@@ -96,11 +97,12 @@ class EntitlementInfo(BaseModel):
     payment_schedule: Optional[PaymentScheduleType] = Field(default=None, description="The payment schedule for the entitlement. PREPAY means the buyer pays before the service is provided. POSTPAY means the buyer pays after the service is provided.", alias="paymentSchedule")
     refund_cancellation_policy: Optional[StrictStr] = Field(default=None, alias="refundCancellationPolicy")
     seller_notes: Optional[StrictStr] = Field(default=None, alias="sellerNotes")
+    snowflake_listing_access: Optional[SnowflakeListingAccess] = Field(default=None, description="Snowflake paid listing access (the consumer's purchase state of a public offer), set only on entitlements synced from the paid listing access change log.", alias="snowflakeListingAccess")
     snowflake_offer: Optional[SnowflakeMarketplaceOffer] = Field(default=None, description="Snowfalke offer info", alias="snowflakeOffer")
     spa_url: Optional[StrictStr] = Field(default=None, description="The URL with JWT as auth method for the entitlement SPA. It can be shared with the buyer to access the SPA without login.", alias="spaUrl")
     trial_config: Optional[TrialConfig] = Field(default=None, description="The trial configuration for the offer. It is same as the TrialConfig in DirectOfferInfo. But can be overridden at the entitlement level.", alias="trialConfig")
     vendor_name: Optional[StrictStr] = Field(default=None, description="VendorName is the name of the vendor/manufacturer of the product. It is populated from the product metadata (e.g., aws_marketplace_manufacturer_name attribute or AwsProduct.Description.Manufacturer).", alias="vendorName")
-    __properties: ClassVar[List[str]] = ["addons", "alertDaysBeforeEnd", "alibabaEntitlements", "alibabaOrders", "annualizedAmount", "autoRenew", "awsAgreement", "awsAgreementPdfURL", "awsBuyerContact", "awsChannelPartner", "awsEntitlements", "awsLicenseArn", "awsNetPaymentTerm", "awsOfferSetId", "awsRenewalTerm", "azureAssetID", "azureSubscriptions", "billableDimensions", "billingCycle", "billingIntervalInMonths", "buyerManagementURL", "collectableAmount", "commitAmount", "commits", "currency", "deliveryMethod", "dimensions", "dimensionsOversized", "disbursedAmount", "eulaType", "eulaUrl", "fallbackFromOffer", "gcpEntitlements", "gcpPlans", "gracePeriodInDays", "grossAmount", "invoicedAmount", "isMeteringOverageCommit", "netTermsInDays", "offerVisibility", "oracleAcceptedOffer", "paymentInstallments", "paymentSchedule", "refundCancellationPolicy", "sellerNotes", "snowflakeOffer", "spaUrl", "trialConfig", "vendorName"]
+    __properties: ClassVar[List[str]] = ["addons", "alertDaysBeforeEnd", "alibabaEntitlements", "alibabaOrders", "annualizedAmount", "autoRenew", "awsAgreement", "awsAgreementPdfURL", "awsBuyerContact", "awsChannelPartner", "awsEntitlements", "awsLicenseArn", "awsNetPaymentTerm", "awsOfferSetId", "awsRenewalTerm", "azureAssetID", "azureSubscriptions", "billableDimensions", "billingCycle", "billingIntervalInMonths", "buyerManagementURL", "collectableAmount", "commitAmount", "commits", "currency", "deliveryMethod", "dimensions", "dimensionsOversized", "disbursedAmount", "eulaType", "eulaUrl", "fallbackFromOffer", "gcpEntitlements", "gcpPlans", "gracePeriodInDays", "grossAmount", "invoicedAmount", "isMeteringOverageCommit", "netTermsInDays", "offerVisibility", "oracleAcceptedOffer", "paymentInstallments", "paymentSchedule", "refundCancellationPolicy", "sellerNotes", "snowflakeListingAccess", "snowflakeOffer", "spaUrl", "trialConfig", "vendorName"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -233,6 +235,9 @@ class EntitlementInfo(BaseModel):
                 if _item_payment_installments:
                     _items.append(_item_payment_installments.to_dict())
             _dict['paymentInstallments'] = _items
+        # override the default output from pydantic by calling `to_dict()` of snowflake_listing_access
+        if self.snowflake_listing_access:
+            _dict['snowflakeListingAccess'] = self.snowflake_listing_access.to_dict()
         # override the default output from pydantic by calling `to_dict()` of snowflake_offer
         if self.snowflake_offer:
             _dict['snowflakeOffer'] = self.snowflake_offer.to_dict()
@@ -301,6 +306,7 @@ class EntitlementInfo(BaseModel):
             "paymentSchedule": obj.get("paymentSchedule"),
             "refundCancellationPolicy": obj.get("refundCancellationPolicy"),
             "sellerNotes": obj.get("sellerNotes"),
+            "snowflakeListingAccess": SnowflakeListingAccess.from_dict(obj["snowflakeListingAccess"]) if obj.get("snowflakeListingAccess") is not None else None,
             "snowflakeOffer": SnowflakeMarketplaceOffer.from_dict(obj["snowflakeOffer"]) if obj.get("snowflakeOffer") is not None else None,
             "spaUrl": obj.get("spaUrl"),
             "trialConfig": TrialConfig.from_dict(obj["trialConfig"]) if obj.get("trialConfig") is not None else None,

@@ -29,7 +29,7 @@ class EntityFieldRecipient(BaseModel):
     EntityFieldRecipient
     """ # noqa: E501
     var_field: Optional[EntityField] = Field(default=None, alias="field")
-    label: Optional[StrictStr] = Field(default=None, description="Label is the human-readable label rendered on the FE pill. Optional.")
+    label: Optional[StrictStr] = Field(default=None, description="Label is the human-readable label shown on the recipient pill in the console. Optional.")
     __properties: ClassVar[List[str]] = ["field", "label"]
 
     model_config = ConfigDict(

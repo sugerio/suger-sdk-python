@@ -27,7 +27,7 @@ class StructsCosellFieldMapping(BaseModel):
     """
     StructsCosellFieldMapping
     """ # noqa: E501
-    cloud_partner_default_value: Optional[Dict[str, Any]] = Field(default=None, description="TODO remove this.", alias="cloudPartnerDefaultValue")
+    cloud_partner_default_value: Optional[Dict[str, Any]] = Field(default=None, description="Not read by the server.", alias="cloudPartnerDefaultValue")
     cloud_partner_field: Optional[StrictStr] = Field(default=None, alias="cloudPartnerField")
     crm_partner_default_value: Optional[Dict[str, Any]] = Field(default=None, alias="crmPartnerDefaultValue")
     crm_partner_field: Optional[StrictStr] = Field(default=None, alias="crmPartnerField")

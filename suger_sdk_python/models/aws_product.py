@@ -44,9 +44,11 @@ class AwsProduct(BaseModel):
     targeting: Optional[AwsProductTargeting] = Field(default=None, description="Targeting is the allowlist of a Limited-visibility product: the buyer AWS accounts that can view and subscribe to it before it goes Public. Read from DescribeEntity; written with UpdateTargeting.", alias="Targeting")
     versions: Optional[List[AwsProductVersion]] = Field(default=None, alias="Versions")
     data_feed_product_id: Optional[StrictStr] = Field(default=None, description="The product Id in AWS Marketplace Data Feed Service.", alias="dataFeedProductId")
+    delivery_option_type: Optional[StrictStr] = Field(default=None, description="Set by the sync, only under ProductInfo.AwsServiceIntegratedProduct (Product@1.0): the first non-empty Versions[].DeliveryOptions[].Type (e.g. \"ecr-public-premium\") and that option's usage instructions. Stored flat so clients read them without re-implementing the document's nesting rules.", alias="deliveryOptionType")
+    delivery_option_usage_instructions: Optional[StrictStr] = Field(default=None, alias="deliveryOptionUsageInstructions")
     listing_id: Optional[StrictStr] = Field(default=None, description="The listing ID in AWS Marketplace.", alias="listingId")
     product_id: Optional[StrictStr] = Field(default=None, description="AWS Product ID", alias="productId")
-    __properties: ClassVar[List[str]] = ["Description", "Dimensions", "PromotionalResources", "Repositories", "SignatureVerificationKeys", "SupportInformation", "Targeting", "Versions", "dataFeedProductId", "listingId", "productId"]
+    __properties: ClassVar[List[str]] = ["Description", "Dimensions", "PromotionalResources", "Repositories", "SignatureVerificationKeys", "SupportInformation", "Targeting", "Versions", "dataFeedProductId", "deliveryOptionType", "deliveryOptionUsageInstructions", "listingId", "productId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -148,6 +150,8 @@ class AwsProduct(BaseModel):
             "Targeting": AwsProductTargeting.from_dict(obj["Targeting"]) if obj.get("Targeting") is not None else None,
             "Versions": [AwsProductVersion.from_dict(_item) for _item in obj["Versions"]] if obj.get("Versions") is not None else None,
             "dataFeedProductId": obj.get("dataFeedProductId"),
+            "deliveryOptionType": obj.get("deliveryOptionType"),
+            "deliveryOptionUsageInstructions": obj.get("deliveryOptionUsageInstructions"),
             "listingId": obj.get("listingId"),
             "productId": obj.get("productId")
         })

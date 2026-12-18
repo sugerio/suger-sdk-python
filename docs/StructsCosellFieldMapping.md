@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cloud_partner_default_value** | **object** | TODO remove this. | [optional] 
+**cloud_partner_default_value** | **object** | Not read by the server. | [optional] 
 **cloud_partner_field** | **str** |  | [optional] 
 **crm_partner_default_value** | **object** |  | [optional] 
 **crm_partner_field** | **str** |  | [optional] 

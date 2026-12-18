@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **amount** | **float** | The revenue amount for the revenue report | [optional] 
 **aws_tax_amount** | **float** | AwsTaxAmount is buyer tax collected and remitted by AWS. AWS classifies an AWS_TAX_SHARE row as buyer tax when buyer_transaction_reference_id equals transaction_reference_id. It is informational to the seller and does not affect the seller balance; tax on AWS&#39;s listing-fee seller invoice is stored separately in Info.AwsListingFeeTaxAmount. | [optional] 
 **buyer_id** | **str** |  | [optional] 
-**channel_fee_amount** | **float** | ChannelFeeAmount is the marketplace commission/fee for this record per F16 / data-model.md. Nullable pointer so partner handlers can leave it unset (post-sync normalization respects nil and skips the URR write, preserving any previous value). Azure derives &#x3D; RevenueUsd − EarningUsd; AWS derives &#x3D; -SUM(AWS_REV_SHARE rows) per invoice relationship; listing-fee tax is stored separately in Info.AwsListingFeeTaxAmount and buyer tax in TaxAmount. GCP derives &#x3D; charges − prepay credits − due vendor. | [optional] 
+**channel_fee_amount** | **float** | ChannelFeeAmount is the marketplace commission/fee for this record. May be absent. Azure derives &#x3D; RevenueUsd − EarningUsd; AWS derives &#x3D; -SUM(AWS_REV_SHARE rows) per invoice relationship; listing-fee tax is stored separately in info.awsListingFeeTaxAmount and buyer tax in taxAmount. GCP derives &#x3D; charges − prepay credits − due vendor. | [optional] 
 **collectable_amount** | **float** | The revenue amount that the seller/ISV can collect. | [optional] 
 **collected_amount** | **float** |  | [optional] 
 **collected_date** | **datetime** |  | [optional] 

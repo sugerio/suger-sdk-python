@@ -7,8 +7,8 @@ Persisted onboarding intent and notification markers for the organization.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **dismissed** | **bool** | Org-scoped checklist dismissal. | [optional] 
-**org_ready** | [**NotificationLease**](NotificationLease.md) | Backend-owned. Org-level success lease: success is an org event (aggregate readiness), sent at most once per org. | [optional] 
-**readiness_notified** | [**Dict[str, ReadinessNotifiedEntry]**](ReadinessNotifiedEntry.md) | Backend-owned. Keyed by identity.integration.id. | [optional] 
+**org_ready** | [**NotificationLease**](NotificationLease.md) | Read-only. Delivery state of the organization&#39;s onboarding-ready notification, which is sent at most once per organization. | [optional] 
+**readiness_notified** | [**Dict[str, ReadinessNotifiedEntry]**](ReadinessNotifiedEntry.md) | Read-only. Per-integration notification markers, keyed by integration ID. | [optional] 
 **skipped_steps** | **List[str]** | Org-scoped user intent: any member&#39;s skip applies to the org. Valid values: \&quot;crm\&quot;, \&quot;notification\&quot;. | [optional] 
 
 ## Example

@@ -31,6 +31,7 @@ class CosellreferralPartner(str, Enum):
     PartnerAZURE = 'AZURE'
     PartnerGCP = 'GCP'
     PartnerSUGER = 'SUGER'
+    PartnerORACLE = 'ORACLE'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

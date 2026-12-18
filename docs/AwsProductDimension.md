@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **key** | **str** |  | [optional] 
 **length** | **int** | The term length for the commit amount, such as 6 months, or 1 year. The length is used together with timeUnit. Length and TimeUnit are only used for commit dimension. | [optional] 
 **name** | **str** |  | [optional] 
-**rate** | **float** | Below three fields are only used for pass data when create or update product&#39;s public offer pricing. Rate is only used for update public offer, becasue rate will be set as 0.01 when create new product. | [optional] 
+**rate** | **float** | Below three fields are only used for pass data when create or update product&#39;s public offer pricing. Rate is only used for update public offer, because rate will be set as 0.01 when create new product. | [optional] 
 **time_unit** | [**TimeUnit**](TimeUnit.md) |  | [optional] 
 **types** | **List[str]** |  | [optional] 
 **unit** | **str** |  | [optional] 

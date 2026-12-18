@@ -599,7 +599,9 @@ class NotificationApi:
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
-        priorities: Annotated[Optional[StrictStr], Field(description="Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma.")] = None,
+        priorities: Annotated[Optional[StrictStr], Field(description="Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly.")] = None,
+        entity_type: Annotated[Optional[StrictStr], Field(description="Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.")] = None,
+        action: Annotated[Optional[StrictStr], Field(description="Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.")] = None,
         message: Annotated[Optional[StrictStr], Field(description="Filter by event message containing the specified string, case-insensitive.")] = None,
         _request_timeout: Union[
             None,
@@ -628,8 +630,12 @@ class NotificationApi:
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
-        :param priorities: Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma.
+        :param priorities: Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly.
         :type priorities: str
+        :param entity_type: Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.
+        :type entity_type: str
+        :param action: Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.
+        :type action: str
         :param message: Filter by event message containing the specified string, case-insensitive.
         :type message: str
         :param _request_timeout: timeout setting for this request. If one
@@ -661,6 +667,8 @@ class NotificationApi:
             limit=limit,
             offset=offset,
             priorities=priorities,
+            entity_type=entity_type,
+            action=action,
             message=message,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -692,7 +700,9 @@ class NotificationApi:
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
-        priorities: Annotated[Optional[StrictStr], Field(description="Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma.")] = None,
+        priorities: Annotated[Optional[StrictStr], Field(description="Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly.")] = None,
+        entity_type: Annotated[Optional[StrictStr], Field(description="Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.")] = None,
+        action: Annotated[Optional[StrictStr], Field(description="Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.")] = None,
         message: Annotated[Optional[StrictStr], Field(description="Filter by event message containing the specified string, case-insensitive.")] = None,
         _request_timeout: Union[
             None,
@@ -721,8 +731,12 @@ class NotificationApi:
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
-        :param priorities: Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma.
+        :param priorities: Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly.
         :type priorities: str
+        :param entity_type: Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.
+        :type entity_type: str
+        :param action: Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.
+        :type action: str
         :param message: Filter by event message containing the specified string, case-insensitive.
         :type message: str
         :param _request_timeout: timeout setting for this request. If one
@@ -754,6 +768,8 @@ class NotificationApi:
             limit=limit,
             offset=offset,
             priorities=priorities,
+            entity_type=entity_type,
+            action=action,
             message=message,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -785,7 +801,9 @@ class NotificationApi:
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
-        priorities: Annotated[Optional[StrictStr], Field(description="Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma.")] = None,
+        priorities: Annotated[Optional[StrictStr], Field(description="Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly.")] = None,
+        entity_type: Annotated[Optional[StrictStr], Field(description="Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.")] = None,
+        action: Annotated[Optional[StrictStr], Field(description="Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.")] = None,
         message: Annotated[Optional[StrictStr], Field(description="Filter by event message containing the specified string, case-insensitive.")] = None,
         _request_timeout: Union[
             None,
@@ -814,8 +832,12 @@ class NotificationApi:
         :type limit: int
         :param offset: List pagination offset, default 0
         :type offset: int
-        :param priorities: Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma.
+        :param priorities: Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly.
         :type priorities: str
+        :param entity_type: Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.
+        :type entity_type: str
+        :param action: Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.
+        :type action: str
         :param message: Filter by event message containing the specified string, case-insensitive.
         :type message: str
         :param _request_timeout: timeout setting for this request. If one
@@ -847,6 +869,8 @@ class NotificationApi:
             limit=limit,
             offset=offset,
             priorities=priorities,
+            entity_type=entity_type,
+            action=action,
             message=message,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -874,6 +898,8 @@ class NotificationApi:
         limit,
         offset,
         priorities,
+        entity_type,
+        action,
         message,
         _request_auth,
         _content_type,
@@ -918,6 +944,14 @@ class NotificationApi:
         if priorities is not None:
             
             _query_params.append(('priorities', priorities))
+            
+        if entity_type is not None:
+            
+            _query_params.append(('entityType', entity_type))
+            
+        if action is not None:
+            
+            _query_params.append(('action', action))
             
         if message is not None:
             
@@ -1629,7 +1663,7 @@ class NotificationApi:
     ) -> NotificationConfigInfo:
         """update notification config info
 
-        Update the notification config info of the given organization.
+        Replace the notification config info of the given organization with the request body: fields left out of the body are cleared, so send back the whole object from GetNotificationConfigInfo with your changes. Read-only fields (the option lists and allEmailNotificationScopes) and fields that Suger manages are ignored. A key in emailNotificationScopeEventConfigs that is not a known scope, or an invalid per-scope config, returns 400; retired scopes are dropped silently.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1702,7 +1736,7 @@ class NotificationApi:
     ) -> ApiResponse[NotificationConfigInfo]:
         """update notification config info
 
-        Update the notification config info of the given organization.
+        Replace the notification config info of the given organization with the request body: fields left out of the body are cleared, so send back the whole object from GetNotificationConfigInfo with your changes. Read-only fields (the option lists and allEmailNotificationScopes) and fields that Suger manages are ignored. A key in emailNotificationScopeEventConfigs that is not a known scope, or an invalid per-scope config, returns 400; retired scopes are dropped silently.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -1775,7 +1809,7 @@ class NotificationApi:
     ) -> RESTResponseType:
         """update notification config info
 
-        Update the notification config info of the given organization.
+        Replace the notification config info of the given organization with the request body: fields left out of the body are cleared, so send back the whole object from GetNotificationConfigInfo with your changes. Read-only fields (the option lists and allEmailNotificationScopes) and fields that Suger manages are ignored. A key in emailNotificationScopeEventConfigs that is not a known scope, or an invalid per-scope config, returns 400; retired scopes are dropped silently.
 
         :param org_id: Organization ID (required)
         :type org_id: str

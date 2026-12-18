@@ -28,14 +28,17 @@ class SnowflakeMeteringCharge(BaseModel):
     SnowflakeMeteringCharge
     """ # noqa: E501
     additional_data: Optional[StrictStr] = Field(default=None, alias="additionalData")
+    billed_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="BilledAmount is what the consumer was billed, once the charge is CHARGED.", alias="billedAmount")
+    charge_status: Optional[StrictStr] = Field(default=None, description="The fields below are written by the usage record report status sync from the matching MARKETPLACE_PROVIDER_USAGE_EVENTS row; they are empty until Snowflake has persisted the charge.  ChargeStatus is the consumer-side validation outcome: PENDING, CHARGED or REJECTED.", alias="chargeStatus")
     consumer_identifier: Optional[StrictStr] = Field(default=None, alias="consumerIdentifier")
     event_name: Optional[StrictStr] = Field(default=None, alias="eventName")
     event_timestamp_ms: Optional[StrictInt] = Field(default=None, alias="eventTimestampMs")
     listing_global_name: Optional[StrictStr] = Field(default=None, alias="listingGlobalName")
+    rejection_reason: Optional[StrictStr] = Field(default=None, description="RejectionReason is why the consumer rejected the charge, when it did.", alias="rejectionReason")
     result: Optional[StrictStr] = Field(default=None, description="Result is \"true\" on success, otherwise the Snowflake error text or skip reason.")
     skipped: Optional[StrictBool] = Field(default=None, description="Skipped is true when the dimension was not sent (unmapped to catalog, or units <= 0).")
     units: Optional[Union[StrictFloat, StrictInt]] = None
-    __properties: ClassVar[List[str]] = ["additionalData", "consumerIdentifier", "eventName", "eventTimestampMs", "listingGlobalName", "result", "skipped", "units"]
+    __properties: ClassVar[List[str]] = ["additionalData", "billedAmount", "chargeStatus", "consumerIdentifier", "eventName", "eventTimestampMs", "listingGlobalName", "rejectionReason", "result", "skipped", "units"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,10 +92,13 @@ class SnowflakeMeteringCharge(BaseModel):
 
         _obj = cls.model_validate({
             "additionalData": obj.get("additionalData"),
+            "billedAmount": obj.get("billedAmount"),
+            "chargeStatus": obj.get("chargeStatus"),
             "consumerIdentifier": obj.get("consumerIdentifier"),
             "eventName": obj.get("eventName"),
             "eventTimestampMs": obj.get("eventTimestampMs"),
             "listingGlobalName": obj.get("listingGlobalName"),
+            "rejectionReason": obj.get("rejectionReason"),
             "result": obj.get("result"),
             "skipped": obj.get("skipped"),
             "units": obj.get("units")

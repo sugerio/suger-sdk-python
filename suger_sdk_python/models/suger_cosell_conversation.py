@@ -37,10 +37,10 @@ class SugerCosellConversation(BaseModel):
     body: Optional[StrictStr] = Field(default=None, description="plain text; rendered as text on the frontend")
     created_at: Optional[datetime] = Field(default=None, alias="createdAt")
     id: Optional[StrictStr] = Field(default=None, description="UUID generated server-side.")
-    parent_id: Optional[StrictStr] = Field(default=None, description="PE-10525 threading + Slack sync (all optional, zero migration):", alias="parentId")
+    parent_id: Optional[StrictStr] = Field(default=None, description="\"\" = root; else points at the root's ID", alias="parentId")
     slack_channel_id: Optional[StrictStr] = Field(default=None, description="which channel this thread lives in", alias="slackChannelId")
     slack_message_ts: Optional[StrictStr] = Field(default=None, description="this message's ts; also dedups the inbound pull", alias="slackMessageTs")
-    slack_thread_ts: Optional[StrictStr] = Field(default=None, description="Slack sync coordinates, stamped by SyncOutbound after a successful mirror. A mirrored message lives in exactly one Slack channel (the engagement's shared partner channel), so a single set of scalars is sufficient.", alias="slackThreadTs")
+    slack_thread_ts: Optional[StrictStr] = Field(default=None, description="root only: Slack thread anchor", alias="slackThreadTs")
     source: Optional[SugerCosellConversationSource] = Field(default=None, description="where the message was posted from")
     visibility: Optional[CosellConversationVisibility] = Field(default=None, description="\"\" treated as \"all\"; root-level (replies inherit)")
     __properties: ClassVar[List[str]] = ["authorEmail", "authorId", "authorName", "authorOrgId", "body", "createdAt", "id", "parentId", "slackChannelId", "slackMessageTs", "slackThreadTs", "source", "visibility"]

@@ -29,7 +29,7 @@ class RevenueRecordTaxReceipt(BaseModel):
     """ # noqa: E501
     partner: Optional[StrictStr] = Field(default=None, description="Partner is the tax provider that filed the reconciliation group (e.g. \"AVALARA\", \"STRIPE\").")
     record_code: Optional[StrictStr] = Field(default=None, description="RecordCode is the SALE transaction code (suger-tax-<saleInvoiceId>) the provider filed the group under.")
-    refund_record_codes: Optional[Dict[str, StrictStr]] = Field(default=None, description="RefundRecordCodes maps each refund invoice id to its ReturnInvoice code (suger-tax-<refundInvoiceId>). A later-period refund files its own ReturnInvoice, so the receipt records the whole reconciled group, not just the sale (PE-11062 T139/D28). Empty/absent when the group is a lone sale.")
+    refund_record_codes: Optional[Dict[str, StrictStr]] = Field(default=None, description="RefundRecordCodes maps each refund invoice id to its ReturnInvoice code (suger-tax-<refundInvoiceId>). A later-period refund files its own ReturnInvoice, so the receipt records the whole reconciled group, not just the sale. Empty/absent when the group is a lone sale.")
     __properties: ClassVar[List[str]] = ["partner", "record_code", "refund_record_codes"]
 
     model_config = ConfigDict(

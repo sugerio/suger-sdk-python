@@ -50,6 +50,7 @@ Name | Type | Description | Notes
 **payment_schedule** | [**PaymentScheduleType**](PaymentScheduleType.md) | The payment schedule for the entitlement. PREPAY means the buyer pays before the service is provided. POSTPAY means the buyer pays after the service is provided. | [optional] 
 **refund_cancellation_policy** | **str** |  | [optional] 
 **seller_notes** | **str** |  | [optional] 
+**snowflake_listing_access** | [**SnowflakeListingAccess**](SnowflakeListingAccess.md) | Snowflake paid listing access (the consumer&#39;s purchase state of a public offer), set only on entitlements synced from the paid listing access change log. | [optional] 
 **snowflake_offer** | [**SnowflakeMarketplaceOffer**](SnowflakeMarketplaceOffer.md) | Snowfalke offer info | [optional] 
 **spa_url** | **str** | The URL with JWT as auth method for the entitlement SPA. It can be shared with the buyer to access the SPA without login. | [optional] 
 **trial_config** | [**TrialConfig**](TrialConfig.md) | The trial configuration for the offer. It is same as the TrialConfig in DirectOfferInfo. But can be overridden at the entitlement level. | [optional] 

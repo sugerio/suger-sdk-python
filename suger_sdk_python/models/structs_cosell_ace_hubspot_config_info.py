@@ -39,7 +39,7 @@ class StructsCosellAceHubspotConfigInfo(BaseModel):
     contact_association_type: Optional[StrictInt] = Field(default=None, alias="contactAssociationType")
     contact_sync_mode: Optional[StrictStr] = Field(default=None, alias="contactSyncMode")
     crm_partner_default_values: Optional[Dict[str, Any]] = Field(default=None, alias="crmPartnerDefaultValues")
-    deal_pipeline_id_to_stage_mapping: Optional[Dict[str, StructsBiStrMap]] = Field(default=None, description="Key: Deal pipeline ID. Value: Bi-directional map between AWS stage and deal stage. No need to store default stage for contacts and companies. We can use the CRMPartnerDefaultValue to store that.", alias="dealPipelineIdToStageMapping")
+    deal_pipeline_id_to_stage_mapping: Optional[Dict[str, StructsBiStrMap]] = Field(default=None, description="Key: Deal pipeline ID. Value: Bi-directional map between AWS stage and deal stage. Deals only: there is no stage mapping for contacts or companies.", alias="dealPipelineIdToStageMapping")
     expected_monthly_aws_revenue_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="options for expectedMonthlyAwsRevenue Whatever field mapped to `expectedMonthlyAwsRevenue`, apply this factor on that field to auto-calculate the value.", alias="expectedMonthlyAwsRevenueFactor")
     field_mappings: Optional[List[StructsCosellFieldMapping]] = Field(default=None, alias="fieldMappings")
     object_type_to_default_pipeline_id: Optional[Dict[str, StrictStr]] = Field(default=None, description="Key: Object Type (deals, companies, contacts). Value: Default pipeline ID to use when accepting inbound referrals.", alias="objectTypeToDefaultPipelineId")

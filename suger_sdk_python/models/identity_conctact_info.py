@@ -33,6 +33,7 @@ class IdentityConctactInfo(BaseModel):
     company_location: Optional[StrictStr] = Field(default=None, alias="companyLocation")
     company_name: Optional[StrictStr] = Field(default=None, alias="companyName")
     cosell_partner_metrics: Optional[CosellPartnerContactMetrics] = Field(default=None, description="CosellPartnerMetrics holds computed metrics for partner contacts (AWS PDMs, Azure PMs, GCP contacts). Only populated for contacts with tags containing \"partner\".", alias="cosellPartnerMetrics")
+    country: Optional[StrictStr] = Field(default=None, description="Country is the contact's direct country. AWS checkout supplies an ISO alpha-3 code.")
     enriched_contact_info: Optional[CompanyContact] = Field(default=None, description="Enriched contact information from enrichment service", alias="enrichedContactInfo")
     last_modified_by: Optional[StrictStr] = Field(default=None, alias="lastModifiedBy")
     partner: Optional[Partner] = None
@@ -41,7 +42,7 @@ class IdentityConctactInfo(BaseModel):
     salesforce_account_ids: Optional[List[StrictStr]] = Field(default=None, description="SalesforceAccountIDs and SalesforceOpportunityIDs are the Salesforce Accounts and Opportunities this contact was added to from that record's contact panel, which then lists them. Each CRM's records go under keys of their own.", alias="salesforceAccountIds")
     salesforce_opportunity_ids: Optional[List[StrictStr]] = Field(default=None, alias="salesforceOpportunityIds")
     sources: Optional[List[StrictStr]] = Field(default=None, description="Sources records how Suger learned of this contact (ContactSource* values). It is an append-only set: writers add a value only when absent through AddContactSource, a targeted jsonb_set on this key, and never replace or remove values. Unrelated to CosellPartnerMetrics.Source, which is a co-sell field.")
-    __properties: ClassVar[List[str]] = ["companyLocation", "companyName", "cosellPartnerMetrics", "enrichedContactInfo", "lastModifiedBy", "partner", "phoneNumber", "role", "salesforceAccountIds", "salesforceOpportunityIds", "sources"]
+    __properties: ClassVar[List[str]] = ["companyLocation", "companyName", "cosellPartnerMetrics", "country", "enrichedContactInfo", "lastModifiedBy", "partner", "phoneNumber", "role", "salesforceAccountIds", "salesforceOpportunityIds", "sources"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -103,6 +104,7 @@ class IdentityConctactInfo(BaseModel):
             "companyLocation": obj.get("companyLocation"),
             "companyName": obj.get("companyName"),
             "cosellPartnerMetrics": CosellPartnerContactMetrics.from_dict(obj["cosellPartnerMetrics"]) if obj.get("cosellPartnerMetrics") is not None else None,
+            "country": obj.get("country"),
             "enrichedContactInfo": CompanyContact.from_dict(obj["enrichedContactInfo"]) if obj.get("enrichedContactInfo") is not None else None,
             "lastModifiedBy": obj.get("lastModifiedBy"),
             "partner": obj.get("partner"),

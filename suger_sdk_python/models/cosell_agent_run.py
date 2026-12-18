@@ -37,7 +37,8 @@ class CosellAgentRun(BaseModel):
     applied_by: Optional[StrictStr] = Field(default=None, description="AppliedBy is the person who approved; empty for an Auto save.", alias="appliedBy")
     attempt: Optional[StrictInt] = Field(default=None, description="Attempt is the skill's try count on this referral once this record was made: a proposal or a save is a new try, an outcome is not.")
     before: Optional[CosellAgentRunSnapshot] = Field(default=None, description="Before is the referral as AWS saw it just before the change; After is what AWS showed after it, kept up to date with each AWS change until the agent's next attempt on the referral.")
-    mode: Optional[StructsCosellAgentMode] = Field(default=None, description="Mode is the org's approval mode when the record was made: AUTO for the agent's own save, and the org's mode for a proposal or outcome (#7295; before Nov 2026 every proposal said REVIEW).")
+    cleared_by: Optional[StrictStr] = Field(default=None, description="ClearedBy is the person who cleared the agent's blocker (CLEARED).", alias="clearedBy")
+    mode: Optional[StructsCosellAgentMode] = Field(default=None, description="Mode is the org's approval mode when the record was made: AUTO for the agent's own save, and the org's mode for a proposal or outcome (before Nov 2026 every proposal said REVIEW).")
     proposal: Optional[CosellAgentProposal] = Field(default=None, description="Proposal is the change as shown on the card, kept after it is decided.")
     reason: Optional[StrictStr] = Field(default=None, description="Reason is the outcome's reason, the rejection's reason, or why the record was made.")
     recorded_at: Optional[datetime] = Field(default=None, alias="recordedAt")
@@ -47,7 +48,7 @@ class CosellAgentRun(BaseModel):
     run_id: Optional[StrictStr] = Field(default=None, description="RunID is the agent run that made this attempt (\"chat\" for one made in the co-sell chat).", alias="runId")
     skill_id: Optional[StrictStr] = Field(default=None, alias="skillId")
     status: Optional[CosellAgentRunStatus] = None
-    __properties: ClassVar[List[str]] = ["after", "appliedAt", "appliedBy", "attempt", "before", "mode", "proposal", "reason", "recordedAt", "rejectedAt", "rejectedBy", "resetBy", "runId", "skillId", "status"]
+    __properties: ClassVar[List[str]] = ["after", "appliedAt", "appliedBy", "attempt", "before", "clearedBy", "mode", "proposal", "reason", "recordedAt", "rejectedAt", "rejectedBy", "resetBy", "runId", "skillId", "status"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -114,6 +115,7 @@ class CosellAgentRun(BaseModel):
             "appliedBy": obj.get("appliedBy"),
             "attempt": obj.get("attempt"),
             "before": CosellAgentRunSnapshot.from_dict(obj["before"]) if obj.get("before") is not None else None,
+            "clearedBy": obj.get("clearedBy"),
             "mode": obj.get("mode"),
             "proposal": CosellAgentProposal.from_dict(obj["proposal"]) if obj.get("proposal") is not None else None,
             "reason": obj.get("reason"),

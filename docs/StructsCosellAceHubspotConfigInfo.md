@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **contact_association_type** | **int** |  | [optional] 
 **contact_sync_mode** | **str** |  | [optional] 
 **crm_partner_default_values** | **Dict[str, object]** |  | [optional] 
-**deal_pipeline_id_to_stage_mapping** | [**Dict[str, StructsBiStrMap]**](StructsBiStrMap.md) | Key: Deal pipeline ID. Value: Bi-directional map between AWS stage and deal stage. No need to store default stage for contacts and companies. We can use the CRMPartnerDefaultValue to store that. | [optional] 
+**deal_pipeline_id_to_stage_mapping** | [**Dict[str, StructsBiStrMap]**](StructsBiStrMap.md) | Key: Deal pipeline ID. Value: Bi-directional map between AWS stage and deal stage. Deals only: there is no stage mapping for contacts or companies. | [optional] 
 **expected_monthly_aws_revenue_factor** | **float** | options for expectedMonthlyAwsRevenue Whatever field mapped to &#x60;expectedMonthlyAwsRevenue&#x60;, apply this factor on that field to auto-calculate the value. | [optional] 
 **field_mappings** | [**List[StructsCosellFieldMapping]**](StructsCosellFieldMapping.md) |  | [optional] 
 **object_type_to_default_pipeline_id** | **Dict[str, str]** | Key: Object Type (deals, companies, contacts). Value: Default pipeline ID to use when accepting inbound referrals. | [optional] 
