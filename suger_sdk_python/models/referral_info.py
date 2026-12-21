@@ -24,6 +24,12 @@ from suger_sdk_python.models.ace_opportunity import AceOpportunity
 from suger_sdk_python.models.create_referral_request import CreateReferralRequest
 from suger_sdk_python.models.gcp_opportunity import GCPOpportunity
 from suger_sdk_python.models.microsoft_referral_set import MicrosoftReferralSet
+from suger_sdk_python.models.oracle_cce_commercial_lines_write import OracleCceCommercialLinesWrite
+from suger_sdk_python.models.oracle_cce_create import OracleCceCreate
+from suger_sdk_python.models.oracle_cce_decision import OracleCceDecision
+from suger_sdk_python.models.oracle_cce_engagement import OracleCceEngagement
+from suger_sdk_python.models.oracle_cce_outcome import OracleCceOutcome
+from suger_sdk_python.models.oracle_cce_partner_contacts_write import OracleCcePartnerContactsWrite
 from suger_sdk_python.models.suger_opportunity import SugerOpportunity
 from suger_sdk_python.models.types_ace_opportunity_v2 import TypesAceOpportunityV2
 from suger_sdk_python.models.types_engagement_invitation import TypesEngagementInvitation
@@ -43,8 +49,14 @@ class ReferralInfo(BaseModel):
     gcp_opportunity: Optional[GCPOpportunity] = Field(default=None, alias="gcpOpportunity")
     gcp_opportunity_v2: Optional[TypesOpportunity] = Field(default=None, alias="gcpOpportunityV2")
     microsoft_referral_set: Optional[MicrosoftReferralSet] = Field(default=None, alias="microsoftReferralSet")
+    oracle_cce_commercial_lines_write: Optional[OracleCceCommercialLinesWrite] = Field(default=None, description="OracleCceCommercialLinesWrite is the latest commercial lines change Suger sent (or is sending) to Oracle for an outbound partner=ORACLE referral after its create, and its state. It is bookkeeping, not an input. The inbound sync never overwrites it.", alias="oracleCceCommercialLinesWrite")
+    oracle_cce_create: Optional[OracleCceCreate] = Field(default=None, description="OracleCceCreate is the create-engagement request of an outbound partner=ORACLE referral and the state of sending it. It is bookkeeping, not an input: clients describe the engagement in info.oracleCceEngagement. The inbound sync never overwrites it.", alias="oracleCceCreate")
+    oracle_cce_decision: Optional[OracleCceDecision] = Field(default=None, description="OracleCceDecision holds the partner's accept/decline request for partner=ORACLE referrals and the state of sending it to Oracle. The inbound sync never overwrites it.", alias="oracleCceDecision")
+    oracle_cce_engagement: Optional[OracleCceEngagement] = Field(default=None, description="OracleCceEngagement mirrors the Oracle CCE engagement for partner=ORACLE referrals. Only the inbound sync writes it; client updates never change it.", alias="oracleCceEngagement")
+    oracle_cce_outcome: Optional[OracleCceOutcome] = Field(default=None, description="OracleCceOutcome holds the deal outcome (WON/LOST) reported to Oracle for partner=ORACLE referrals once the linked CRM opportunity closed. The inbound sync never overwrites it.", alias="oracleCceOutcome")
+    oracle_cce_partner_contacts_write: Optional[OracleCcePartnerContactsWrite] = Field(default=None, description="OracleCcePartnerContactsWrite is the latest partner sales reps write Suger sent (or is sending) to Oracle for partner=ORACLE referrals, and its state. It is bookkeeping, not an input: clients send the reps they want as info.oracleCceEngagement.contacts, and Suger appends the ones Oracle does not have. The inbound sync never overwrites it.", alias="oracleCcePartnerContactsWrite")
     suger_opportunity: Optional[SugerOpportunity] = Field(default=None, description="SugerOpportunity stores the PRM co-sell opportunity data for partner=SUGER referrals.", alias="sugerOpportunity")
-    __properties: ClassVar[List[str]] = ["aceEngagementInvitation", "aceOpportunity", "aceOpportunityV2", "aceOutboundEngagementInvitations", "createMicrosoftReferralRequest", "gcpOpportunity", "gcpOpportunityV2", "microsoftReferralSet", "sugerOpportunity"]
+    __properties: ClassVar[List[str]] = ["aceEngagementInvitation", "aceOpportunity", "aceOpportunityV2", "aceOutboundEngagementInvitations", "createMicrosoftReferralRequest", "gcpOpportunity", "gcpOpportunityV2", "microsoftReferralSet", "oracleCceCommercialLinesWrite", "oracleCceCreate", "oracleCceDecision", "oracleCceEngagement", "oracleCceOutcome", "oracleCcePartnerContactsWrite", "sugerOpportunity"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -113,6 +125,24 @@ class ReferralInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of microsoft_referral_set
         if self.microsoft_referral_set:
             _dict['microsoftReferralSet'] = self.microsoft_referral_set.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of oracle_cce_commercial_lines_write
+        if self.oracle_cce_commercial_lines_write:
+            _dict['oracleCceCommercialLinesWrite'] = self.oracle_cce_commercial_lines_write.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of oracle_cce_create
+        if self.oracle_cce_create:
+            _dict['oracleCceCreate'] = self.oracle_cce_create.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of oracle_cce_decision
+        if self.oracle_cce_decision:
+            _dict['oracleCceDecision'] = self.oracle_cce_decision.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of oracle_cce_engagement
+        if self.oracle_cce_engagement:
+            _dict['oracleCceEngagement'] = self.oracle_cce_engagement.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of oracle_cce_outcome
+        if self.oracle_cce_outcome:
+            _dict['oracleCceOutcome'] = self.oracle_cce_outcome.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of oracle_cce_partner_contacts_write
+        if self.oracle_cce_partner_contacts_write:
+            _dict['oracleCcePartnerContactsWrite'] = self.oracle_cce_partner_contacts_write.to_dict()
         # override the default output from pydantic by calling `to_dict()` of suger_opportunity
         if self.suger_opportunity:
             _dict['sugerOpportunity'] = self.suger_opportunity.to_dict()
@@ -136,6 +166,12 @@ class ReferralInfo(BaseModel):
             "gcpOpportunity": GCPOpportunity.from_dict(obj["gcpOpportunity"]) if obj.get("gcpOpportunity") is not None else None,
             "gcpOpportunityV2": TypesOpportunity.from_dict(obj["gcpOpportunityV2"]) if obj.get("gcpOpportunityV2") is not None else None,
             "microsoftReferralSet": MicrosoftReferralSet.from_dict(obj["microsoftReferralSet"]) if obj.get("microsoftReferralSet") is not None else None,
+            "oracleCceCommercialLinesWrite": OracleCceCommercialLinesWrite.from_dict(obj["oracleCceCommercialLinesWrite"]) if obj.get("oracleCceCommercialLinesWrite") is not None else None,
+            "oracleCceCreate": OracleCceCreate.from_dict(obj["oracleCceCreate"]) if obj.get("oracleCceCreate") is not None else None,
+            "oracleCceDecision": OracleCceDecision.from_dict(obj["oracleCceDecision"]) if obj.get("oracleCceDecision") is not None else None,
+            "oracleCceEngagement": OracleCceEngagement.from_dict(obj["oracleCceEngagement"]) if obj.get("oracleCceEngagement") is not None else None,
+            "oracleCceOutcome": OracleCceOutcome.from_dict(obj["oracleCceOutcome"]) if obj.get("oracleCceOutcome") is not None else None,
+            "oracleCcePartnerContactsWrite": OracleCcePartnerContactsWrite.from_dict(obj["oracleCcePartnerContactsWrite"]) if obj.get("oracleCcePartnerContactsWrite") is not None else None,
             "sugerOpportunity": SugerOpportunity.from_dict(obj["sugerOpportunity"]) if obj.get("sugerOpportunity") is not None else None
         })
         return _obj

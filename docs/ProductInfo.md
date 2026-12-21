@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **aws_professional_services_product** | [**AwsProduct**](AwsProduct.md) |  | [optional] 
 **aws_purchase_constraints** | [**AwsMarketplacePurchaseConstraints**](AwsMarketplacePurchaseConstraints.md) |  | [optional] 
 **aws_saas_product** | [**AwsProduct**](AwsProduct.md) |  | [optional] 
+**aws_service_integrated_product** | [**AwsProduct**](AwsProduct.md) | AwsServiceIntegratedProduct holds a listing of the AWS Marketplace Product@1.0 entity (\&quot;products integrated with AWS services\&quot;: ECR Public, RTB Fabric, SSE Connect, DaaS). Only ECR Public listings get ProductType_SERVICE_INTEGRATED; the other delivery kinds are stored with ProductType_UNKNOWN. | [optional] 
 **aws_sns_subscriptions** | [**List[AwsSnsSubscription]**](AwsSnsSubscription.md) |  | [optional] 
 **azure_product** | [**AzureProduct**](AzureProduct.md) |  | [optional] 
 **azure_product_resource** | [**AzureMarketplaceProductResource**](AzureMarketplaceProductResource.md) |  | [optional] 

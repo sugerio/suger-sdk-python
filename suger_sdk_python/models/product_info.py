@@ -49,6 +49,7 @@ class ProductInfo(BaseModel):
     aws_professional_services_product: Optional[AwsProduct] = Field(default=None, alias="awsProfessionalServicesProduct")
     aws_purchase_constraints: Optional[AwsMarketplacePurchaseConstraints] = Field(default=None, alias="awsPurchaseConstraints")
     aws_saas_product: Optional[AwsProduct] = Field(default=None, alias="awsSaasProduct")
+    aws_service_integrated_product: Optional[AwsProduct] = Field(default=None, description="AwsServiceIntegratedProduct holds a listing of the AWS Marketplace Product@1.0 entity (\"products integrated with AWS services\": ECR Public, RTB Fabric, SSE Connect, DaaS). Only ECR Public listings get ProductType_SERVICE_INTEGRATED; the other delivery kinds are stored with ProductType_UNKNOWN.", alias="awsServiceIntegratedProduct")
     aws_sns_subscriptions: Optional[List[AwsSnsSubscription]] = Field(default=None, alias="awsSnsSubscriptions")
     azure_product: Optional[AzureProduct] = Field(default=None, alias="azureProduct")
     azure_product_resource: Optional[AzureMarketplaceProductResource] = Field(default=None, alias="azureProductResource")
@@ -65,7 +66,7 @@ class ProductInfo(BaseModel):
     seller_notes: Optional[StrictStr] = Field(default=None, alias="sellerNotes")
     snowflake_product: Optional[SnowflakeMarketplaceProduct] = Field(default=None, alias="snowflakeProduct")
     stripe_product: Optional[StripeProduct] = Field(default=None, alias="stripeProduct")
-    __properties: ClassVar[List[str]] = ["alibabaProduct", "attributes", "awsAmiProduct", "awsContainerProduct", "awsMachineLearningProduct", "awsProfessionalServicesProduct", "awsPurchaseConstraints", "awsSaasProduct", "awsSnsSubscriptions", "azureProduct", "azureProductResource", "commits", "companyID", "currency", "dimensions", "eulaType", "eulaUrl", "gcpProduct", "oracleProduct", "pendingSubmission", "refundCancellationPolicy", "sellerNotes", "snowflakeProduct", "stripeProduct"]
+    __properties: ClassVar[List[str]] = ["alibabaProduct", "attributes", "awsAmiProduct", "awsContainerProduct", "awsMachineLearningProduct", "awsProfessionalServicesProduct", "awsPurchaseConstraints", "awsSaasProduct", "awsServiceIntegratedProduct", "awsSnsSubscriptions", "azureProduct", "azureProductResource", "commits", "companyID", "currency", "dimensions", "eulaType", "eulaUrl", "gcpProduct", "oracleProduct", "pendingSubmission", "refundCancellationPolicy", "sellerNotes", "snowflakeProduct", "stripeProduct"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -127,6 +128,9 @@ class ProductInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of aws_saas_product
         if self.aws_saas_product:
             _dict['awsSaasProduct'] = self.aws_saas_product.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of aws_service_integrated_product
+        if self.aws_service_integrated_product:
+            _dict['awsServiceIntegratedProduct'] = self.aws_service_integrated_product.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in aws_sns_subscriptions (list)
         _items = []
         if self.aws_sns_subscriptions:
@@ -189,6 +193,7 @@ class ProductInfo(BaseModel):
             "awsProfessionalServicesProduct": AwsProduct.from_dict(obj["awsProfessionalServicesProduct"]) if obj.get("awsProfessionalServicesProduct") is not None else None,
             "awsPurchaseConstraints": AwsMarketplacePurchaseConstraints.from_dict(obj["awsPurchaseConstraints"]) if obj.get("awsPurchaseConstraints") is not None else None,
             "awsSaasProduct": AwsProduct.from_dict(obj["awsSaasProduct"]) if obj.get("awsSaasProduct") is not None else None,
+            "awsServiceIntegratedProduct": AwsProduct.from_dict(obj["awsServiceIntegratedProduct"]) if obj.get("awsServiceIntegratedProduct") is not None else None,
             "awsSnsSubscriptions": [AwsSnsSubscription.from_dict(_item) for _item in obj["awsSnsSubscriptions"]] if obj.get("awsSnsSubscriptions") is not None else None,
             "azureProduct": AzureProduct.from_dict(obj["azureProduct"]) if obj.get("azureProduct") is not None else None,
             "azureProductResource": AzureMarketplaceProductResource.from_dict(obj["azureProductResource"]) if obj.get("azureProductResource") is not None else None,

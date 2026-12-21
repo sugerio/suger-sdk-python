@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**buyer_additional_contacts** | [**List[OracleContact]**](OracleContact.md) | BuyerAdditionalContacts are the buyer&#39;s other contacts (buyerInformation.additionalContacts). | [optional] 
 **buyer_company_name** | **str** | BuyerCompanyName is the buyer&#39;s company name (buyerInformation.companyName). | [optional] 
 **buyer_primary_contact** | [**OracleContact**](OracleContact.md) | BuyerPrimaryContact is the buyer&#39;s primary contact (buyerInformation.primaryContact). | [optional] 
 **buyer_tenancy_ocid** | **str** | BuyerTenancyOCID is the buyer&#39;s tenancy OCID (Offer.buyerCompartmentId), the dedup key for the buyer record. | [optional] 
@@ -18,6 +19,7 @@ Name | Type | Description | Notes
 **pricing** | [**OracleOfferPricing**](OracleOfferPricing.md) | Pricing carries the offer&#39;s currency, total amount, and billing cycle. | [optional] 
 **resolved_product_ids** | **List[str]** | ResolvedProductIDs are the Suger product IDs of all bundle listings that resolved to a synced product, so the full product set of a multi-listing deal stays queryable. The offer&#39;s primary ProductID is the first of these. | [optional] 
 **resource_bundles** | [**List[OracleOfferResourceBundle]**](OracleOfferResourceBundle.md) | ResourceBundles are the offer&#39;s resource bundles, preserved verbatim. A multi-listing deal stays one offer record with the full bundle list. | [optional] 
+**seller_additional_contacts** | [**List[OracleContact]**](OracleContact.md) | SellerAdditionalContacts are the seller&#39;s other contacts (sellerInformation.additionalContacts). | [optional] 
 **seller_primary_contact** | [**OracleContact**](OracleContact.md) | SellerPrimaryContact is the seller&#39;s primary contact (sellerInformation.primaryContact). | [optional] 
 **seller_tenancy_ocid** | **str** | SellerTenancyOCID is the seller&#39;s tenancy OCID (Offer.sellerCompartmentId). | [optional] 
 **subscription_id** | **str** | SubscriptionID is the buyer&#39;s Universal Credits subscription reference. Reserved — empty in this engine; populated when billing scope lands. | [optional] 

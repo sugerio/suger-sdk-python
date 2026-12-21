@@ -60,7 +60,7 @@ class OfferSetApi:
     ) -> CreateOfferSetParams:
         """Create offer set
 
-        Create a new offer set under the given organization.
+        Create an offer set: 2 to 15 private offers created together, at most one per product. All products must have the same partner, service and partner account, and on AWS every offer must list the same buyerAwsAccountIds. info.buyerNotes is required (at most 1000 bytes), metaInfo.internalNote is at most 1000 bytes, and each offer is validated as in CreateOffer and takes the offer set's expireTime. The offer set is saved as DRAFT with its offers; for AWS, creating and releasing it in AWS Marketplace then runs in the background. Returns the offer set with the created offers.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -134,7 +134,7 @@ class OfferSetApi:
     ) -> ApiResponse[CreateOfferSetParams]:
         """Create offer set
 
-        Create a new offer set under the given organization.
+        Create an offer set: 2 to 15 private offers created together, at most one per product. All products must have the same partner, service and partner account, and on AWS every offer must list the same buyerAwsAccountIds. info.buyerNotes is required (at most 1000 bytes), metaInfo.internalNote is at most 1000 bytes, and each offer is validated as in CreateOffer and takes the offer set's expireTime. The offer set is saved as DRAFT with its offers; for AWS, creating and releasing it in AWS Marketplace then runs in the background. Returns the offer set with the created offers.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -208,7 +208,7 @@ class OfferSetApi:
     ) -> RESTResponseType:
         """Create offer set
 
-        Create a new offer set under the given organization.
+        Create an offer set: 2 to 15 private offers created together, at most one per product. All products must have the same partner, service and partner account, and on AWS every offer must list the same buyerAwsAccountIds. info.buyerNotes is required (at most 1000 bytes), metaInfo.internalNote is at most 1000 bytes, and each offer is validated as in CreateOffer and takes the offer set's expireTime. The offer set is saved as DRAFT with its offers; for AWS, creating and releasing it in AWS Marketplace then runs in the background. Returns the offer set with the created offers.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -358,7 +358,7 @@ class OfferSetApi:
     ) -> CreateOfferSetParams:
         """Get offer set
 
-        Get the offer set by the given offer set ID.
+        Get the offer set by the given offer set ID, with its offers. An offer that cannot be read is left out of offers.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -433,7 +433,7 @@ class OfferSetApi:
     ) -> ApiResponse[CreateOfferSetParams]:
         """Get offer set
 
-        Get the offer set by the given offer set ID.
+        Get the offer set by the given offer set ID, with its offers. An offer that cannot be read is left out of offers.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -508,7 +508,7 @@ class OfferSetApi:
     ) -> RESTResponseType:
         """Get offer set
 
-        Get the offer set by the given offer set ID.
+        Get the offer set by the given offer set ID, with its offers. An offer that cannot be read is left out of offers.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -630,10 +630,10 @@ class OfferSetApi:
     def list_offer_sets(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
-        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., (= status 'ACTIVE')); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name'). Unless creation_time is one of them, creation_time descending is added as the last sort key.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -653,13 +653,13 @@ class OfferSetApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param q: LISP-style filter expression (e.g., '(= status \\
+        :param q: LISP-style filter expression (e.g., (= status 'ACTIVE')); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500
         :type q: str
-        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
+        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name'). Unless creation_time is one of them, creation_time descending is added as the last sort key.
         :type s: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -715,10 +715,10 @@ class OfferSetApi:
     def list_offer_sets_with_http_info(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
-        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., (= status 'ACTIVE')); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name'). Unless creation_time is one of them, creation_time descending is added as the last sort key.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -738,13 +738,13 @@ class OfferSetApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param q: LISP-style filter expression (e.g., '(= status \\
+        :param q: LISP-style filter expression (e.g., (= status 'ACTIVE')); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500
         :type q: str
-        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
+        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name'). Unless creation_time is one of them, creation_time descending is added as the last sort key.
         :type s: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -800,10 +800,10 @@ class OfferSetApi:
     def list_offer_sets_without_preload_content(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
-        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., (= status 'ACTIVE')); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500")] = None,
+        s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name'). Unless creation_time is one of them, creation_time descending is added as the last sort key.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -823,13 +823,13 @@ class OfferSetApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param q: LISP-style filter expression (e.g., '(= status \\
+        :param q: LISP-style filter expression (e.g., (= status 'ACTIVE')); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500
         :type q: str
-        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
+        :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name'). Unless creation_time is one of them, creation_time descending is added as the last sort key.
         :type s: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

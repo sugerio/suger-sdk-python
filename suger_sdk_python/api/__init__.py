@@ -3,6 +3,7 @@
 # import apis into api package
 from suger_sdk_python.api.api_api import APIApi
 from suger_sdk_python.api.auditing_api import AuditingApi
+from suger_sdk_python.api.billing_api import BillingApi
 from suger_sdk_python.api.buyer_api import BuyerApi
 from suger_sdk_python.api.contact_api import ContactApi
 from suger_sdk_python.api.cosell_api import CosellApi

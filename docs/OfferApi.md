@@ -875,7 +875,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_offers**
-> List[WorkloadOffer] list_offers(org_id, status=status, partner=partner, offer_type=offer_type, product_id=product_id, buyer_id=buyer_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, dynamics365_opportunity_id=dynamics365_opportunity_id, contact_id=contact_id, channel_type=channel_type, pricing_type=pricing_type, product_type=product_type, limit=limit, offset=offset)
+> List[WorkloadOffer] list_offers(org_id, status=status, partner=partner, offer_type=offer_type, product_id=product_id, buyer_id=buyer_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, contact_id=contact_id, limit=limit, offset=offset, dynamics365_opportunity_id=dynamics365_opportunity_id, channel_type=channel_type, pricing_type=pricing_type, product_type=product_type)
 
 list offers
 
@@ -920,17 +920,17 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     buyer_id = 'buyer_id_example' # str | filter by buyerId (optional)
     hubspot_deal_id = 'hubspot_deal_id_example' # str | filter by hubspot Deal ID (optional)
     salesforce_opportunity_id = 'salesforce_opportunity_id_example' # str | filter by salesforce Opportunity ID (optional)
-    dynamics365_opportunity_id = 'dynamics365_opportunity_id_example' # str | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
     contact_id = 'contact_id_example' # str | filter by contactId (optional)
+    limit = 56 # int | List pagination size, default 1000, max value is 1000 (optional)
+    offset = 56 # int | List pagination offset, default 0 (optional)
+    dynamics365_opportunity_id = 'dynamics365_opportunity_id_example' # str | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
     channel_type = 'channel_type_example' # str | filter by channelType (DIRECT, RESALE) (optional)
     pricing_type = 'pricing_type_example' # str | filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.) (optional)
     product_type = 'product_type_example' # str | filter by productType (AMI, SAAS, CONTAINER, etc.) (optional)
-    limit = 56 # int | List pagination size, default 1000, max value is 1000 (optional)
-    offset = 56 # int | List pagination offset, default 0 (optional)
 
     try:
         # list offers
-        api_response = api_instance.list_offers(org_id, status=status, partner=partner, offer_type=offer_type, product_id=product_id, buyer_id=buyer_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, dynamics365_opportunity_id=dynamics365_opportunity_id, contact_id=contact_id, channel_type=channel_type, pricing_type=pricing_type, product_type=product_type, limit=limit, offset=offset)
+        api_response = api_instance.list_offers(org_id, status=status, partner=partner, offer_type=offer_type, product_id=product_id, buyer_id=buyer_id, hubspot_deal_id=hubspot_deal_id, salesforce_opportunity_id=salesforce_opportunity_id, contact_id=contact_id, limit=limit, offset=offset, dynamics365_opportunity_id=dynamics365_opportunity_id, channel_type=channel_type, pricing_type=pricing_type, product_type=product_type)
         print("The response of OfferApi->list_offers:\n")
         pprint(api_response)
     except Exception as e:
@@ -952,13 +952,13 @@ Name | Type | Description  | Notes
  **buyer_id** | **str**| filter by buyerId | [optional] 
  **hubspot_deal_id** | **str**| filter by hubspot Deal ID | [optional] 
  **salesforce_opportunity_id** | **str**| filter by salesforce Opportunity ID | [optional] 
- **dynamics365_opportunity_id** | **str**| filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | [optional] 
  **contact_id** | **str**| filter by contactId | [optional] 
+ **limit** | **int**| List pagination size, default 1000, max value is 1000 | [optional] 
+ **offset** | **int**| List pagination offset, default 0 | [optional] 
+ **dynamics365_opportunity_id** | **str**| filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | [optional] 
  **channel_type** | **str**| filter by channelType (DIRECT, RESALE) | [optional] 
  **pricing_type** | **str**| filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.) | [optional] 
  **product_type** | **str**| filter by productType (AMI, SAAS, CONTAINER, etc.) | [optional] 
- **limit** | **int**| List pagination size, default 1000, max value is 1000 | [optional] 
- **offset** | **int**| List pagination offset, default 0 | [optional] 
 
 ### Return type
 
@@ -985,7 +985,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **query_offers**
-> CrudListBaseResponseOrmWorkloadOffer query_offers(org_id, page_size=page_size, page_number=page_number, fields=fields, q=q, s=s, search=search)
+> CrudListBaseResponseOrmWorkloadOffer query_offers(org_id, page_size=page_size, page_number=page_number, q=q, s=s, fields=fields, search=search)
 
 query offers
 
@@ -1023,16 +1023,16 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = suger_sdk_python.OfferApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
-    page_size = 56 # int | Number of items per page (default 20, max 1000) (optional)
+    page_size = 56 # int | Number of items per page (default 10, max 1000) (optional)
     page_number = 56 # int | Page number (default 1) (optional)
-    fields = 'fields_example' # str | Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId'). (optional)
     q = 'q_example' # str | LISP-style filter expression (e.g., '(= status \\ (optional)
     s = 's_example' # str | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name') (optional)
+    fields = 'fields_example' # str | Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId'). (optional)
     search = 'search_example' # str | Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort. (optional)
 
     try:
         # query offers
-        api_response = api_instance.query_offers(org_id, page_size=page_size, page_number=page_number, fields=fields, q=q, s=s, search=search)
+        api_response = api_instance.query_offers(org_id, page_size=page_size, page_number=page_number, q=q, s=s, fields=fields, search=search)
         print("The response of OfferApi->query_offers:\n")
         pprint(api_response)
     except Exception as e:
@@ -1047,11 +1047,11 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**| Organization ID | 
- **page_size** | **int**| Number of items per page (default 20, max 1000) | [optional] 
+ **page_size** | **int**| Number of items per page (default 10, max 1000) | [optional] 
  **page_number** | **int**| Page number (default 1) | [optional] 
- **fields** | **str**| Comma-separated fields to return (e.g., &#39;id,name,status&#39;). Dot notation supported for JSONB paths (e.g., &#39;info.awsResaleAuthorizationId&#39;). | [optional] 
  **q** | **str**| LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | [optional] 
  **s** | **str**| Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,name:asc&#39; or &#39;-creation_time,name&#39;) | [optional] 
+ **fields** | **str**| Comma-separated fields to return (e.g., &#39;id,name,status&#39;). Dot notation supported for JSONB paths (e.g., &#39;info.awsResaleAuthorizationId&#39;). | [optional] 
  **search** | **str**| Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort. | [optional] 
 
 ### Return type

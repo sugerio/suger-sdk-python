@@ -19,6 +19,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
+from suger_sdk_python.models.list_revenue_records_response import ListRevenueRecordsResponse
 from suger_sdk_python.models.list_usage_metering_daily_records_response import ListUsageMeteringDailyRecordsResponse
 from suger_sdk_python.models.revenue_record import RevenueRecord
 
@@ -48,9 +49,9 @@ class ReportApi:
         product_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given product ID")] = None,
         buyer_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given buyer ID")] = None,
         entitlement_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given entitlement ID")] = None,
-        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -78,12 +79,12 @@ class ReportApi:
         :type buyer_id: str
         :param entitlement_id: Filter daily revenue records by the given entitlement ID
         :type entitlement_id: str
-        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
-        :type currency: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
         :type start_date: str
         :param end_date: end date (UTC) in YYYY-MM-DD format, default is today
         :type end_date: str
+        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
+        :type currency: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -112,9 +113,9 @@ class ReportApi:
             product_id=product_id,
             buyer_id=buyer_id,
             entitlement_id=entitlement_id,
-            currency=currency,
             start_date=start_date,
             end_date=end_date,
+            currency=currency,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -145,9 +146,9 @@ class ReportApi:
         product_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given product ID")] = None,
         buyer_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given buyer ID")] = None,
         entitlement_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given entitlement ID")] = None,
-        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -175,12 +176,12 @@ class ReportApi:
         :type buyer_id: str
         :param entitlement_id: Filter daily revenue records by the given entitlement ID
         :type entitlement_id: str
-        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
-        :type currency: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
         :type start_date: str
         :param end_date: end date (UTC) in YYYY-MM-DD format, default is today
         :type end_date: str
+        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
+        :type currency: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -209,9 +210,9 @@ class ReportApi:
             product_id=product_id,
             buyer_id=buyer_id,
             entitlement_id=entitlement_id,
-            currency=currency,
             start_date=start_date,
             end_date=end_date,
+            currency=currency,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -242,9 +243,9 @@ class ReportApi:
         product_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given product ID")] = None,
         buyer_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given buyer ID")] = None,
         entitlement_id: Annotated[Optional[StrictStr], Field(description="Filter daily revenue records by the given entitlement ID")] = None,
-        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
         end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Filter by ISO 4217 currency code; ALL includes every currency")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -272,12 +273,12 @@ class ReportApi:
         :type buyer_id: str
         :param entitlement_id: Filter daily revenue records by the given entitlement ID
         :type entitlement_id: str
-        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
-        :type currency: str
         :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
         :type start_date: str
         :param end_date: end date (UTC) in YYYY-MM-DD format, default is today
         :type end_date: str
+        :param currency: Filter by ISO 4217 currency code; ALL includes every currency
+        :type currency: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -306,9 +307,9 @@ class ReportApi:
             product_id=product_id,
             buyer_id=buyer_id,
             entitlement_id=entitlement_id,
-            currency=currency,
             start_date=start_date,
             end_date=end_date,
+            currency=currency,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -334,9 +335,9 @@ class ReportApi:
         product_id,
         buyer_id,
         entitlement_id,
-        currency,
         start_date,
         end_date,
+        currency,
         _request_auth,
         _content_type,
         _headers,
@@ -377,10 +378,6 @@ class ReportApi:
             
             _query_params.append(('entitlementId', entitlement_id))
             
-        if currency is not None:
-            
-            _query_params.append(('currency', currency))
-            
         if start_date is not None:
             
             _query_params.append(('startDate', start_date))
@@ -388,6 +385,10 @@ class ReportApi:
         if end_date is not None:
             
             _query_params.append(('endDate', end_date))
+            
+        if currency is not None:
+            
+            _query_params.append(('currency', currency))
             
         # process the header parameters
         # process the form parameters
@@ -411,6 +412,407 @@ class ReportApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/org/{orgId}/dailyRevenueRecord',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def list_revenue_records(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        partner: Annotated[StrictStr, Field(description="Cloud Partner")],
+        product_id: Annotated[Optional[StrictStr], Field(description="Filter revenue records by the given product ID")] = None,
+        entitlement_id: Annotated[Optional[StrictStr], Field(description="Filter revenue records by the given entitlement ID")] = None,
+        buyer_id: Annotated[Optional[StrictStr], Field(description="Filter revenue records by the given buyer ID")] = None,
+        start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
+        end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
+        offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ListRevenueRecordsResponse:
+        """list revenue records
+
+        list the revenue records for the given organization, product, entitlement, or buyer. The date range spans at most 731 days.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param partner: Cloud Partner (required)
+        :type partner: str
+        :param product_id: Filter revenue records by the given product ID
+        :type product_id: str
+        :param entitlement_id: Filter revenue records by the given entitlement ID
+        :type entitlement_id: str
+        :param buyer_id: Filter revenue records by the given buyer ID
+        :type buyer_id: str
+        :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
+        :type start_date: str
+        :param end_date: end date (UTC) in YYYY-MM-DD format, default is today
+        :type end_date: str
+        :param limit: List pagination size, default 1000, max value is 1000
+        :type limit: int
+        :param offset: List pagination offset, default 0
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_revenue_records_serialize(
+            org_id=org_id,
+            partner=partner,
+            product_id=product_id,
+            entitlement_id=entitlement_id,
+            buyer_id=buyer_id,
+            start_date=start_date,
+            end_date=end_date,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListRevenueRecordsResponse",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def list_revenue_records_with_http_info(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        partner: Annotated[StrictStr, Field(description="Cloud Partner")],
+        product_id: Annotated[Optional[StrictStr], Field(description="Filter revenue records by the given product ID")] = None,
+        entitlement_id: Annotated[Optional[StrictStr], Field(description="Filter revenue records by the given entitlement ID")] = None,
+        buyer_id: Annotated[Optional[StrictStr], Field(description="Filter revenue records by the given buyer ID")] = None,
+        start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
+        end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
+        offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ListRevenueRecordsResponse]:
+        """list revenue records
+
+        list the revenue records for the given organization, product, entitlement, or buyer. The date range spans at most 731 days.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param partner: Cloud Partner (required)
+        :type partner: str
+        :param product_id: Filter revenue records by the given product ID
+        :type product_id: str
+        :param entitlement_id: Filter revenue records by the given entitlement ID
+        :type entitlement_id: str
+        :param buyer_id: Filter revenue records by the given buyer ID
+        :type buyer_id: str
+        :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
+        :type start_date: str
+        :param end_date: end date (UTC) in YYYY-MM-DD format, default is today
+        :type end_date: str
+        :param limit: List pagination size, default 1000, max value is 1000
+        :type limit: int
+        :param offset: List pagination offset, default 0
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_revenue_records_serialize(
+            org_id=org_id,
+            partner=partner,
+            product_id=product_id,
+            entitlement_id=entitlement_id,
+            buyer_id=buyer_id,
+            start_date=start_date,
+            end_date=end_date,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListRevenueRecordsResponse",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def list_revenue_records_without_preload_content(
+        self,
+        org_id: Annotated[StrictStr, Field(description="Organization ID")],
+        partner: Annotated[StrictStr, Field(description="Cloud Partner")],
+        product_id: Annotated[Optional[StrictStr], Field(description="Filter revenue records by the given product ID")] = None,
+        entitlement_id: Annotated[Optional[StrictStr], Field(description="Filter revenue records by the given entitlement ID")] = None,
+        buyer_id: Annotated[Optional[StrictStr], Field(description="Filter revenue records by the given buyer ID")] = None,
+        start_date: Annotated[Optional[StrictStr], Field(description="start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate")] = None,
+        end_date: Annotated[Optional[StrictStr], Field(description="end date (UTC) in YYYY-MM-DD format, default is today")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
+        offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """list revenue records
+
+        list the revenue records for the given organization, product, entitlement, or buyer. The date range spans at most 731 days.
+
+        :param org_id: Organization ID (required)
+        :type org_id: str
+        :param partner: Cloud Partner (required)
+        :type partner: str
+        :param product_id: Filter revenue records by the given product ID
+        :type product_id: str
+        :param entitlement_id: Filter revenue records by the given entitlement ID
+        :type entitlement_id: str
+        :param buyer_id: Filter revenue records by the given buyer ID
+        :type buyer_id: str
+        :param start_date: start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
+        :type start_date: str
+        :param end_date: end date (UTC) in YYYY-MM-DD format, default is today
+        :type end_date: str
+        :param limit: List pagination size, default 1000, max value is 1000
+        :type limit: int
+        :param offset: List pagination offset, default 0
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_revenue_records_serialize(
+            org_id=org_id,
+            partner=partner,
+            product_id=product_id,
+            entitlement_id=entitlement_id,
+            buyer_id=buyer_id,
+            start_date=start_date,
+            end_date=end_date,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListRevenueRecordsResponse",
+            '400': "str",
+            '500': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_revenue_records_serialize(
+        self,
+        org_id,
+        partner,
+        product_id,
+        entitlement_id,
+        buyer_id,
+        start_date,
+        end_date,
+        limit,
+        offset,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if partner is not None:
+            _path_params['partner'] = partner
+        # process the query parameters
+        if product_id is not None:
+            
+            _query_params.append(('productId', product_id))
+            
+        if entitlement_id is not None:
+            
+            _query_params.append(('entitlementId', entitlement_id))
+            
+        if buyer_id is not None:
+            
+            _query_params.append(('buyerId', buyer_id))
+            
+        if start_date is not None:
+            
+            _query_params.append(('startDate', start_date))
+            
+        if end_date is not None:
+            
+            _query_params.append(('endDate', end_date))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/org/{orgId}/partner/{partner}/revenueRecord',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

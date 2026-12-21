@@ -6,8 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **eula_uri** | **str** |  | [optional] 
-**inline_eula** | **object** | TODO: need to define the type | [optional] 
-**standard_eula** | **object** | TODO: need to define the type | [optional] 
+**inline_eula** | **object** | The inline EULA, untyped, as GCP returns it. | [optional] 
+**standard_eula** | **object** | The standard EULA, untyped, as GCP returns it. | [optional] 
 
 ## Example
 

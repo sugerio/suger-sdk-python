@@ -50,6 +50,7 @@ class OfferType(str, Enum):
     OfferType_SAAS = 'SAAS'
     OfferType_SUBSCRIPTION = 'SUBSCRIPTION'
     OfferType_MACHINE_LEARNING = 'MACHINE_LEARNING'
+    OfferType_SERVICE_INTEGRATED = 'SERVICE_INTEGRATED'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

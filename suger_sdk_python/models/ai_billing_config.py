@@ -33,9 +33,8 @@ class AIBillingConfig(BaseModel):
     disabled_at: Optional[datetime] = Field(default=None, description="When AI usage was disabled, if applicable.", alias="disabledAt")
     disabled_reason: Optional[AIBillingDisabledReason] = Field(default=None, description="Reason for AI usage being disabled, if applicable. Valid values: SPENDING_CAP_REACHED, MANUAL, PAYMENT_OVERDUE", alias="disabledReason")
     enabled: Optional[StrictBool] = Field(default=None, description="Whether AI usage billing is enabled for this organization. Default is true. Set to false to disable AI features.")
-    monthly_credit_cents: Optional[StrictInt] = Field(default=None, description="Monthly credit in cents. Default is 10000 ($100). Set to 0 for no credit, or a custom value for VIP customers.", alias="monthlyCreditCents")
-    monthly_spending_cap_cents: Optional[StrictInt] = Field(default=None, description="Monthly spending cap in cents. Default is 50000 ($500). Set to nil for unlimited spending.", alias="monthlySpendingCapCents")
-    __properties: ClassVar[List[str]] = ["billingEmail", "disabledAt", "disabledReason", "enabled", "monthlyCreditCents", "monthlySpendingCapCents"]
+    monthly_spending_cap_cents: Optional[StrictInt] = Field(default=None, description="Monthly spending cap in cents. Default is 30000 ($300). Set to nil for unlimited spending.", alias="monthlySpendingCapCents")
+    __properties: ClassVar[List[str]] = ["billingEmail", "disabledAt", "disabledReason", "enabled", "monthlySpendingCapCents"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,7 +91,6 @@ class AIBillingConfig(BaseModel):
             "disabledAt": obj.get("disabledAt"),
             "disabledReason": obj.get("disabledReason"),
             "enabled": obj.get("enabled"),
-            "monthlyCreditCents": obj.get("monthlyCreditCents"),
             "monthlySpendingCapCents": obj.get("monthlySpendingCapCents")
         })
         return _obj

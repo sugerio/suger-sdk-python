@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **targeting** | [**AwsProductTargeting**](AwsProductTargeting.md) | Targeting is the allowlist of a Limited-visibility product: the buyer AWS accounts that can view and subscribe to it before it goes Public. Read from DescribeEntity; written with UpdateTargeting. | [optional] 
 **versions** | [**List[AwsProductVersion]**](AwsProductVersion.md) |  | [optional] 
 **data_feed_product_id** | **str** | The product Id in AWS Marketplace Data Feed Service. | [optional] 
+**delivery_option_type** | **str** | Set by the sync, only under ProductInfo.AwsServiceIntegratedProduct (Product@1.0): the first non-empty Versions[].DeliveryOptions[].Type (e.g. \&quot;ecr-public-premium\&quot;) and that option&#39;s usage instructions. Stored flat so clients read them without re-implementing the document&#39;s nesting rules. | [optional] 
+**delivery_option_usage_instructions** | **str** |  | [optional] 
 **listing_id** | **str** | The listing ID in AWS Marketplace. | [optional] 
 **product_id** | **str** | AWS Product ID | [optional] 
 

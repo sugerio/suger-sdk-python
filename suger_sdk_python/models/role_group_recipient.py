@@ -28,8 +28,8 @@ class RoleGroupRecipient(BaseModel):
     """
     RoleGroupRecipient
     """ # noqa: E501
-    label: Optional[StrictStr] = Field(default=None, description="FE-supplied display label")
-    role: Optional[UserRole] = Field(default=None, description="ADMIN | EDITOR (Deploy 1)")
+    label: Optional[StrictStr] = Field(default=None, description="display label supplied by the client")
+    role: Optional[UserRole] = Field(default=None, description="ADMIN | EDITOR")
     __properties: ClassVar[List[str]] = ["label", "role"]
 
     model_config = ConfigDict(

@@ -33,7 +33,7 @@ class SupportTicketComment(BaseModel):
     comment_text: Optional[StrictStr] = Field(default=None, description="When creating a new comment, only CommentText is required.")
     creator: Optional[SupportTicketUser] = Field(default=None, description="who created the comment")
     var_date: Optional[StrictStr] = Field(default=None, alias="date")
-    edited: Optional[StrictBool] = Field(default=None, description="Edited is set when the comment was changed after it was posted (GitHub's updated_at is after its created_at). Response-only; comments are never stored on our side.")
+    edited: Optional[StrictBool] = Field(default=None, description="Edited is set when the comment was changed after it was posted. Response-only.")
     id: Optional[StrictStr] = None
     replies: Optional[List[SupportTicketComment]] = Field(default=None, description="Replies holds the threaded replies to this comment, oldest first.")
     __properties: ClassVar[List[str]] = ["comment", "comment_text", "creator", "date", "edited", "id", "replies"]

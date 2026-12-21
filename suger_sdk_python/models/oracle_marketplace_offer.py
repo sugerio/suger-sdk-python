@@ -31,6 +31,7 @@ class OracleMarketplaceOffer(BaseModel):
     """
     OracleMarketplaceOffer
     """ # noqa: E501
+    buyer_additional_contacts: Optional[List[OracleContact]] = Field(default=None, description="BuyerAdditionalContacts are the buyer's other contacts (buyerInformation.additionalContacts).", alias="buyerAdditionalContacts")
     buyer_company_name: Optional[StrictStr] = Field(default=None, description="BuyerCompanyName is the buyer's company name (buyerInformation.companyName).", alias="buyerCompanyName")
     buyer_primary_contact: Optional[OracleContact] = Field(default=None, description="BuyerPrimaryContact is the buyer's primary contact (buyerInformation.primaryContact).", alias="buyerPrimaryContact")
     buyer_tenancy_ocid: Optional[StrictStr] = Field(default=None, description="BuyerTenancyOCID is the buyer's tenancy OCID (Offer.buyerCompartmentId), the dedup key for the buyer record.", alias="buyerTenancyOCID")
@@ -44,6 +45,7 @@ class OracleMarketplaceOffer(BaseModel):
     pricing: Optional[OracleOfferPricing] = Field(default=None, description="Pricing carries the offer's currency, total amount, and billing cycle.")
     resolved_product_ids: Optional[List[StrictStr]] = Field(default=None, description="ResolvedProductIDs are the Suger product IDs of all bundle listings that resolved to a synced product, so the full product set of a multi-listing deal stays queryable. The offer's primary ProductID is the first of these.", alias="resolvedProductIDs")
     resource_bundles: Optional[List[OracleOfferResourceBundle]] = Field(default=None, description="ResourceBundles are the offer's resource bundles, preserved verbatim. A multi-listing deal stays one offer record with the full bundle list.", alias="resourceBundles")
+    seller_additional_contacts: Optional[List[OracleContact]] = Field(default=None, description="SellerAdditionalContacts are the seller's other contacts (sellerInformation.additionalContacts).", alias="sellerAdditionalContacts")
     seller_primary_contact: Optional[OracleContact] = Field(default=None, description="SellerPrimaryContact is the seller's primary contact (sellerInformation.primaryContact).", alias="sellerPrimaryContact")
     seller_tenancy_ocid: Optional[StrictStr] = Field(default=None, description="SellerTenancyOCID is the seller's tenancy OCID (Offer.sellerCompartmentId).", alias="sellerTenancyOCID")
     subscription_id: Optional[StrictStr] = Field(default=None, description="SubscriptionID is the buyer's Universal Credits subscription reference. Reserved — empty in this engine; populated when billing scope lands.", alias="subscriptionID")
@@ -52,7 +54,7 @@ class OracleMarketplaceOffer(BaseModel):
     time_end_date: Optional[datetime] = Field(default=None, description="TimeEndDate is the requested contract end when the seller picks \"end on a specific date\". Create-time input only: OCI has no end-date field, so it is converted to a day-based Duration relative to TimeStartDate (or to the creation time when billing starts on acceptance). Takes precedence over Duration when both are set. Not populated from Oracle on sync.", alias="timeEndDate")
     time_offer_end: Optional[datetime] = Field(default=None, description="TimeOfferEnd is when the accepted offer ends; nil until accepted.", alias="timeOfferEnd")
     time_start_date: Optional[datetime] = Field(default=None, description="TimeStartDate is when the accepted offer becomes active. Nil means billing starts on acceptance (the field is omitted from the OCI create request).", alias="timeStartDate")
-    __properties: ClassVar[List[str]] = ["buyerCompanyName", "buyerPrimaryContact", "buyerTenancyOCID", "description", "displayName", "duration", "lifecycleDetails", "lifecycleState", "offerID", "offerStatus", "pricing", "resolvedProductIDs", "resourceBundles", "sellerPrimaryContact", "sellerTenancyOCID", "subscriptionID", "timeAcceptBy", "timeAccepted", "timeEndDate", "timeOfferEnd", "timeStartDate"]
+    __properties: ClassVar[List[str]] = ["buyerAdditionalContacts", "buyerCompanyName", "buyerPrimaryContact", "buyerTenancyOCID", "description", "displayName", "duration", "lifecycleDetails", "lifecycleState", "offerID", "offerStatus", "pricing", "resolvedProductIDs", "resourceBundles", "sellerAdditionalContacts", "sellerPrimaryContact", "sellerTenancyOCID", "subscriptionID", "timeAcceptBy", "timeAccepted", "timeEndDate", "timeOfferEnd", "timeStartDate"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,6 +95,13 @@ class OracleMarketplaceOffer(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in buyer_additional_contacts (list)
+        _items = []
+        if self.buyer_additional_contacts:
+            for _item_buyer_additional_contacts in self.buyer_additional_contacts:
+                if _item_buyer_additional_contacts:
+                    _items.append(_item_buyer_additional_contacts.to_dict())
+            _dict['buyerAdditionalContacts'] = _items
         # override the default output from pydantic by calling `to_dict()` of buyer_primary_contact
         if self.buyer_primary_contact:
             _dict['buyerPrimaryContact'] = self.buyer_primary_contact.to_dict()
@@ -106,6 +115,13 @@ class OracleMarketplaceOffer(BaseModel):
                 if _item_resource_bundles:
                     _items.append(_item_resource_bundles.to_dict())
             _dict['resourceBundles'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in seller_additional_contacts (list)
+        _items = []
+        if self.seller_additional_contacts:
+            for _item_seller_additional_contacts in self.seller_additional_contacts:
+                if _item_seller_additional_contacts:
+                    _items.append(_item_seller_additional_contacts.to_dict())
+            _dict['sellerAdditionalContacts'] = _items
         # override the default output from pydantic by calling `to_dict()` of seller_primary_contact
         if self.seller_primary_contact:
             _dict['sellerPrimaryContact'] = self.seller_primary_contact.to_dict()
@@ -121,6 +137,7 @@ class OracleMarketplaceOffer(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "buyerAdditionalContacts": [OracleContact.from_dict(_item) for _item in obj["buyerAdditionalContacts"]] if obj.get("buyerAdditionalContacts") is not None else None,
             "buyerCompanyName": obj.get("buyerCompanyName"),
             "buyerPrimaryContact": OracleContact.from_dict(obj["buyerPrimaryContact"]) if obj.get("buyerPrimaryContact") is not None else None,
             "buyerTenancyOCID": obj.get("buyerTenancyOCID"),
@@ -134,6 +151,7 @@ class OracleMarketplaceOffer(BaseModel):
             "pricing": OracleOfferPricing.from_dict(obj["pricing"]) if obj.get("pricing") is not None else None,
             "resolvedProductIDs": obj.get("resolvedProductIDs"),
             "resourceBundles": [OracleOfferResourceBundle.from_dict(_item) for _item in obj["resourceBundles"]] if obj.get("resourceBundles") is not None else None,
+            "sellerAdditionalContacts": [OracleContact.from_dict(_item) for _item in obj["sellerAdditionalContacts"]] if obj.get("sellerAdditionalContacts") is not None else None,
             "sellerPrimaryContact": OracleContact.from_dict(obj["sellerPrimaryContact"]) if obj.get("sellerPrimaryContact") is not None else None,
             "sellerTenancyOCID": obj.get("sellerTenancyOCID"),
             "subscriptionID": obj.get("subscriptionID"),

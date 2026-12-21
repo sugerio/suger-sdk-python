@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **company_location** | **str** |  | [optional] 
 **company_name** | **str** |  | [optional] 
 **cosell_partner_metrics** | [**CosellPartnerContactMetrics**](CosellPartnerContactMetrics.md) | CosellPartnerMetrics holds computed metrics for partner contacts (AWS PDMs, Azure PMs, GCP contacts). Only populated for contacts with tags containing \&quot;partner\&quot;. | [optional] 
+**country** | **str** | Country is the contact&#39;s direct country. AWS checkout supplies an ISO alpha-3 code. | [optional] 
 **enriched_contact_info** | [**CompanyContact**](CompanyContact.md) | Enriched contact information from enrichment service | [optional] 
 **last_modified_by** | **str** |  | [optional] 
 **partner** | [**Partner**](Partner.md) |  | [optional] 

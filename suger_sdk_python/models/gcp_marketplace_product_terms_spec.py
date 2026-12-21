@@ -28,8 +28,8 @@ class GcpMarketplaceProductTermsSpec(BaseModel):
     GcpMarketplaceProductTermsSpec
     """ # noqa: E501
     eula_uri: Optional[StrictStr] = Field(default=None, alias="eulaUri")
-    inline_eula: Optional[Dict[str, Any]] = Field(default=None, description="TODO: need to define the type", alias="inlineEula")
-    standard_eula: Optional[Dict[str, Any]] = Field(default=None, description="TODO: need to define the type", alias="standardEula")
+    inline_eula: Optional[Dict[str, Any]] = Field(default=None, description="The inline EULA, untyped, as GCP returns it.", alias="inlineEula")
+    standard_eula: Optional[Dict[str, Any]] = Field(default=None, description="The standard EULA, untyped, as GCP returns it.", alias="standardEula")
     __properties: ClassVar[List[str]] = ["eulaUri", "inlineEula", "standardEula"]
 
     model_config = ConfigDict(

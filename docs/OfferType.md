@@ -49,6 +49,8 @@
 
 * `OfferType_MACHINE_LEARNING` (value: `'MACHINE_LEARNING'`)
 
+* `OfferType_SERVICE_INTEGRATED` (value: `'SERVICE_INTEGRATED'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

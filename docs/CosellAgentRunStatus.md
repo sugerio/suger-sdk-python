@@ -23,6 +23,8 @@
 
 * `CosellAgentRunAttemptsReset` (value: `'ATTEMPTS_RESET'`)
 
+* `CosellAgentRunCleared` (value: `'CLEARED'`)
+
 * `CosellAgentRunNeedsNextStep` (value: `'NEEDS_NEXT_STEP'`)
 
 * `CosellAgentRunNeedsContact` (value: `'NEEDS_CONTACT'`)

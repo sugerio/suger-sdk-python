@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **commission_plan_version** | **int** |  | [optional] 
 **commission_type** | **str** | Referral Fee, Reseller Margin, Cosell Split, Finder Fee | [optional] 
 **from_standard_defaults** | **bool** | FromStandardDefaults says the terms were picked by hand from the Standard Defaults (\&quot;Use Standard Defaults\&quot;) when they were first set: no commission plan is recorded for them. A client may set it on the terms a copy first gets; the server keeps the stored value on every later write. | [optional] 
+**last_edited_at** | **datetime** | LastEditedAt and LastEditedBy are the latest change, on this deal, of what the partner is paid or when, made after the terms were first set: once set, the terms are no longer what the record above (the plan and version, or FromStandardDefaults) gave. Both are empty while they still are. The server writes them; values a client sends are ignored, and once set they stay. LastEditedAt is when the change was saved. | [optional] 
+**last_edited_by** | **str** | LastEditedBy names the person who made it: their name, or their email when they have no name. Empty when no person made it (a sync, an automation). | [optional] 
 **max_cap** | **float** | MaxCap is the per-deal commission ceiling, snapshotted from the matching CommissionSetting at terms-agreed time. Pointer so nil (\&quot;no cap\&quot;) distinguishes from an explicit cap of 0. ComputeCommissionValue clamps the computed commission to this value when set. | [optional] 
 **min_deal_value** | **float** | MinDealValue is the per-deal threshold below which no commission is earned, snapshotted from the matching CommissionSetting at terms-agreed time. Pointer so nil (\&quot;no floor\&quot;) distinguishes from an explicit 0. ComputeCommissionValue returns a $0 commission when DealValueAmount is below this floor; the lifecycle still runs so the audit trail records the closed-Won transition. | [optional] 
 **payment_trigger** | **str** | On Close, On Invoice, On Payment, Custom, Not Applicable | [optional] 
@@ -17,7 +19,7 @@ Name | Type | Description | Notes
 **revenue_share_notes** | **str** |  | [optional] 
 **share_amount** | **float** | flat fee, used when model is \&quot;Fixed Amount\&quot; | [optional] 
 **share_currency** | **str** | ISO 4217, paired with ShareAmount | [optional] 
-**share_percentage** | **float** | SharePercentage and ShareAmount drop &#x60;omitempty&#x60; deliberately: 0 is a legitimate persisted value (parties may agree on \&quot;no commission for this deal\&quot;, see the &gt;&#x3D; 0 branches in create_referral_validator.go and update_referral_validator.go). With &#x60;omitempty&#x60; Go&#39;s JSON encoder strips zero values and the frontend can&#39;t tell apart \&quot;saved as 0\&quot; from \&quot;never set\&quot; — the Partner Cut renders as \&quot;--\&quot; instead of $0.00. | [optional] 
+**share_percentage** | **float** | SharePercentage and ShareAmount are always present, zero included: 0 is a legitimate value (parties may agree on \&quot;no commission for this deal\&quot;), so a client can tell \&quot;saved as 0\&quot; from \&quot;never set\&quot;. | [optional] 
 
 ## Example
 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **email** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
-**role** | **str** | Role is a system-set role, not user-editable: \&quot;Partner Manager\&quot; (always the first member), or one of the CRM roles a co-sell field mapping stamps on the people it maps from the org&#39;s CRM (PE-13050: \&quot;Opportunity Owner\&quot;, \&quot;Account Owner\&quot;, \&quot;CSM\&quot;, \&quot;Account Manager\&quot;). One email is one member: a person the CRM names who is already on the team takes the role on their own row, and a person named for several roles holds the first. The CRM sync replaces the holder of a role when the CRM names someone else, and never touches the first member or a member without a CRM role. | [optional] 
+**role** | **str** | Role is a system-set role, not user-editable: \&quot;Partner Manager\&quot; (always the first member), or one of the CRM roles a co-sell field mapping stamps on the people it maps from the org&#39;s CRM (\&quot;Opportunity Owner\&quot;, \&quot;Account Owner\&quot;, \&quot;CSM\&quot;, \&quot;Account Manager\&quot;). One email is one member: a person the CRM names who is already on the team takes the role on their own row, and a person named for several roles holds the first. The CRM sync replaces the holder of a role when the CRM names someone else, and never touches the first member or a member without a CRM role. | [optional] 
 **title** | **str** |  | [optional] 
 
 ## Example

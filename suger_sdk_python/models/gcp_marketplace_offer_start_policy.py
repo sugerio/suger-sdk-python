@@ -30,6 +30,7 @@ class GcpMarketplaceOfferStartPolicy(str, Enum):
     GcpMarketplaceOfferStartPolicy_UNKNOWN = ''
     GcpMarketplaceOfferStartPolicy_IMMEDIATE = 'OFFER_START_POLICY_IMMEDIATE'
     GcpMarketplaceOfferStartPolicy_SCHEDULED = 'OFFER_START_POLICY_SCHEDULED'
+    GcpMarketplaceOfferStartPolicy_UNSPECIFIED = 'OFFER_START_POLICY_UNSPECIFIED'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -21,6 +21,8 @@
 
 * `ProductType_MACHINE_LEARNING` (value: `'MACHINE_LEARNING'`)
 
+* `ProductType_SERVICE_INTEGRATED` (value: `'SERVICE_INTEGRATED'`)
+
 * `ProductType_PER_USER` (value: `'PER_USER'`)
 
 * `ProductType_PROFESSIONAL_SERVICES` (value: `'PROFESSIONAL_SERVICES'`)

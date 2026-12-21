@@ -185,6 +185,8 @@
 
 * `NotificationEventAction_ACCESS_UPDATED` (value: `'ACCESS_UPDATED'`)
 
+* `NotificationEventAction_PENDING_APPROVAL` (value: `'PENDING_APPROVAL'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

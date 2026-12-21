@@ -27,6 +27,7 @@ from suger_sdk_python.models.aws_marketplace_cppo_opportunity_offer_details impo
 from suger_sdk_python.models.aws_marketplace_cppo_opportunity_rule import AwsMarketplaceCppoOpportunityRule
 from suger_sdk_python.models.aws_marketplace_cppo_opportunity_term import AwsMarketplaceCppoOpportunityTerm
 from suger_sdk_python.models.aws_marketplace_pre_existing_agreement import AwsMarketplacePreExistingAgreement
+from suger_sdk_python.models.aws_marketplace_purchase_constraints import AwsMarketplacePurchaseConstraints
 from suger_sdk_python.models.aws_product_dimension import AwsProductDimension
 from typing import Optional, Set
 from typing_extensions import Self
@@ -48,13 +49,14 @@ class AwsMarketplaceCppoOpportunity(BaseModel):
     rules: Optional[List[AwsMarketplaceCppoOpportunityRule]] = Field(default=None, alias="Rules")
     status: Optional[StrictStr] = Field(default=None, alias="Status")
     terms: Optional[List[AwsMarketplaceCppoOpportunityTerm]] = Field(default=None, alias="Terms")
-    discount_type: Optional[AwsMarketplaceCppoDiscountType] = Field(default=None, description="The following fields are not from aws catalog API, only used for cppo_out offer create. They shouldn't be read in other places because they will absent when fetch opportunity from aws catalog API.", alias="discountType")
+    discount_type: Optional[AwsMarketplaceCppoDiscountType] = Field(default=None, description="The following fields are not from the AWS Catalog API and are used only when creating a CPPO_OUT offer. They are absent when the opportunity is fetched from the AWS Catalog API.", alias="discountType")
     maximum_agreement_start_date: Optional[datetime] = Field(default=None, description="Use this field to modify and control the product agreement duration.", alias="maximumAgreementStartDate")
     opportunity_duration_type: Optional[AwsMarketplaceCppoDurationType] = Field(default=None, alias="opportunityDurationType")
     opportunity_id: Optional[StrictStr] = Field(default=None, alias="opportunityId")
     partner_id: Optional[StrictStr] = Field(default=None, alias="partnerId")
-    reseller_role: Optional[StrictStr] = Field(default=None, description="The role of the reseller that receives the authorization: ChannelPartner or Distributor. Defaults to ChannelPartner when omitted. ChannelPartner: the channel partner uses the authorization to create CPPOs for buyers. Distributor: for AWS Brazil 2P only. partnerId must be AWS Brazil (664418980131), which creates the offer for the buyer. AWS Brazil accepts no other role. A Distributor authorization requires a SaaS product, opportunityDurationType ONE_TIME, one buyerAwsAccountIds entry, currency USD, eulaType CUSTOM, and the BR entry of metaInfo.awsCppoAcknowledgments with both acknowledgments true. Unsupported fields, such as info.awsNetPaymentTerm, are removed on create.", alias="resellerRole")
-    __properties: ClassVar[List[str]] = ["CreatedDate", "Description", "Dimensions", "ManufacturerAccountId", "ManufacturerLegalName", "Name", "OfferDetails", "PreExistingBuyerAgreement", "ProductId", "ProductName", "Rules", "Status", "Terms", "discountType", "maximumAgreementStartDate", "opportunityDurationType", "opportunityId", "partnerId", "resellerRole"]
+    purchase_constraints: Optional[AwsMarketplacePurchaseConstraints] = Field(default=None, alias="purchaseConstraints")
+    reseller_role: Optional[StrictStr] = Field(default=None, description="The role of the reseller that receives the authorization: ChannelPartner or Distributor. Defaults to ChannelPartner when omitted. ChannelPartner: the channel partner uses the authorization to create CPPOs for buyers. Distributor: for AWS Brazil 2P only. partnerId must be AWS Brazil (664418980131), which creates the offer for the buyer. AWS Brazil accepts no other role. Creating this authorization automatically applies the AWS Brazil 2P Distribution Program Seller Terms. The seller can create it through the API without accepting the terms in Partner Central first. Brazil 2P does not use tax inheritance. AWS pays the AWS account whose credentials are used to create the authorization. A parent account's tax settings do not apply. A Distributor authorization requires a SaaS product, opportunityDurationType ONE_TIME, one buyerAwsAccountIds entry, currency USD, eulaType CUSTOM, and the BR entry of metaInfo.awsCppoAcknowledgments with both acknowledgments true. Unsupported fields, such as info.awsNetPaymentTerm, are removed on create.", alias="resellerRole")
+    __properties: ClassVar[List[str]] = ["CreatedDate", "Description", "Dimensions", "ManufacturerAccountId", "ManufacturerLegalName", "Name", "OfferDetails", "PreExistingBuyerAgreement", "ProductId", "ProductName", "Rules", "Status", "Terms", "discountType", "maximumAgreementStartDate", "opportunityDurationType", "opportunityId", "partnerId", "purchaseConstraints", "resellerRole"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -142,6 +144,9 @@ class AwsMarketplaceCppoOpportunity(BaseModel):
                 if _item_terms:
                     _items.append(_item_terms.to_dict())
             _dict['Terms'] = _items
+        # override the default output from pydantic by calling `to_dict()` of purchase_constraints
+        if self.purchase_constraints:
+            _dict['purchaseConstraints'] = self.purchase_constraints.to_dict()
         return _dict
 
     @classmethod
@@ -172,6 +177,7 @@ class AwsMarketplaceCppoOpportunity(BaseModel):
             "opportunityDurationType": obj.get("opportunityDurationType"),
             "opportunityId": obj.get("opportunityId"),
             "partnerId": obj.get("partnerId"),
+            "purchaseConstraints": AwsMarketplacePurchaseConstraints.from_dict(obj["purchaseConstraints"]) if obj.get("purchaseConstraints") is not None else None,
             "resellerRole": obj.get("resellerRole")
         })
         return _obj

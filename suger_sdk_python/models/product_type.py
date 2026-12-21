@@ -36,6 +36,7 @@ class ProductType(str, Enum):
     ProductType_DATA = 'DATA'
     ProductType_FLAT_RATE = 'FLAT_RATE'
     ProductType_MACHINE_LEARNING = 'MACHINE_LEARNING'
+    ProductType_SERVICE_INTEGRATED = 'SERVICE_INTEGRATED'
     ProductType_PER_USER = 'PER_USER'
     ProductType_PROFESSIONAL_SERVICES = 'PROFESSIONAL_SERVICES'
     ProductType_SAAS = 'SAAS'

@@ -118,6 +118,7 @@ class NotificationEventAction(str, Enum):
     NotificationEventAction_REGISTER_ON_BEHALF = 'REGISTER_ON_BEHALF'
     NotificationEventAction_ACCESS_REQUESTED = 'ACCESS_REQUESTED'
     NotificationEventAction_ACCESS_UPDATED = 'ACCESS_UPDATED'
+    NotificationEventAction_PENDING_APPROVAL = 'PENDING_APPROVAL'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

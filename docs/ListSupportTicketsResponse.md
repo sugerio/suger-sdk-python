@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **items** | [**List[SupportTicket]**](SupportTicket.md) |  | [optional] 
-**total_count** | **int** | Total number of tickets matching the request&#39;s filters (ignoring limit/offset). Returned on every page so pagination is accurate on exact page-size boundaries; may be nil when a response does not compute it. | [optional] 
+**total_count** | **int** | Total number of tickets matching the request&#39;s filters (ignoring limit/offset). Returned on every page of the staff list; absent when a response does not compute it. | [optional] 
 
 ## Example
 

@@ -3055,13 +3055,13 @@ class OfferApi:
         buyer_id: Annotated[Optional[StrictStr], Field(description="filter by buyerId")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspot Deal ID")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforce Opportunity ID")] = None,
-        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         contact_id: Annotated[Optional[StrictStr], Field(description="filter by contactId")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
+        offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         channel_type: Annotated[Optional[StrictStr], Field(description="filter by channelType (DIRECT, RESALE)")] = None,
         pricing_type: Annotated[Optional[StrictStr], Field(description="filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)")] = None,
         product_type: Annotated[Optional[StrictStr], Field(description="filter by productType (AMI, SAAS, CONTAINER, etc.)")] = None,
-        limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
-        offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3095,20 +3095,20 @@ class OfferApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforce Opportunity ID
         :type salesforce_opportunity_id: str
-        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-        :type dynamics365_opportunity_id: str
         :param contact_id: filter by contactId
         :type contact_id: str
+        :param limit: List pagination size, default 1000, max value is 1000
+        :type limit: int
+        :param offset: List pagination offset, default 0
+        :type offset: int
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param channel_type: filter by channelType (DIRECT, RESALE)
         :type channel_type: str
         :param pricing_type: filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)
         :type pricing_type: str
         :param product_type: filter by productType (AMI, SAAS, CONTAINER, etc.)
         :type product_type: str
-        :param limit: List pagination size, default 1000, max value is 1000
-        :type limit: int
-        :param offset: List pagination offset, default 0
-        :type offset: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3140,13 +3140,13 @@ class OfferApi:
             buyer_id=buyer_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
-            dynamics365_opportunity_id=dynamics365_opportunity_id,
             contact_id=contact_id,
+            limit=limit,
+            offset=offset,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             channel_type=channel_type,
             pricing_type=pricing_type,
             product_type=product_type,
-            limit=limit,
-            offset=offset,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3181,13 +3181,13 @@ class OfferApi:
         buyer_id: Annotated[Optional[StrictStr], Field(description="filter by buyerId")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspot Deal ID")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforce Opportunity ID")] = None,
-        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         contact_id: Annotated[Optional[StrictStr], Field(description="filter by contactId")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
+        offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         channel_type: Annotated[Optional[StrictStr], Field(description="filter by channelType (DIRECT, RESALE)")] = None,
         pricing_type: Annotated[Optional[StrictStr], Field(description="filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)")] = None,
         product_type: Annotated[Optional[StrictStr], Field(description="filter by productType (AMI, SAAS, CONTAINER, etc.)")] = None,
-        limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
-        offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3221,20 +3221,20 @@ class OfferApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforce Opportunity ID
         :type salesforce_opportunity_id: str
-        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-        :type dynamics365_opportunity_id: str
         :param contact_id: filter by contactId
         :type contact_id: str
+        :param limit: List pagination size, default 1000, max value is 1000
+        :type limit: int
+        :param offset: List pagination offset, default 0
+        :type offset: int
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param channel_type: filter by channelType (DIRECT, RESALE)
         :type channel_type: str
         :param pricing_type: filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)
         :type pricing_type: str
         :param product_type: filter by productType (AMI, SAAS, CONTAINER, etc.)
         :type product_type: str
-        :param limit: List pagination size, default 1000, max value is 1000
-        :type limit: int
-        :param offset: List pagination offset, default 0
-        :type offset: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3266,13 +3266,13 @@ class OfferApi:
             buyer_id=buyer_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
-            dynamics365_opportunity_id=dynamics365_opportunity_id,
             contact_id=contact_id,
+            limit=limit,
+            offset=offset,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             channel_type=channel_type,
             pricing_type=pricing_type,
             product_type=product_type,
-            limit=limit,
-            offset=offset,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3307,13 +3307,13 @@ class OfferApi:
         buyer_id: Annotated[Optional[StrictStr], Field(description="filter by buyerId")] = None,
         hubspot_deal_id: Annotated[Optional[StrictStr], Field(description="filter by hubspot Deal ID")] = None,
         salesforce_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by salesforce Opportunity ID")] = None,
-        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         contact_id: Annotated[Optional[StrictStr], Field(description="filter by contactId")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
+        offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
+        dynamics365_opportunity_id: Annotated[Optional[StrictStr], Field(description="filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)")] = None,
         channel_type: Annotated[Optional[StrictStr], Field(description="filter by channelType (DIRECT, RESALE)")] = None,
         pricing_type: Annotated[Optional[StrictStr], Field(description="filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)")] = None,
         product_type: Annotated[Optional[StrictStr], Field(description="filter by productType (AMI, SAAS, CONTAINER, etc.)")] = None,
-        limit: Annotated[Optional[StrictInt], Field(description="List pagination size, default 1000, max value is 1000")] = None,
-        offset: Annotated[Optional[StrictInt], Field(description="List pagination offset, default 0")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3347,20 +3347,20 @@ class OfferApi:
         :type hubspot_deal_id: str
         :param salesforce_opportunity_id: filter by salesforce Opportunity ID
         :type salesforce_opportunity_id: str
-        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-        :type dynamics365_opportunity_id: str
         :param contact_id: filter by contactId
         :type contact_id: str
+        :param limit: List pagination size, default 1000, max value is 1000
+        :type limit: int
+        :param offset: List pagination offset, default 0
+        :type offset: int
+        :param dynamics365_opportunity_id: filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+        :type dynamics365_opportunity_id: str
         :param channel_type: filter by channelType (DIRECT, RESALE)
         :type channel_type: str
         :param pricing_type: filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)
         :type pricing_type: str
         :param product_type: filter by productType (AMI, SAAS, CONTAINER, etc.)
         :type product_type: str
-        :param limit: List pagination size, default 1000, max value is 1000
-        :type limit: int
-        :param offset: List pagination offset, default 0
-        :type offset: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3392,13 +3392,13 @@ class OfferApi:
             buyer_id=buyer_id,
             hubspot_deal_id=hubspot_deal_id,
             salesforce_opportunity_id=salesforce_opportunity_id,
-            dynamics365_opportunity_id=dynamics365_opportunity_id,
             contact_id=contact_id,
+            limit=limit,
+            offset=offset,
+            dynamics365_opportunity_id=dynamics365_opportunity_id,
             channel_type=channel_type,
             pricing_type=pricing_type,
             product_type=product_type,
-            limit=limit,
-            offset=offset,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3428,13 +3428,13 @@ class OfferApi:
         buyer_id,
         hubspot_deal_id,
         salesforce_opportunity_id,
-        dynamics365_opportunity_id,
         contact_id,
+        limit,
+        offset,
+        dynamics365_opportunity_id,
         channel_type,
         pricing_type,
         product_type,
-        limit,
-        offset,
         _request_auth,
         _content_type,
         _headers,
@@ -3487,13 +3487,21 @@ class OfferApi:
             
             _query_params.append(('salesforceOpportunityId', salesforce_opportunity_id))
             
-        if dynamics365_opportunity_id is not None:
-            
-            _query_params.append(('dynamics365OpportunityId', dynamics365_opportunity_id))
-            
         if contact_id is not None:
             
             _query_params.append(('contactId', contact_id))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        if dynamics365_opportunity_id is not None:
+            
+            _query_params.append(('dynamics365OpportunityId', dynamics365_opportunity_id))
             
         if channel_type is not None:
             
@@ -3506,14 +3514,6 @@ class OfferApi:
         if product_type is not None:
             
             _query_params.append(('productType', product_type))
-            
-        if limit is not None:
-            
-            _query_params.append(('limit', limit))
-            
-        if offset is not None:
-            
-            _query_params.append(('offset', offset))
             
         # process the header parameters
         # process the form parameters
@@ -3556,11 +3556,11 @@ class OfferApi:
     def query_offers(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=256)]], Field(description="Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.")] = None,
         _request_timeout: Union[
             None,
@@ -3581,16 +3581,16 @@ class OfferApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').
-        :type fields: str
         :param q: LISP-style filter expression (e.g., '(= status \\
         :type q: str
         :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
         :type s: str
+        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').
+        :type fields: str
         :param search: Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.
         :type search: str
         :param _request_timeout: timeout setting for this request. If one
@@ -3619,9 +3619,9 @@ class OfferApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
-            fields=fields,
             q=q,
             s=s,
+            fields=fields,
             search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -3649,11 +3649,11 @@ class OfferApi:
     def query_offers_with_http_info(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=256)]], Field(description="Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.")] = None,
         _request_timeout: Union[
             None,
@@ -3674,16 +3674,16 @@ class OfferApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').
-        :type fields: str
         :param q: LISP-style filter expression (e.g., '(= status \\
         :type q: str
         :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
         :type s: str
+        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').
+        :type fields: str
         :param search: Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.
         :type search: str
         :param _request_timeout: timeout setting for this request. If one
@@ -3712,9 +3712,9 @@ class OfferApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
-            fields=fields,
             q=q,
             s=s,
+            fields=fields,
             search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -3742,11 +3742,11 @@ class OfferApi:
     def query_offers_without_preload_content(
         self,
         org_id: Annotated[StrictStr, Field(description="Organization ID")],
-        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 20, max 1000)")] = None,
+        page_size: Annotated[Optional[StrictInt], Field(description="Number of items per page (default 10, max 1000)")] = None,
         page_number: Annotated[Optional[StrictInt], Field(description="Page number (default 1)")] = None,
-        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         q: Annotated[Optional[StrictStr], Field(description="LISP-style filter expression (e.g., '(= status \\")] = None,
         s: Annotated[Optional[StrictStr], Field(description="Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')")] = None,
+        fields: Annotated[Optional[StrictStr], Field(description="Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=256)]], Field(description="Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.")] = None,
         _request_timeout: Union[
             None,
@@ -3767,16 +3767,16 @@ class OfferApi:
 
         :param org_id: Organization ID (required)
         :type org_id: str
-        :param page_size: Number of items per page (default 20, max 1000)
+        :param page_size: Number of items per page (default 10, max 1000)
         :type page_size: int
         :param page_number: Page number (default 1)
         :type page_number: int
-        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').
-        :type fields: str
         :param q: LISP-style filter expression (e.g., '(= status \\
         :type q: str
         :param s: Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')
         :type s: str
+        :param fields: Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId').
+        :type fields: str
         :param search: Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.
         :type search: str
         :param _request_timeout: timeout setting for this request. If one
@@ -3805,9 +3805,9 @@ class OfferApi:
             org_id=org_id,
             page_size=page_size,
             page_number=page_number,
-            fields=fields,
             q=q,
             s=s,
+            fields=fields,
             search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -3832,9 +3832,9 @@ class OfferApi:
         org_id,
         page_size,
         page_number,
-        fields,
         q,
         s,
+        fields,
         search,
         _request_auth,
         _content_type,
@@ -3868,10 +3868,6 @@ class OfferApi:
             
             _query_params.append(('page_number', page_number))
             
-        if fields is not None:
-            
-            _query_params.append(('fields', fields))
-            
         if q is not None:
             
             _query_params.append(('q', q))
@@ -3879,6 +3875,10 @@ class OfferApi:
         if s is not None:
             
             _query_params.append(('s', s))
+            
+        if fields is not None:
+            
+            _query_params.append(('fields', fields))
             
         if search is not None:
             

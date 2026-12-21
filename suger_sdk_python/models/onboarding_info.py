@@ -30,8 +30,8 @@ class OnboardingInfo(BaseModel):
     Persisted onboarding intent and notification markers for the organization.
     """ # noqa: E501
     dismissed: Optional[StrictBool] = Field(default=None, description="Org-scoped checklist dismissal.")
-    org_ready: Optional[NotificationLease] = Field(default=None, description="Backend-owned. Org-level success lease: success is an org event (aggregate readiness), sent at most once per org.", alias="orgReady")
-    readiness_notified: Optional[Dict[str, ReadinessNotifiedEntry]] = Field(default=None, description="Backend-owned. Keyed by identity.integration.id.", alias="readinessNotified")
+    org_ready: Optional[NotificationLease] = Field(default=None, description="Read-only. Delivery state of the organization's onboarding-ready notification, which is sent at most once per organization.", alias="orgReady")
+    readiness_notified: Optional[Dict[str, ReadinessNotifiedEntry]] = Field(default=None, description="Read-only. Per-integration notification markers, keyed by integration ID.", alias="readinessNotified")
     skipped_steps: Optional[List[StrictStr]] = Field(default=None, description="Org-scoped user intent: any member's skip applies to the org. Valid values: \"crm\", \"notification\".", alias="skippedSteps")
     __properties: ClassVar[List[str]] = ["dismissed", "orgReady", "readinessNotified", "skippedSteps"]
 

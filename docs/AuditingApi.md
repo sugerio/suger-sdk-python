@@ -46,7 +46,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = suger_sdk_python.AuditingApi(api_client)
     org_id = 'org_id_example' # str | Organization ID
-    page_size = 56 # int | Number of items per page (default: 20, max: 1000) (optional)
+    page_size = 56 # int | Number of items per page (default: 10, max: 1000) (optional)
     page_number = 56 # int | Page number (default: 1) (optional)
     q = 'q_example' # str | LISP-style filter expression (e.g., '(= event_type \\ (optional)
     s = 's_example' # str | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,event_type:asc' or '-creation_time,event_type') (optional)
@@ -68,7 +68,7 @@ with suger_sdk_python.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**| Organization ID | 
- **page_size** | **int**| Number of items per page (default: 20, max: 1000) | [optional] 
+ **page_size** | **int**| Number of items per page (default: 10, max: 1000) | [optional] 
  **page_number** | **int**| Page number (default: 1) | [optional] 
  **q** | **str**| LISP-style filter expression (e.g., &#39;(&#x3D; event_type \\ | [optional] 
  **s** | **str**| Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,event_type:asc&#39; or &#39;-creation_time,event_type&#39;) | [optional] 

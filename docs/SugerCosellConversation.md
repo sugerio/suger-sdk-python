@@ -12,10 +12,10 @@ Name | Type | Description | Notes
 **body** | **str** | plain text; rendered as text on the frontend | [optional] 
 **created_at** | **datetime** |  | [optional] 
 **id** | **str** | UUID generated server-side. | [optional] 
-**parent_id** | **str** | PE-10525 threading + Slack sync (all optional, zero migration): | [optional] 
+**parent_id** | **str** | \&quot;\&quot; &#x3D; root; else points at the root&#39;s ID | [optional] 
 **slack_channel_id** | **str** | which channel this thread lives in | [optional] 
 **slack_message_ts** | **str** | this message&#39;s ts; also dedups the inbound pull | [optional] 
-**slack_thread_ts** | **str** | Slack sync coordinates, stamped by SyncOutbound after a successful mirror. A mirrored message lives in exactly one Slack channel (the engagement&#39;s shared partner channel), so a single set of scalars is sufficient. | [optional] 
+**slack_thread_ts** | **str** | root only: Slack thread anchor | [optional] 
 **source** | [**SugerCosellConversationSource**](SugerCosellConversationSource.md) | where the message was posted from | [optional] 
 **visibility** | [**CosellConversationVisibility**](CosellConversationVisibility.md) | \&quot;\&quot; treated as \&quot;all\&quot;; root-level (replies inherit) | [optional] 
 

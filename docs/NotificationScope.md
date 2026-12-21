@@ -249,6 +249,8 @@
 
 * `NotificationScope_ACCESS_UPDATED_PARTNERSHIP` (value: `'ACCESS_UPDATED.PARTNERSHIP'`)
 
+* `NotificationScope_PENDING_APPROVAL_REFERRAL_PROPOSAL` (value: `'PENDING_APPROVAL.REFERRAL_PROPOSAL'`)
+
 * `NotificationScope_SIGN_PARTNER_AGREEMENT` (value: `'SIGN.PARTNER_AGREEMENT'`)
 
 * `NotificationScope_VOID_PARTNER_AGREEMENT` (value: `'VOID.PARTNER_AGREEMENT'`)
@@ -258,6 +260,18 @@
 * `NotificationScope_DECLINE_PARTNER_AGREEMENT` (value: `'DECLINE.PARTNER_AGREEMENT'`)
 
 * `NotificationScope_EXPIRE_PARTNER_AGREEMENT` (value: `'EXPIRE.PARTNER_AGREEMENT'`)
+
+* `NotificationScope_ASSIGN_PARTNER_AGREEMENT` (value: `'ASSIGN.PARTNER_AGREEMENT'`)
+
+* `NotificationScope_SUBMIT_PARTNER_AGREEMENT` (value: `'SUBMIT.PARTNER_AGREEMENT'`)
+
+* `NotificationScope_REJECT_PARTNER_AGREEMENT` (value: `'REJECT.PARTNER_AGREEMENT'`)
+
+* `NotificationScope_UPDATE_PROPOSED_PARTNER_AGREEMENT` (value: `'UPDATE_PROPOSED.PARTNER_AGREEMENT'`)
+
+* `NotificationScope_UPDATE_PARTNER_AGREEMENT` (value: `'UPDATE.PARTNER_AGREEMENT'`)
+
+* `NotificationScope_ACCEPT_PARTNER_AGREEMENT` (value: `'ACCEPT.PARTNER_AGREEMENT'`)
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
