@@ -12,6 +12,7 @@ class TestLiveTestConfig(unittest.TestCase):
     def load_live_tests(self):
         path = Path(__file__).with_name("test_simple_test.py")
         spec = importlib.util.spec_from_file_location("live_test_config", path)
+        assert spec is not None and spec.loader is not None
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         return module.TestSimpleTest
