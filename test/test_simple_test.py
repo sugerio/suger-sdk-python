@@ -1,3 +1,4 @@
+import os
 import unittest
 
 from suger_sdk_python.api.api_api import ApiClient
@@ -8,14 +9,13 @@ from suger_sdk_python.configuration import Configuration
 from suger_sdk_python.api.entitlement_api import EntitlementApi
 
 
+@unittest.skipUnless(os.environ.get("SUGER_API_KEY"), "SUGER_API_KEY is not set")
 class TestSimpleTest(unittest.TestCase):
     def setUp(self) -> None:
         test_config = Configuration(
             host="https://api.dev.suger.cloud",
         )
-        test_config.api_key["APIKeyAuth"] = (
-            "Key f6c0d90a9b8c24896546f881f221b99a837614764f190d3a96878a48a23a7c874510d87d4e27ff0777a48af052cc8cf074369c5ac4f43d0fffb97767d43af7df"
-        )
+        test_config.api_key["APIKeyAuth"] = os.environ["SUGER_API_KEY"]
         api_client = ApiClient(test_config)
         self.api = api_client
 
