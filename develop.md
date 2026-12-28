@@ -32,3 +32,5 @@ The generator does not delete files for operations or models that left the spec.
 
 Then run `pytest`. Hand-written tests (`test/test_simple_test.py`,
 `test/test_api_enum_values.py`) are not generated; keep them.
+
+Run the live dev API tests locally with `SUGER_API_KEY="Key <api key>" pytest`; they skip when `SUGER_API_KEY` is unset.
